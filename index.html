@@ -3,388 +3,234 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="福島県相馬市の「介護(予防)事業 友遊」です。デイサービス、居宅介護支援（ケアマネージャー）、訪問介護、介護タクシーなど、住み慣れた地域でのあなたらしい暮らしを総合的にサポートします。">
-  <title>介護(予防)事業 友遊 | 福島県相馬市のデイサービス・訪問介護・介護タクシー</title>
-  <link rel="stylesheet" href="./style.css?v=final43">
+  <meta name="description" content="福島県相馬市のデイサービス友遊。通所介護・訪問介護・居宅介護支援を行っています。運営はNPO法人ふれあいサポート館アトリエです。">
+  <title>【公式】介護(予防)事業 友遊 | 福島県相馬市のデイサービス・訪問介護・介護タクシー</title>
+  <link rel="stylesheet" href="./style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./pro.css?v=ux1">
+  <link rel="icon" type="image/png" href="./images/opt/logo.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="介護(予防)事業 友遊">
+  <meta property="og:title" content="【公式】介護(予防)事業 友遊 | 福島県相馬市のデイサービス・訪問介護・介護タクシー">
+  <meta property="og:url" content="https://pikarun0113.github.io/dayservice-yuyu/">
+  <meta property="og:image" content="https://pikarun0113.github.io/dayservice-yuyu/images/opt/house.jpg">
+  <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 
   <!-- スクロールプログレスバー（JS制御） -->
   <div id="scroll_progress" aria-hidden="true"></div>
 
-  <!-- ===== スプラッシュ画面 ===== -->
-  <div id="splash" role="status" aria-label="読み込み中">
-    <div class="splash_inner">
-      <div class="splash_mascot" aria-hidden="true">
-        <video autoplay muted playsinline>
-          <source src="./images/hikaru_intro.webm" type="video/webm">
-          <source src="./images/hikaru_intro.mp4" type="video/mp4">
-        </video>
-      </div>
-      <p class="splash_name">介護(予防)事業 友遊</p>
-      <p class="splash_tagline">住み慣れた地域で、あなたらしい暮らしを</p>
-    </div>
-  </div>
-
   <!-- ===== ヘッダー ===== -->
   <header class="top_header">
-    <div class="header_inner">
-
-      <!-- ロゴ（CSS background-image で表示、テキストは text-indent で隠す） -->
-      <h1>
-        <a href="./index.html">デイサービス 友遊</a>
-      </h1>
-
-      <!-- ハンバーガーボタン（スマホ用、1080px以下で表示） -->
+    <div class="hd">
+      <a class="hd_brand" href="./index.html">
+        <img src="./images/opt/logo.png" alt="" width="42" height="52">
+        <span><small>NPO法人ふれあいサポート館アトリエ</small><strong>介護(予防)事業 友遊</strong></span>
+      </a>
       <div id="nav_toggle" role="button" tabindex="0" aria-label="メニューを開閉">
-        <div>
-          <span></span>
-          <span></span>
-          <span></span>
-          <p>MENU</p>
-        </div>
+        <div><span></span><span></span><span></span><p>MENU</p></div>
       </div>
-
-      <!-- 電話番号ボタン（1080px以下では非表示） -->
-      <div class="header_tel">
-        <a href="tel:0244363582" class="header_tel_btn">
-          <svg class="header_tel_icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/>
-          </svg>
-          <span class="header_tel_body">
-            <span class="tel_num">0244-36-3582</span>
-            <span class="tel_hours">営業時間 平日8:30〜17:30</span>
-          </span>
-        </a>
-      </div>
-
-      <!-- ナビゲーション -->
-      <nav class="top_nav">
+      <nav class="hd_nav" aria-label="メインメニュー">
         <ul>
-          <li><a href="./index.html">ホーム</a></li>
-          <li class="has_dropdown">
-            <a href="service.html">サービス案内</a>
-            <ul class="dropdown">
-              <li><a href="service.html#service1">居宅介護支援事業所 友遊</a></li>
-              <li><a href="service.html#service2">デイサービス 友遊</a></li>
-              <li><a href="service.html#service3">デイサービス 友遊Ⅱ</a></li>
-              <li><a href="service.html#service4">訪問介護サービス 友遊</a></li>
-              <li><a href="service.html#taxi">介護タクシー 友遊</a></li>
-            </ul>
+          <li class="has_dropdown"><a href="service.html">施設案内</a>
+            <ul class="dropdown"><li><a href="service.html#service1">居宅介護支援</a></li><li><a href="service.html#service2">デイサービス友遊</a></li><li><a href="service.html#service3">デイサービス友遊Ⅱ</a></li><li><a href="service.html#service4">訪問介護</a></li><li><a href="service.html#taxi">介護タクシー 友遊</a></li></ul>
           </li>
+          <li><a href="./flow.html">1日の流れ</a></li>
           <li><a href="#news">お知らせ</a></li>
           <li><a href="./index.html#company">運営法人</a></li>
-          <li><a href="./flow.html">1日の流れ</a></li>
-          <li><a href="#contact" class="nav_contact_btn">お問い合わせ</a></li>
-          <li><a href="./recruit.html" class="nav_recruit_btn">求人情報</a></li>
+          <li><a href="./documents.html">掲示資料</a></li>
+          <li><a href="./recruit.html">求人情報</a></li>
+          <li class="hd_cta"><a href="#contact">お問い合わせ</a></li>
         </ul>
       </nav>
-
+      <a class="hd_tel" href="tel:0244-36-3582"><small>お電話でのご相談　営業時間 平日8:30〜17:30</small><strong>0244-36-3582</strong></a>
     </div>
   </header>
 
-  <!-- ===== メインビジュアル（CSS クロスフェード） ===== -->
-  <section class="top_mv_area">
-    <div class="top_mv_wrap">
-      <div class="hero-crossfade">
-
-        <!-- スライド1：前面（CSS アニメーションで制御） -->
-        <div class="hero-slide hero-slide--1">
-          <img class="img_pc" src="./images/hero/hero1.jpg" alt="デイサービス友遊 施設外観" decoding="async">
-          <img class="img_sp" src="./images/hero/hero1.jpg" alt="デイサービス友遊 施設外観" decoding="async">
-        </div>
-
-        <!-- スライド2：背面（常時表示） -->
-        <div class="hero-slide hero-slide--2">
-          <img class="img_pc" src="./images/hero/hero2.jpg" alt="デイサービス友遊 室内の様子" loading="lazy" decoding="async">
-          <img class="img_sp" src="./images/hero/hero2.jpg" alt="デイサービス友遊 室内の様子" loading="lazy" decoding="async">
-        </div>
-
-        <!-- テキストパネル（最前面に固定） -->
-        <div class="mv_text_panel">
-          <h2>介護(予防)事業 友遊</h2>
-          <p class="mv_catchphrase">住み慣れた地域で、<br>あなたらしい暮らしを</p>
-          <a href="./service.html" class="mv_link">詳しくはこちら</a>
-        </div>
-
+  <section class="hero">
+    <div class="hero_body">
+      <p class="hero_area">福島県相馬市｜通所介護・訪問介護・居宅介護支援</p>
+      <h1 class="hero_name">介護(予防)事業 友遊</h1>
+      <p class="hero_catch">住み慣れた地域で、あなたらしい暮らしを</p>
+      <p class="hero_title"><span>イキイキ キラキラ</span><span>みんな いい笑顔</span></p>
+      <p class="hero_lead">NPO法人ふれあいサポート館アトリエが運営しています。見学のご希望や介護のご相談は、お電話かお問い合わせフォームからご連絡ください。</p>
+      <div class="hero_actions">
+        <a class="btn btn_fill" href="#contact">見学・ご相談はこちら</a>
+        <a class="btn btn_line" href="./service.html">施設案内を見る</a>
       </div>
     </div>
-    <div class="top_mv_bottom"></div>
-  </section>
-
-  <!-- ===== 事業内容 ===== -->
-  <section class="top_service_area fade-in-target">
-    <div class="svc_section_inner">
-
-      <p class="section_sub_label">Service</p>
-      <h2 class="section_main_heading">事業内容</h2>
-
-      <ul class="svc_grid">
-
-        <!-- カード1：居宅介護支援 -->
-        <li class="svc_card svc_card--care fade-up">
-          <a href="service.html#service1" class="svc_card_link">
-            <div class="svc_card_img">
-              <img src="./images/service1.jpg" alt="居宅介護支援事業所 友遊 外観" loading="lazy" decoding="async">
-            </div>
-            <div class="svc_card_body">
-              <div class="svc_card_head">
-                <div class="svc_icon_wrap">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
-                  </svg>
-                </div>
-                <h3 class="svc_title">居宅介護支援（ケアマネージャー）<br>事業所 友遊</h3>
-              </div>
-              <span class="svc_card_more">詳細を見る →</span>
-            </div>
-          </a>
-        </li>
-
-        <!-- カード2：デイサービス 友遊 -->
-        <li class="svc_card svc_card--day1 fade-up">
-          <a href="service.html#service2" class="svc_card_link">
-            <div class="svc_card_img">
-              <img src="./images/yuyu_interior.webp" alt="デイサービス 友遊 施設外観" loading="lazy" decoding="async">
-            </div>
-            <div class="svc_card_body">
-              <div class="svc_card_head">
-                <div class="svc_icon_wrap">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
-                  </svg>
-                </div>
-                <h3 class="svc_title">デイサービス 友遊<br><span class="svc_capacity">利用定員15名</span></h3>
-              </div>
-              <span class="svc_card_more">詳細を見る →</span>
-            </div>
-          </a>
-        </li>
-
-        <!-- カード3：デイサービス 友遊Ⅱ -->
-        <li class="svc_card svc_card--day2 fade-up">
-          <a href="service.html#service3" class="svc_card_link">
-            <div class="svc_card_img">
-              <img src="./images/yuyu2_interior.webp" alt="デイサービス 友遊Ⅱ 施設外観" loading="lazy" decoding="async">
-            </div>
-            <div class="svc_card_body">
-              <div class="svc_card_head">
-                <div class="svc_icon_wrap">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M17 11H7V9l-4 3 4 3v-2h10v2l4-3-4-3v2zm-5-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
-                  </svg>
-                </div>
-                <h3 class="svc_title">デイサービス 友遊Ⅱ<br><span class="svc_capacity">利用定員18名</span></h3>
-              </div>
-              <span class="svc_card_more">詳細を見る →</span>
-            </div>
-          </a>
-        </li>
-
-        <!-- カード4：訪問介護 -->
-        <li class="svc_card svc_card--visit fade-up">
-          <a href="service.html#service4" class="svc_card_link">
-            <div class="svc_card_img">
-              <img src="./images/service4.webp" alt="訪問介護サービス 友遊 スタッフ" loading="lazy" decoding="async">
-            </div>
-            <div class="svc_card_body">
-              <div class="svc_card_head">
-                <div class="svc_icon_wrap">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/>
-                  </svg>
-                </div>
-                <h3 class="svc_title">訪問介護サービス 友遊</h3>
-              </div>
-              <span class="svc_card_more">詳細を見る →</span>
-            </div>
-          </a>
-        </li>
-
-        <!-- カード5：介護タクシー -->
-        <li class="svc_card svc_card--taxi fade-up">
-          <a href="service.html#taxi" class="svc_card_link">
-            <div class="svc_card_img">
-              <img src="./images/taxi.webp" alt="介護タクシー 友遊" loading="lazy" decoding="async">
-            </div>
-            <div class="svc_card_body">
-              <div class="svc_card_head">
-                <div class="svc_icon_wrap">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/>
-                  </svg>
-                </div>
-                <h3 class="svc_title">介護タクシー 友遊</h3>
-              </div>
-              <span class="svc_card_more">詳細を見る →</span>
-            </div>
-          </a>
-        </li>
-
-      </ul>
-
+    <div class="hero_media">
+      <img class="hero_photo" src="./images/opt/house.jpg" alt="デイサービス友遊の建物">
+      <img class="hero_photo hero_photo--next" src="./images/opt/room.jpg" alt="デイサービス友遊の室内">
     </div>
   </section>
+
+  <nav class="quick" aria-label="よく使うご案内">
+    <a href="tel:0244-36-3582"><small>お電話（デイサービス友遊）</small><strong>0244-36-3582</strong></a>
+    <a href="./documents.html"><small>運営規定・重要事項説明書</small><strong>掲示資料</strong></a>
+    <a href="./recruit.html"><small>一緒に働く仲間を募集しています</small><strong>求人情報</strong></a>
+  </nav>
+
+  <section class="sec sec_services">
+    <div class="wrap">
+      <div class="sec_head"><h2>事業内容</h2><p>通う、訪問する、相談する。5つの事業で在宅での暮らしを支えます。</p></div>
+      <ul class="svc_list"><li class="svc">
+          <a class="svc_img" href="service.html#service1" tabindex="-1" aria-hidden="true"><img src="./images/service1.jpg" alt="" loading="lazy"></a>
+          <div class="svc_body">
+            <div class="svc_head"><h3>居宅介護支援事業所 友遊</h3><span class="svc_tag">ケアマネージャー</span></div>
+            <p>ご本人とご家族の意向を踏まえてケアプランを作成し、介護サービスの調整を行います。</p>
+            <dl><div><dt>所在地</dt><dd>相馬市中村字北町1-8</dd></div><div><dt>電話</dt><dd><a href="tel:0244-32-0943">0244-32-0943</a></dd></div></dl>
+            <a class="textlink" href="service.html#service1">くわしく見る</a>
+          </div>
+        </li><li class="svc">
+          <a class="svc_img" href="service.html#service2" tabindex="-1" aria-hidden="true"><img src="./images/yuyu_interior.webp" alt="" loading="lazy"></a>
+          <div class="svc_body">
+            <div class="svc_head"><h3>デイサービス 友遊</h3><span class="svc_tag">利用定員15名</span></div>
+            <p>会話や活動を楽しみながら過ごすデイサービスです。機能訓練、レクリエーション、入浴、食事の提供を行います。</p>
+            <dl><div><dt>所在地</dt><dd>相馬市南飯渕字木関無93</dd></div><div><dt>電話</dt><dd><a href="tel:0244-36-3582">0244-36-3582</a></dd></div></dl>
+            <a class="textlink" href="service.html#service2">くわしく見る</a>
+          </div>
+        </li><li class="svc">
+          <a class="svc_img" href="service.html#service3" tabindex="-1" aria-hidden="true"><img src="./images/yuyu2_interior.webp" alt="" loading="lazy"></a>
+          <div class="svc_body">
+            <div class="svc_head"><h3>デイサービス 友遊Ⅱ</h3><span class="svc_tag">利用定員18名</span></div>
+            <p>馬陵城址の一角、自然に恵まれた環境の中で、ふれあいや活動を楽しむデイサービスです。</p>
+            <dl><div><dt>所在地</dt><dd>相馬市中村字北町1-8</dd></div><div><dt>電話</dt><dd><a href="tel:0244-26-5424">0244-26-5424</a></dd></div></dl>
+            <a class="textlink" href="service.html#service3">くわしく見る</a>
+          </div>
+        </li><li class="svc">
+          <a class="svc_img" href="service.html#service4" tabindex="-1" aria-hidden="true"><img src="./images/service4.jpg" alt="" loading="lazy"></a>
+          <div class="svc_body">
+            <div class="svc_head"><h3>訪問介護サービス 友遊</h3></div>
+            <p>住み慣れた家で自分らしく暮らせるよう、身体介護や生活援助でお手伝いします。</p>
+            <dl><div><dt>所在地</dt><dd>相馬市中村字北町1-8</dd></div><div><dt>電話</dt><dd><a href="tel:0244-26-5424">0244-26-5424</a></dd></div></dl>
+            <a class="textlink" href="service.html#service4">くわしく見る</a>
+          </div>
+        </li><li class="svc">
+          <a class="svc_img" href="service.html#taxi" tabindex="-1" aria-hidden="true"><img src="./images/taxi.webp" alt="" loading="lazy"></a>
+          <div class="svc_body">
+            <div class="svc_head"><h3>介護タクシー 友遊</h3></div>
+            <p>通院・外出・レクリエーションなど、車いすのままでも安心してご利用いただけます。</p>
+            <dl><div><dt>所在地</dt><dd>相馬市中村字北町1-8</dd></div><div><dt>電話</dt><dd><a href="tel:0244-26-5424">0244-26-5424</a></dd></div></dl>
+            <a class="textlink" href="service.html#taxi">くわしく見る</a>
+          </div>
+        </li></ul>
+    </div>
+  </section>
+
+  <!-- ===== 活動の様子 ===== -->
+  <div class="gallery_head wrap"><div class="sec_head"><h2>活動の様子</h2></div></div>
 
   <!-- ===== 無限横スクロールバナー ===== -->
   <section class="top_marquee_area" aria-hidden="true">
     <div class="marquee_track">
       <!-- セット1 -->
-      <img src="./images/marquee/marquee1.png"  alt="" loading="lazy" decoding="async">
-      <img src="./images/marquee/marquee2.png"  alt="" loading="lazy" decoding="async">
-      <img src="./images/marquee/marquee3.png"  alt="" loading="lazy" decoding="async">
-      <img src="./images/marquee/marquee4.png"  alt="" loading="lazy" decoding="async">
-      <img src="./images/marquee/marquee5.png"  alt="" loading="lazy" decoding="async">
-      <img src="./images/marquee/marquee6.png"  alt="" loading="lazy" decoding="async">
-      <img src="./images/marquee/marquee7.png"  alt="" loading="lazy" decoding="async">
-      <img src="./images/marquee/marquee8.png"  alt="" loading="lazy" decoding="async">
-      <img src="./images/marquee/marquee9.png"  alt="" loading="lazy" decoding="async">
-      <img src="./images/marquee/marquee10.png" alt="" loading="lazy" decoding="async">
-      <img src="./images/marquee/marquee11.png" alt="" loading="lazy" decoding="async">
-      <img src="./images/marquee/marquee12.png" alt="" loading="lazy" decoding="async">
-      <img src="./images/marquee/marquee13.png" alt="" loading="lazy" decoding="async">
-      <img src="./images/marquee/marquee14.png" alt="" loading="lazy" decoding="async">
-      <img src="./images/marquee/marquee15.png" alt="" loading="lazy" decoding="async">
+      <img src="./images/marquee/marquee1.png"  alt="">
+      <img src="./images/marquee/marquee2.png"  alt="">
+      <img src="./images/marquee/marquee3.png"  alt="">
+      <img src="./images/marquee/marquee4.png"  alt="">
+      <img src="./images/marquee/marquee5.png"  alt="">
+      <img src="./images/marquee/marquee6.png"  alt="">
+      <img src="./images/marquee/marquee7.png"  alt="">
+      <img src="./images/marquee/marquee8.png"  alt="">
+      <img src="./images/marquee/marquee9.png"  alt="">
+      <img src="./images/marquee/marquee10.png" alt="">
+      <img src="./images/marquee/marquee11.png" alt="">
+      <img src="./images/marquee/marquee12.png" alt="">
+      <img src="./images/marquee/marquee13.png" alt="">
+      <img src="./images/marquee/marquee14.png" alt="">
+      <img src="./images/marquee/marquee15.png" alt="">
       <!-- セット2（シームレスループ用） -->
-      <img src="./images/marquee/marquee1.png"  alt="" loading="lazy" decoding="async">
-      <img src="./images/marquee/marquee2.png"  alt="" loading="lazy" decoding="async">
-      <img src="./images/marquee/marquee3.png"  alt="" loading="lazy" decoding="async">
-      <img src="./images/marquee/marquee4.png"  alt="" loading="lazy" decoding="async">
-      <img src="./images/marquee/marquee5.png"  alt="" loading="lazy" decoding="async">
-      <img src="./images/marquee/marquee6.png"  alt="" loading="lazy" decoding="async">
-      <img src="./images/marquee/marquee7.png"  alt="" loading="lazy" decoding="async">
-      <img src="./images/marquee/marquee8.png"  alt="" loading="lazy" decoding="async">
-      <img src="./images/marquee/marquee9.png"  alt="" loading="lazy" decoding="async">
-      <img src="./images/marquee/marquee10.png" alt="" loading="lazy" decoding="async">
-      <img src="./images/marquee/marquee11.png" alt="" loading="lazy" decoding="async">
-      <img src="./images/marquee/marquee12.png" alt="" loading="lazy" decoding="async">
-      <img src="./images/marquee/marquee13.png" alt="" loading="lazy" decoding="async">
-      <img src="./images/marquee/marquee14.png" alt="" loading="lazy" decoding="async">
-      <img src="./images/marquee/marquee15.png" alt="" loading="lazy" decoding="async">
+      <img src="./images/marquee/marquee1.png"  alt="">
+      <img src="./images/marquee/marquee2.png"  alt="">
+      <img src="./images/marquee/marquee3.png"  alt="">
+      <img src="./images/marquee/marquee4.png"  alt="">
+      <img src="./images/marquee/marquee5.png"  alt="">
+      <img src="./images/marquee/marquee6.png"  alt="">
+      <img src="./images/marquee/marquee7.png"  alt="">
+      <img src="./images/marquee/marquee8.png"  alt="">
+      <img src="./images/marquee/marquee9.png"  alt="">
+      <img src="./images/marquee/marquee10.png" alt="">
+      <img src="./images/marquee/marquee11.png" alt="">
+      <img src="./images/marquee/marquee12.png" alt="">
+      <img src="./images/marquee/marquee13.png" alt="">
+      <img src="./images/marquee/marquee14.png" alt="">
+      <img src="./images/marquee/marquee15.png" alt="">
     </div>
   </section>
 
-  <!-- ===== 表彰実績 ===== -->
-  <section id="award" class="fade-up" style="padding: 72px 0; background: linear-gradient(180deg, #fffbf0 0%, #fff 100%); border-top: 4px solid #d4af37; border-bottom: 1px solid #f0e6c0;">
-    <div style="max-width: 1000px; margin: 0 auto; padding: 0 6%;">
-
-      <!-- 見出し -->
-      <div style="text-align: center; margin-bottom: 40px;">
-        <div style="display: inline-flex; align-items: center; justify-content: center; width: 72px; height: 72px; border-radius: 50%; background: linear-gradient(135deg, #f5c842 0%, #d4940f 100%); color: #fff; font-size: 3.2rem; line-height: 1; box-shadow: 0 6px 20px rgba(212,160,23,0.4); margin-bottom: 16px;" aria-hidden="true">★</div>
-        <h2 style="font-size: 2.8rem; font-weight: 700; color: #252525; margin: 0 0 4px;">表彰実績</h2>
-        <span style="display: block; font-size: 1.2rem; color: #888; letter-spacing: 0.12em; text-transform: uppercase;">Award</span>
-      </div>
-
-      <!-- 2カラムレイアウト（PC：画像左・テキスト右 / SP：縦積み） -->
-      <div style="display: flex; gap: 40px; align-items: flex-start; flex-wrap: wrap;">
-
-        <!-- 左：アイキャッチ画像 -->
-        <div style="flex: 1.3 1 420px; min-width: 240px;">
-          <img src="./images/kuramoto_speech.png"
-               alt="第6回キラリふくしま介護賞授賞式 代表挨拶 生活相談員 倉本まり子"
-               style="width: 100%; border-radius: 12px; box-shadow: 0 8px 28px rgba(0,0,0,0.15); display: block;" loading="lazy" decoding="async">
+  <section id="award" class="sec sec_award2">
+    <div class="wrap">
+      <div class="sec_head"><h2>表彰実績</h2></div>
+      <div class="aw">
+        <figure><img src="./images/opt/award.jpg" alt="第6回キラリふくしま介護賞授賞式で代表挨拶をする生活相談員 倉本まり子" loading="lazy"></figure>
+        <div>
+          <h3>福島県「キラリふくしま介護賞」を受賞しました</h3>
+          <p>デイサービス友遊を運営するNPO法人ふれあいサポート館アトリエは、創立60周年という節目の年に、労働環境や処遇改善等における優れた取り組みが評価され、福島県より「キラリふくしま介護賞」を受賞いたしました。第6回授賞式では、当施設の生活相談員である倉本まり子が、全受賞施設を代表して挨拶を行いました。</p>
         </div>
-
-        <!-- 右：テキストエリア -->
-        <div style="flex: 1.7 1 400px; min-width: 260px;">
-          <h3 style="font-size: 2rem; font-weight: 700; color: #2a6d35; line-height: 1.5; margin-bottom: 18px; padding-left: 14px; border-left: 4px solid #d4af37;">福島県「キラリふくしま介護賞」を受賞しました</h3>
-          <p style="font-size: 1.5rem; color: #555; line-height: 1.95; margin-bottom: 28px;">デイサービス友遊を運営するNPO法人ふれあいサポート館アトリエは、創立60周年という節目の年に、労働環境や処遇改善等における優れた取り組みが評価され、福島県より「キラリふくしま介護賞」を受賞いたしました。第6回授賞式では、当施設の生活相談員である倉本まり子が、全受賞施設を代表して挨拶を行いました。</p>
-
-          <blockquote class="award_quote" style="background: #fff; border-left: 5px solid #d4af37; padding: 20px; margin-bottom: 30px; border-radius: 0 8px 8px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.05); position: relative;">
-            <p style="font-style: italic; line-height: 1.8; margin-bottom: 10px;">「『利用者か職員か』と尋ねられるような年齢の自分がこの場に立つことで、『年齢に関係なく生涯現役で働けること』を示し、介護人材の確保や介護予防に繋がればと感じています。当施設が目指すのは『アート・教育・福祉の融合』です。赤ちゃんから101歳まで、世代を超えて関わり合い、誰もが生き生きと笑顔で過ごせる居場所作りを続けてまいります。これからも広い視野を持ち、生活の中の色を明るく塗り替えられるような新たなムーブメントを起こしていきたいと決意しております」</p>
-            <p style="text-align: right; font-size: 0.9em; color: #666; margin: 0;">— 生活相談員 倉本まり子<br>（第6回授賞式 代表挨拶より）</p>
-          </blockquote>
-
-          <a href="https://youtu.be/NqNullyWA4A?t=1962" target="_blank" rel="noopener noreferrer" class="award_yt_btn" style="display: inline-block; background-color: #cc0000; color: #fff; padding: 15px 30px; border-radius: 30px; text-decoration: none; font-weight: bold; transition: all 0.3s ease;">
-            ▶ 授賞式での代表挨拶を見る（YouTube）
-          </a>
-        </div><!-- /右テキストエリア -->
-
-      </div><!-- /2カラムレイアウト -->
-
+      </div>
+      <blockquote class="aw_quote">
+        <p>「『利用者か職員か』と尋ねられるような年齢の自分がこの場に立つことで、『年齢に関係なく生涯現役で働けること』を示し、介護人材の確保や介護予防に繋がればと感じています。当施設が目指すのは『アート・教育・福祉の融合』です。赤ちゃんから101歳まで、世代を超えて関わり合い、誰もが生き生きと笑顔で過ごせる居場所作りを続けてまいります。これからも広い視野を持ち、生活の中の色を明るく塗り替えられるような新たなムーブメントを起こしていきたいと決意しております」</p>
+        <p class="aw_by">生活相談員 倉本まり子（第6回授賞式 代表挨拶より）</p>
+      </blockquote>
+      <p class="aw_more"><a class="btn btn_line" href="https://youtu.be/NqNullyWA4A?t=1962" target="_blank" rel="noopener noreferrer">授賞式での代表挨拶を見る（YouTube）</a></p>
     </div>
   </section>
 
-  <!-- ===== 友遊が選ばれる3つの理由 ===== -->
-  <section class="top_reasons_area fade-in-target">
-    <div class="top_reasons_inner">
-      <p class="section_sub_label">Why Choose Us</p>
-      <h2 class="section_main_heading">友遊が選ばれる3つの理由</h2>
-
-      <ol class="reasons_list">
-
-        <li class="reasons_item fade-up">
-          <div class="reasons_num" aria-hidden="true">01</div>
-          <div class="reasons_body">
-            <button class="reasons_header" aria-expanded="true">
-              <h3>目が行き届く、少人数制のあたたかさ</h3>
-              <span class="reasons_toggle_icon" aria-hidden="true">－</span>
-            </button>
-            <div class="reasons_content is-open" aria-hidden="false" style="display: block;">
-              <p>小規模施設だからこそ、スタッフひとりひとりがご利用者様の顔と名前、体調の変化を把握できます。施設の「大きさ」ではなく、<strong>人の手のぬくもり</strong>を大切にしています。</p>
-            </div>
-          </div>
-        </li>
-
-        <li class="reasons_item fade-up">
-          <div class="reasons_num" aria-hidden="true">02</div>
-          <div class="reasons_body">
-            <button class="reasons_header" aria-expanded="false">
-              <h3>週5日の柔軟な受け入れで、生活リズムをサポート</h3>
-              <span class="reasons_toggle_icon" aria-hidden="true">＋</span>
-            </button>
-            <div class="reasons_content" aria-hidden="true">
-              <p>週1日から週5日まで、ご家族の介護状況やご本人のペースに合わせて利用日数を設定できます。<strong>無理なく通い続けられる環境</strong>をご家族とともに作ります。</p>
-            </div>
-          </div>
-        </li>
-
-        <li class="reasons_item fade-up">
-          <div class="reasons_num" aria-hidden="true">03</div>
-          <div class="reasons_body">
-            <button class="reasons_header" aria-expanded="false">
-              <h3>たっぷり7時間、日中を丸ごとお預かり</h3>
-              <span class="reasons_toggle_icon" aria-hidden="true">＋</span>
-            </button>
-            <div class="reasons_content" aria-hidden="true">
-              <p>朝の送迎から夕方のお見送りまで、最大7時間お預かりします。ご家族が安心して仕事や休息をとれるよう、<strong>日中の生活全体をサポート</strong>します。</p>
-            </div>
-          </div>
-        </li>
-
+  <section class="sec sec_features">
+    <div class="wrap">
+      <div class="sec_head"><h2>友遊が選ばれる3つの理由</h2></div>
+      <ol class="feat_list">
+        <li><h3>目が行き届く、少人数制のあたたかさ</h3><p>小規模施設だからこそ、スタッフひとりひとりがご利用者様の顔と名前、体調の変化を把握できます。施設の「大きさ」ではなく、<strong>人の手のぬくもり</strong>を大切にしています。</p><p class="feat_note">デイサービス 友遊は定員15名の小規模な施設です。</p></li>
+        <li><h3>週5日の柔軟な受け入れで、生活リズムをサポート</h3><p>週1日から週5日まで、ご家族の介護状況やご本人のペースに合わせて利用日数を設定できます。<strong>無理なく通い続けられる環境</strong>をご家族とともに作ります。</p></li>
+        <li><h3>たっぷり7時間、日中を丸ごとお預かり</h3><p>朝の送迎から夕方のお見送りまで、最大7時間お預かりします。ご家族が安心して仕事や休息をとれるよう、<strong>日中の生活全体をサポート</strong>します。</p><p class="feat_note">サービスの提供時間は、デイサービス 友遊が8:55〜16:05、友遊Ⅱが9:40〜16:50です。</p></li>
       </ol>
     </div>
   </section>
 
-  <!-- ===== 1日の流れ（ダイジェスト） ===== -->
-  <section class="top_flow_digest_area">
-    <div class="top_flow_digest_inner fade-up">
+  <section class="sec sec_facts" id="facts">
+    <div class="wrap">
+      <div class="sec_head"><h2>数字で見る友遊</h2><p>運営するNPO法人ふれあいサポート館アトリエは、相馬市で60年以上にわたり子どもたちとともに歩み、児童福祉事業と老人福祉事業を行っています。子ども達と高齢者が、生きがいを分かち合える場をめざしています。</p></div>
+      <ul class="facts">
+        <li><p class="facts_num"><strong>15</strong>名<span>／</span><strong>18</strong>名</p><p class="facts_label">利用定員（デイサービス 友遊／友遊Ⅱ）</p></li>
+        <li><p class="facts_num"><strong>75</strong>%<span>／</span><strong>60</strong>%</p><p class="facts_label">経験年数5年以上の介護職員の割合（友遊／友遊Ⅱ）</p></li>
+        <li><p class="facts_num"><strong>3</strong>人<span>／</span><strong>3</strong>人</p><p class="facts_label">在籍する看護職員（友遊／友遊Ⅱ）</p></li>
+        <li><p class="facts_num facts_num--text">送迎費 <strong>負担なし</strong></p><p class="facts_label">サービス提供地域（相馬市・新地町・南相馬市鹿島区）内（友遊Ⅱ）</p></li>
+      </ul>
+      <p class="facts_src">出典：厚生労働省「介護サービス情報公表システム」（デイサービス友遊は2025年12月1日、友遊Ⅱは2025年9月1日の記入内容）、ふれあいサポート館アトリエ公式サイト。人数・割合は記入時点のものです。</p>
+    </div>
+  </section>
 
-      <p class="section_sub_label">Daily Schedule</p>
-      <h2 class="section_main_heading">友遊での1日の流れ</h2>
-
-      <div class="flow_digest_wrap">
-        <div class="flow_digest_img">
-          <img src="./images/room.webp" alt="デイサービス 友遊 室内の様子" loading="lazy" decoding="async">
-        </div>
-        <div class="flow_digest_text">
-          <p>朝のお迎えから夕方のお見送りまで、最大７時間<br>
-          体操・入浴・昼食・おやつ・レクリエーションと充実したスケジュールで、<br>
-          毎日を楽しく、安心してお過ごしいただけます。</p>
-          <a href="./flow.html" class="more_btn">1日の流れを詳しく見る</a>
-        </div>
+  <section class="sec sec_day">
+    <div class="wrap day">
+      <img src="./images/opt/room.jpg" alt="デイサービス 友遊 室内の様子" loading="lazy">
+      <div>
+        <h2>友遊での1日の流れ</h2>
+        <p>朝のお迎えから夕方のお見送りまで、最大7時間<br>体操・入浴・昼食・おやつ・レクリエーションと充実したスケジュールで、<br>毎日を楽しく、安心してお過ごしいただけます。</p>
+        <a class="btn btn_line" href="./flow.html">1日の流れを詳しく見る</a>
       </div>
-
     </div>
   </section>
 
   <!-- ===== よくあるご質問（FAQ） ===== -->
-  <section class="top_faq_area fade-in-target">
+  <section class="sec sec_steps" id="steps">
+    <div class="wrap">
+      <div class="sec_head"><h2>ご見学・ご利用までの流れ</h2><p>はじめての方も、まずはお電話でお気軽にご相談ください。</p></div>
+      <ol class="steps">
+        <li><span class="steps_no" aria-hidden="true">1</span><h3>ご相談</h3><p>お電話（0244-36-3582）またはお問い合わせフォームからご連絡ください。担当のケアマネジャーがいらっしゃる場合は、ご一緒にご相談いただくとスムーズです。</p></li>
+        <li><span class="steps_no" aria-hidden="true">2</span><h3>施設見学・体験</h3><p>見学や体験も随時受け付けています。雰囲気やスタッフの様子を、実際にご覧ください。</p></li>
+        <li><span class="steps_no" aria-hidden="true">3</span><h3>利用日数のご相談</h3><p>ご本人のペースやご家族の状況に合わせて、担当ケアマネジャーと相談しながら、週1日から週5日までの最適な利用日数をご提案します。</p></li>
+        <li><span class="steps_no" aria-hidden="true">4</span><h3>ご利用開始</h3><p>ご自宅までお迎えに伺い、夕方のお見送りまで対応します。</p></li>
+      </ol>
+      <p class="steps_cta"><a class="btn btn_fill" href="tel:0244-36-3582">電話する　0244-36-3582</a><a class="btn btn_line" href="#contact">お問い合わせフォームへ</a></p>
+    </div>
+  </section>
+
+  <section class="top_faq_area">
     <div class="top_faq_inner">
-      <p class="section_sub_label">FAQ</p>
       <h2 class="section_main_heading">よくあるご質問</h2>
 
       <div class="faq_list">
@@ -489,16 +335,16 @@
 
       <div class="faq_contact_cta fade-up">
         <p>他にもご不明な点がございましたら、お気軽にお電話ください。</p>
-        <a href="tel:0244-36-3582" class="more_btn">📞 0244-36-3582</a>
+        <a href="tel:0244-36-3582" class="more_btn">電話 0244-36-3582</a>
       </div>
     </div>
   </section>
 
   <!-- ===== お知らせ ===== -->
-  <section class="top_news_area fade-in-target" id="news">
+  <section class="top_news_area" id="news">
     <div class="top_news_wrap">
 
-      <h3>News</h3>
+      <h3>お知らせ</h3>
 
       <!-- JS で最新3件が挿入される -->
       <div id="top_news_list" aria-busy="true">
@@ -516,231 +362,31 @@
     </div>
   </section>
 
-  <!-- ===== 事業概要 ===== -->
+  <!-- ===== 会社概要 ===== -->
   <section class="top_company_area" id="company">
-  <div class="top_company_wrap fade-up">
-    <h3>運営法人</h3>
-    <table class="company_table" style="margin-bottom: 3rem;">
-      <tr>
-        <th>法人名</th>
-        <td>特定非営利活動法人 ふれあいサポート館アトリエ</td>
-      </tr>
-      <tr>
-        <th>設立年月日</th>
-        <td>2003年7月22日</td>
-      </tr>
-      <tr>
-        <th>代表者</th>
-        <td>理事長 倉本 信之</td>
-      </tr>
-      <tr>
-        <th>所在地</th>
-        <td>〒976-0042 福島県相馬市中村字北町１－８</td>
-      </tr>
-      <tr>
-        <th>電話番号</th>
-        <td><a href="tel:0244-36-5420">0244-36-5420</a></td>
-      </tr>
-      <tr>
-        <th>FAX番号</th>
-        <td>0244-32-0965（FAX専用）</td>
-      </tr>
-      <tr>
-        <th>メール</th>
-        <td><a href="mailto:fureainpo@gmail.com">fureainpo@gmail.com</a></td>
-      </tr>
-      <tr>
-        <th>公式WEB</th>
-        <td>
-          <a href="http://www.fureai-support.jp" target="_blank" rel="noopener noreferrer">http://www.fureai-support.jp →</a>
-        </td>
-      </tr>
-    </table>
-
-    <h3>事業概要</h3>
-
-    <div class="company_facilities_grid">
-
-    <div class="company_facility_item">
-    <h4 style="margin-top: 1rem; margin-bottom: 0.5rem; font-size: 1.2rem; border-left: 4px solid var(--color-accent, #f39800); padding-left: 10px;">デイサービス 友遊</h4>
-    <table class="company_table" style="margin-bottom: 2.5rem;">
-      <tr>
-        <th>事業名</th>
-        <td>デイサービス 友遊</td>
-      </tr>
-      <tr>
-        <th>所在地</th>
-        <td>〒976-0036 福島県相馬市南飯渕字木関無９３</td>
-      </tr>
-      <tr>
-        <th>電話・FAX</th>
-        <td><a href="tel:0244-36-3582">0244-36-3582</a>/ FAX: 0244-36-3582</td>
-      </tr>
-      <tr>
-        <th>営業時間</th>
-        <td>平日 8:00〜17:00（土日祝・年末年始を除く）</td>
-      </tr>
-      <tr>
-        <th>指定番号</th>
-        <td>地域密着型通所介護・介護予防通所介護<br>（福島県 0770900504 号）</td>
-      </tr>
-      <tr>
-        <th>アクセス</th>
-        <td>
-          <a href="https://www.google.com/maps/search/?api=1&query=福島県相馬市南飯渕字木関無93" target="_blank" rel="noopener noreferrer">Google Map で開く →</a>
-        </td>
-      </tr>
-    </table>
+    <div class="top_company_wrap fade-up">
+      <h3>運営法人</h3>
+      <table class="company_table company_table--corp"><tr><th>法人名</th><td>特定非営利活動法人 ふれあいサポート館アトリエ</td></tr><tr><th>設立年月日</th><td>2003年7月22日</td></tr><tr><th>代表者</th><td>理事長 倉本 信之</td></tr><tr><th>所在地</th><td>〒976-0042 福島県相馬市中村字北町１－８</td></tr><tr><th>電話番号</th><td><a href="tel:0244-36-5420">0244-36-5420</a></td></tr><tr><th>FAX番号</th><td>0244-32-0965（FAX専用）</td></tr><tr><th>メール</th><td><a href="mailto:fureainpo@gmail.com">fureainpo@gmail.com</a></td></tr><tr><th>公式WEB</th><td><a href="http://www.fureai-support.jp" target="_blank" rel="noopener noreferrer">http://www.fureai-support.jp →</a></td></tr></table>
+      <h3 class="company_sub">事業概要</h3>
+      <div class="company_facilities_grid"><div class="company_facility_item"><h4>デイサービス 友遊</h4><table class="company_table"><tr><th>事業名</th><td>デイサービス 友遊</td></tr><tr><th>所在地</th><td>〒976-0026 福島県相馬市南飯渕字木関無９３</td></tr><tr><th>電話・FAX</th><td><a href="tel:0244-36-3582">0244-36-3582</a>/ FAX: 0244-36-3582</td></tr><tr><th>営業時間</th><td>平日 8:00〜17:00（土日祝・年末年始を除く）</td></tr><tr><th>指定番号</th><td>地域密着型通所介護・介護予防通所介護<br>（福島県 0770900504 号）</td></tr><tr><th>アクセス</th><td><a href="https://www.google.com/maps/search/?api=1&query=福島県相馬市南飯渕字木関無93" target="_blank" rel="noopener noreferrer">Google Map で開く →</a></td></tr></table></div><div class="company_facility_item"><h4>デイサービス 友遊Ⅱ</h4><table class="company_table"><tr><th>事業名</th><td>デイサービス 友遊Ⅱ</td></tr><tr><th>所在地</th><td>〒976-0042 福島県相馬市中村字北町１－８</td></tr><tr><th>電話・FAX</th><td><a href="tel:0244-26-5424">0244-26-5424</a>/ FAX: 0244-32-0965</td></tr><tr><th>営業時間</th><td>平日 8:45〜17:45（土日祝・お盆・年末年始を除く）</td></tr><tr><th>指定番号</th><td>地域密着型通所介護・介護予防通所介護<br>（福島県 0770900561 号）</td></tr><tr><th>アクセス</th><td><a href="https://www.google.com/maps/search/?api=1&query=福島県相馬市中村字北町1-8" target="_blank" rel="noopener noreferrer">Google Map で開く →</a></td></tr></table></div><div class="company_facility_item"><h4>居宅介護支援事業所 友遊</h4><table class="company_table"><tr><th>事業名</th><td>居宅介護支援事業所 友遊</td></tr><tr><th>所在地</th><td>〒976-0042 福島県相馬市中村字北町１－８</td></tr><tr><th>電話・FAX</th><td>TEL: <a href="tel:0244-32-0943">0244-32-0943</a> / FAX: 0244-32-0965</td></tr><tr><th>営業時間</th><td>平日 9:00〜17:00（土日祝・お盆・年末年始を除く）</td></tr><tr><th>指定番号</th><td>居宅介護支援（福島県 0770900629 号）</td></tr><tr><th>アクセス</th><td><a href="https://www.google.com/maps/search/?api=1&query=福島県相馬市中村字北町1-8" target="_blank" rel="noopener noreferrer">Google Map で開く →</a></td></tr></table></div><div class="company_facility_item"><h4>訪問介護サービス 友遊</h4><table class="company_table"><tr><th>事業名</th><td>訪問介護サービス 友遊</td></tr><tr><th>所在地</th><td>〒976-0042 福島県相馬市中村字北町１－８</td></tr><tr><th>電話・FAX</th><td>TEL: <a href="tel:0244-26-5424">0244-26-5424</a> / FAX: 0244-32-0965</td></tr><tr><th>営業時間</th><td>平日 8:30〜17:30<br>（お盆・年末年始を除く ※定休日も相談可）</td></tr><tr><th>指定番号</th><td>訪問介護（福島県 0770900611 号）</td></tr><tr><th>アクセス</th><td><a href="https://www.google.com/maps/search/?api=1&query=福島県相馬市中村字北町1-8" target="_blank" rel="noopener noreferrer">Google Map で開く →</a></td></tr></table></div><div class="company_facility_item"><h4>介護タクシー 友遊</h4><table class="company_table"><tr><th>事業名</th><td>介護タクシー 友遊</td></tr><tr><th>所在地</th><td>〒976-0042 福島県相馬市中村字北町１－８</td></tr><tr><th>電話・FAX</th><td><a href="tel:0244-26-5424">0244-26-5424</a>/ FAX: 0244-32-0965</td></tr><tr><th>営業時間</th><td>平日 8:30〜17:30</td></tr><tr><th>指定番号</th><td>一般乗用旅客自動車運送事業等</td></tr><tr><th>アクセス</th><td><a href="https://www.google.com/maps/search/?api=1&query=福島県相馬市中村字北町1-8" target="_blank" rel="noopener noreferrer">Google Map で開く →</a></td></tr></table></div></div>
     </div>
+  </section>
 
-    <div class="company_facility_item">
-    <h4 style="margin-bottom: 0.5rem; font-size: 1.2rem; border-left: 4px solid var(--color-accent, #f39800); padding-left: 10px;">デイサービス 友遊Ⅱ</h4>
-    <table class="company_table" style="margin-bottom: 2.5rem;">
-      <tr>
-        <th>事業名</th>
-        <td>デイサービス 友遊Ⅱ</td>
-      </tr>
-      <tr>
-        <th>所在地</th>
-        <td>〒976-0042 福島県相馬市中村字北町１－８</td>
-      </tr>
-      <tr>
-        <th>電話・FAX</th>
-        <td><a href="tel:0244-26-5424">0244-26-5424</a>/ FAX: 0244-32-0965</td>
-      </tr>
-      <tr>
-        <th>営業時間</th>
-        <td>平日 8:45〜17:45（土日祝・お盆・年末年始を除く）</td>
-      </tr>
-      <tr>
-        <th>指定番号</th>
-        <td>地域密着型通所介護・介護予防通所介護<br>（福島県 0770900561 号）</td>
-      </tr>
-      <tr>
-        <th>アクセス</th>
-        <td>
-          <a href="https://www.google.com/maps/search/?api=1&query=%E7%A6%8F%E5%B3%B6%E7%9C%8C%E7%9B%B8%E9%A6%AC%E5%B8%82%E4%B8%AD%E6%9D%91%E5%AD%97%E5%8C%97%E7%94%BA1-8" target="_blank" rel="noopener noreferrer">Google Map で開く →</a>
-        </td>
-      </tr>
-    </table>
-    </div>
-
-    <div class="company_facility_item">
-    <h4 style="margin-bottom: 0.5rem; font-size: 1.2rem; border-left: 4px solid var(--color-accent, #f39800); padding-left: 10px;">居宅介護支援事業所 友遊</h4>
-    <table class="company_table" style="margin-bottom: 2.5rem;">
-      <tr>
-        <th>事業名</th>
-        <td>居宅介護支援事業所 友遊</td>
-      </tr>
-      <tr>
-        <th>所在地</th>
-        <td>〒976-0042 福島県相馬市中村字北町１－８</td>
-      </tr>
-      <tr>
-        <th>電話・FAX</th>
-        <td>TEL: <a href="tel:0244-32-0943">0244-32-0943</a> / FAX: 0244-32-0965</td>
-      </tr>
-      <tr>
-        <th>営業時間</th>
-        <td>平日 9:00〜17:00（土日祝・お盆・年末年始を除く）</td>
-      </tr>
-      <tr>
-        <th>指定番号</th>
-        <td>居宅介護支援（福島県 0770900629 号）</td>
-      </tr>
-      <tr>
-        <th>アクセス</th>
-        <td>
-          <a href="https://www.google.com/maps/search/?api=1&query=%E7%A6%8F%E5%B3%B6%E7%9C%8C%E7%9B%B8%E9%A6%AC%E5%B8%82%E4%B8%AD%E6%9D%91%E5%AD%97%E5%8C%97%E7%94%BA1-8" target="_blank" rel="noopener noreferrer">Google Map で開く →</a>
-        </td>
-      </tr>
-    </table>
-    </div>
-
-    <div class="company_facility_item">
-    <h4 style="margin-bottom: 0.5rem; font-size: 1.2rem; border-left: 4px solid var(--color-accent, #f39800); padding-left: 10px;">訪問介護サービス 友遊</h4>
-    <table class="company_table" style="margin-bottom: 2.5rem;">
-      <tr>
-        <th>事業名</th>
-        <td>訪問介護サービス 友遊</td>
-      </tr>
-      <tr>
-        <th>所在地</th>
-        <td>〒976-0042 福島県相馬市中村字北町１－８</td>
-      </tr>
-      <tr>
-        <th>電話・FAX</th>
-        <td>TEL: <a href="tel:0244-26-5424">0244-26-5424</a> / FAX: 0244-32-0965</td>
-      </tr>
-      <tr>
-        <th>営業時間</th>
-        <td>平日 8:30〜17:30<br>（お盆・年末年始を除く ※定休日も相談可）</td>
-      </tr>
-      <tr>
-        <th>指定番号</th>
-        <td>訪問介護（福島県 0770900611 号）</td>
-      </tr>
-      <tr>
-        <th>アクセス</th>
-        <td>
-          <a href="https://www.google.com/maps/search/?api=1&query=%E7%A6%8F%E5%B3%B6%E7%9C%8C%E7%9B%B8%E9%A6%AC%E5%B8%82%E4%B8%AD%E6%9D%91%E5%AD%97%E5%8C%97%E7%94%BA1-8" target="_blank" rel="noopener noreferrer">Google Map で開く →</a>
-        </td>
-      </tr>
-    </table>
-    </div>
-
-    <div class="company_facility_item">
-    <h4 style="margin-bottom: 0.5rem; font-size: 1.2rem; border-left: 4px solid var(--color-accent, #f39800); padding-left: 10px;">介護タクシー 友遊</h4>
-    <table class="company_table">
-      <tr>
-        <th>事業名</th>
-        <td>介護タクシー 友遊</td>
-      </tr>
-      <tr>
-        <th>所在地</th>
-        <td>〒976-0042 福島県相馬市中村字北町１－８</td>
-      </tr>
-      <tr>
-        <th>電話・FAX</th>
-        <td><a href="tel:0244-26-5424">0244-26-5424</a>/ FAX: 0244-32-0965</td>
-      </tr>
-      <tr>
-        <th>営業時間</th>
-        <td>平日 8:30〜17:30</td>
-      </tr>
-      <tr>
-        <th>指定番号</th>
-        <td>一般乗用旅客自動車運送事業等<br></td>
-      </tr>
-      <tr>
-        <th>アクセス</th>
-        <td>
-          <a href="https://www.google.com/maps/search/?api=1&query=%E7%A6%8F%E5%B3%B6%E7%9C%8C%E7%9B%B8%E9%A6%AC%E5%B8%82%E4%B8%AD%E6%9D%91%E5%AD%97%E5%8C%97%E7%94%BA1-8" target="_blank" rel="noopener noreferrer">Google Map で開く →</a>
-        </td>
-      </tr>
-    </table>
-    </div>
-
-    </div><!-- /.company_facilities_grid -->
-
-  </div>
-</section>
   <!-- ===== お問い合わせ ===== -->
   <section class="top_contact_area" id="contact">
     <div class="top_contact_inner fade-up">
 
       <!-- アコーディオン見出し（クリックで開閉） -->
-      <button class="contact_accordion_header" aria-expanded="true" aria-controls="contact_form_body">
+      <button class="contact_accordion_header" aria-expanded="false" aria-controls="contact_form_body">
         <div class="contact_accordion_label">
-          <p class="section_sub_label">Contact</p>
           <h2 class="section_main_heading">お問い合わせ</h2>
-          <p class="contact_lead">見学・ご相談など、どんな小さなことでもお気軽にどうぞ。<br>担当スタッフが丁寧にご対応いたします。</p>
+          <p class="contact_lead">見学・ご相談など、どんな小さなことでもお気軽にどうぞ。<br>担当スタッフが丁寧にご対応いたします。<br>見学やご相談は、お電話またはこのフォームからご連絡ください。</p>
         </div>
-        <span class="contact_accordion_icon" aria-hidden="true">－</span>
+        <span class="contact_accordion_icon" aria-hidden="true">＋</span>
       </button>
 
-      <!-- フォーム本体（初期展開） -->
-      <div id="contact_form_body" class="contact_accordion_body is-open" aria-hidden="false">
+      <!-- フォーム本体（初期非表示） -->
+      <div id="contact_form_body" class="contact_accordion_body" aria-hidden="true">
 
         <form id="contactForm" novalidate>
 
@@ -807,75 +453,19 @@
   </section>
 
   <!-- ===== フッター ===== -->
-  <footer>
-    <div class="footer_inner">
-
-      <!-- 左カラム：施設情報 -->
-      <div class="footer_left">
-
-        <div class="footer_logo">
-          <a href="./index.html">デイサービス 友遊</a>
-        </div>
-
-        <!-- 事業所1：デイサービス 友遊 -->
-        <div class="footer_office">
-          <address class="footer_address">
-            <p>〒976-0036<br>福島県相馬市南飯渕字木関無９３</p>
-            <a href="https://www.google.com/maps/search/?api=1&query=福島県相馬市南飯渕字木関無93" class="footer_map" target="_blank" rel="noopener noreferrer">【Google Map】</a>
-          </address>
-          <div class="footer_tel">
-            <a href="tel:0244-36-3582">
-              <img src="https://placehold.jp/20x20.png" alt="電話アイコン" loading="lazy" decoding="async">
-              <span class="footer_tel_num">0244-36-3582</span>
-            </a>
-            <p class="footer_tel_hours">営業時間 平日8:30〜17:30</p>
-          </div>
-        </div>
-
-        <hr class="footer_divider">
-        <!-- 事業所2：デイサービス 友遊Ⅱ -->
-        <div class="footer_office">
-          <address class="footer_address">
-            <p>〒976-0042<br>福島県相馬市中村字北町１−８</p>
-            <a href="https://www.google.com/maps/search/?api=1&query=福島県相馬市中村字北町1-8" class="footer_map" target="_blank" rel="noopener noreferrer">【Google Map】</a>
-          </address>
-          <div class="footer_tel">
-            <a href="tel:0244-26-5424">
-              <img src="https://placehold.jp/20x20.png" alt="電話アイコン" loading="lazy" decoding="async">
-              <span class="footer_tel_num">0244-26-5424</span>
-            </a>
-            <p class="footer_tel_hours">営業時間 平日8:45〜17:45</p>
-          </div>
-        </div>
-
+  <footer class="ft">
+    <div class="ft_inner">
+      <div class="ft_head">
+        <p class="ft_org">特定非営利活動法人ふれあいサポート館アトリエ</p>
+        <p class="ft_name">介護(予防)事業 友遊</p>
       </div>
-
-      <!-- 右カラム：サイトマップ -->
-      <nav class="footer_nav" aria-label="フッターナビゲーション">
-        <ul class="footer_nav_list">
-          <li><a href="./index.html#news">▶ お知らせ</a></li>
-          <li>
-            <span class="footer_nav_parent">▼ サービス案内</span>
-            <ul class="footer_nav_sub">
-              <li><a href="service.html#service1">居宅介護支援事業所 友遊</a></li>
-              <li><a href="service.html#service2">デイサービス友遊</a></li>
-              <li><a href="service.html#service3">デイサービス友遊Ⅱ</a></li>
-              <li><a href="service.html#service4">訪問介護サービス 友遊</a></li>
-              <li><a href="service.html#taxi">介護タクシー 友遊</a></li>
-            </ul>
-          </li>
-          <li><a href="./index.html#company">▶ 運営法人</a></li>
-          <li><a href="./recruit.html">▶ 求人情報</a></li>
-        </ul>
+      <ul class="ft_offices"><li><strong>デイサービス 友遊</strong><span>〒976-0026 相馬市南飯渕字木関無93</span><a href="tel:0244-36-3582">TEL 0244-36-3582</a><span>受付 平日 8:00〜17:00</span><span>営業時間 平日8:30〜17:30</span><a class="ft_map" href="https://www.google.com/maps/search/?api=1&query=福島県相馬市南飯渕字木関無93" target="_blank" rel="noopener noreferrer">【Google Map】</a></li><li><strong>デイサービス 友遊Ⅱ</strong><span>〒976-0042 相馬市中村字北町1-8</span><a href="tel:0244-26-5424">TEL 0244-26-5424</a><span>受付 平日 8:45〜17:45</span><a class="ft_map" href="https://www.google.com/maps/search/?api=1&query=福島県相馬市中村字北町1-8" target="_blank" rel="noopener noreferrer">【Google Map】</a></li><li><strong>訪問介護サービス 友遊</strong><span>〒976-0042 相馬市中村字北町1-8</span><a href="tel:0244-26-5424">TEL 0244-26-5424</a><span>受付 平日 8:30〜17:30</span><a class="ft_map" href="https://www.google.com/maps/search/?api=1&query=福島県相馬市中村字北町1-8" target="_blank" rel="noopener noreferrer">【Google Map】</a></li><li><strong>居宅介護支援事業所 友遊</strong><span>〒976-0042 相馬市中村字北町1-8</span><a href="tel:0244-32-0943">TEL 0244-32-0943</a><span>受付 平日 9:00〜17:00</span><a class="ft_map" href="https://www.google.com/maps/search/?api=1&query=福島県相馬市中村字北町1-8" target="_blank" rel="noopener noreferrer">【Google Map】</a></li><li><strong>介護タクシー 友遊</strong><span>〒976-0042 相馬市中村字北町1-8</span><a href="tel:0244-26-5424">TEL 0244-26-5424</a><span>営業時間 平日 8:30〜17:30</span><a class="ft_map" href="https://www.google.com/maps/search/?api=1&query=福島県相馬市中村字北町1-8" target="_blank" rel="noopener noreferrer">【Google Map】</a></li></ul>
+      <nav class="ft_nav" aria-label="フッターナビゲーション">
+        <a href="./index.html">ホーム</a><a href="./service.html">施設案内</a><a href="./flow.html">1日の流れ</a><a href="./index.html#news">お知らせ</a><a href="./index.html#company">運営法人</a><a href="./documents.html">掲示資料</a><a href="./recruit.html">求人情報</a>
       </nav>
-
-    </div><!-- /.footer_inner -->
-
-    <!-- コピーライト -->
-    <div class="footer_copy">
-      <p>©介護(予防)事業 友遊</p>
+      <ul class="ft_services" aria-label="サービス案内"><li class="ft_services_label">サービス案内</li><li><a href="service.html#service1">居宅介護支援事業所 友遊</a></li><li><a href="service.html#service2">デイサービス友遊</a></li><li><a href="service.html#service3">デイサービス友遊Ⅱ</a></li><li><a href="service.html#service4">訪問介護サービス 友遊</a></li><li><a href="service.html#taxi">介護タクシー 友遊</a></li></ul>
+      <p class="ft_copy">© 介護(予防)事業 友遊</p>
     </div>
-
   </footer>
 
   <!-- ===== アクセシビリティパネル ===== -->
@@ -892,6 +482,7 @@
 
   <!-- サイト共通設定（GAS URL など） -->
   <script src="./config.js"></script>
+  <script src="./js/site.js"></script>
 
   <script>
     // ハンバーガーメニュー開閉
@@ -1354,10 +945,10 @@
             return;
           }
 
-          // 日付降順ソート後、最新3件のみ表示
-          data.sort(function (a, b) {
-            return new Date(b.date || 0) - new Date(a.date || 0);
-          });
+          // 新しい順に並べる（日付の読み取りは js/site.js。読み込めない場合は届いた順のまま）
+          if (window.YuyuNews) { window.YuyuNews.sortByDate(data); }
+
+          // 最新3件のみ表示
           var frag = document.createDocumentFragment();
           data.slice(0, 3).forEach(function (item, i) {
             frag.appendChild(createCard(item, i));
@@ -1429,11 +1020,11 @@
       var h = new Date().getHours();
       var msg;
       if (h >= 6 && h < 12) {
-        msg = 'おはようございます！\n今日も元気に営業中です🍀';
+        msg = 'おはようございます！\n今日も元気に営業中です';
       } else if (h >= 12 && h < 18) {
-        msg = 'こんにちは！\nご相談はお気軽にどうぞ🍀';
+        msg = 'こんにちは！\nご相談はお気軽にどうぞ';
       } else {
-        msg = 'こんばんは🌙\n夜間のお問い合わせは\nフォームからお願いします';
+        msg = 'こんばんは\n夜間のお問い合わせは\nフォームからお願いします';
       }
       showBubble(msg, 4000);
     }
@@ -1449,7 +1040,7 @@
         img.removeEventListener('animationend', handler);
       });
       /* 吹き出し（4秒表示） */
-      showBubble('メッセージを送りました！\n担当者に伝えますね🍀', 4000);
+      showBubble('メッセージを送りました！\n担当者に伝えますね', 4000);
     };
 
     /* ── 機能3：パトロール ───────────────── */
@@ -1458,7 +1049,7 @@
       patrolDone = true;
 
       /* 吹き出しを先に出して 0.8s 後にパトロール開始 */
-      showBubble('一番下まで見てくれてありがとう！🍀');
+      showBubble('一番下まで見てくれてありがとう！');
       setTimeout(function () {
         mascot.classList.add('is-patrolling');
         /* アニメーション終了後にクリーンアップ */
@@ -1491,27 +1082,9 @@
   </script>
 
 
-<a href="./index.html#contact" class="floating-contact">📞 見学・お問い合わせ</a>
-
-  <!-- ===== fade-in-target フェードイン JS ===== -->
-  <script>
-  (function () {
-    var targets = document.querySelectorAll('.fade-in-target');
-    if (!targets.length || !window.IntersectionObserver) {
-      targets.forEach(function (el) { el.classList.add('is-visible'); });
-      return;
-    }
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.08 });
-    targets.forEach(function (el) { observer.observe(el); });
-  }());
-  </script>
-
+  <div class="m_cta" role="group" aria-label="お電話・お問い合わせ">
+    <a class="m_cta_tel" href="tel:0244-36-3582"><small>お電話</small><strong>0244-36-3582</strong></a>
+    <a class="m_cta_form" href="./index.html#contact">お問い合わせ</a>
+  </div>
 </body>
 </html>
