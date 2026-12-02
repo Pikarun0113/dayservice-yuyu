@@ -365,13 +365,19 @@ body.a11y-contrast #nav_toggle span { background: #ffec00; }
 .sec_facts .sec_head p { max-width: 44em; }
 .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; list-style: none; }
 .facts li { padding: 26px 18px 22px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; text-align: center; }
-.facts_num { margin-bottom: 10px; color: var(--green-deep); font-family: var(--font-head); font-size: 1.8rem; font-weight: 700; line-height: 1.3; }
-.facts_num strong { font-size: 4.2rem; letter-spacing: .01em; }
-.facts_num span { margin: 0 6px; color: var(--sub); font-weight: 400; }
-.facts_num--text strong { display: block; font-size: 3.2rem; }
-.facts_label { color: var(--sub); font-size: 1.35rem; line-height: 1.7; }
+.facts li { display: flex; flex-direction: column; }
+.facts_title { margin-bottom: 16px; color: var(--ink); font-size: 1.4rem; font-weight: 700; line-height: 1.5; }
+.facts_pair { display: grid; grid-template-columns: 1fr 1fr; margin-top: auto; margin-bottom: auto; }
+.facts_pair > div { padding: 0 6px; }
+.facts_pair > div + div { border-left: 1px dashed var(--line); }
+.facts_pair dt { margin-bottom: 6px; color: var(--sub); font-size: 1.2rem; line-height: 1.4; }
+.facts_pair dd { color: var(--green-deep); font-family: var(--font-head); font-size: 1.6rem; font-weight: 700; line-height: 1.2; white-space: nowrap; }
+.facts_pair strong { font-size: 3.6rem; letter-spacing: .01em; }
+.facts_single { margin-top: auto; margin-bottom: auto; color: var(--green-deep); font-family: var(--font-head); line-height: 1.2; }
+.facts_single strong { font-size: 3.2rem; }
+.facts_note { margin-top: 12px; color: var(--sub); font-size: 1.2rem; line-height: 1.6; }
 .facts_src { margin-top: 20px; color: var(--sub); font-size: 1.25rem; line-height: 1.7; }
-@media (max-width: 900px) { .facts { grid-template-columns: repeat(2, 1fr); } .facts_num strong { font-size: 3.4rem; } }
+@media (max-width: 900px) { .facts { grid-template-columns: repeat(2, 1fr); } .facts_pair strong { font-size: 3.2rem; } .facts_single strong { font-size: 2.8rem; } }
 
 /* ============================================================
    使いやすさの改善（js/site.js と対）
