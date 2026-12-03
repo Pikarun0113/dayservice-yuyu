@@ -2864,7 +2864,7 @@ body.a11y-contrast .sjn_item.is-active {
   padding: 20px;
 }
 
-/* ひかるくん動画（スプラッシュ用） */
+/* ゆうゆう動画（スプラッシュ用） */
 .splash_mascot {
   width: 120px;
   height: 120px;
@@ -3185,13 +3185,13 @@ body.a11y-contrast .news_loading_dot {
 
 /* ============================================================
    【3-A】アクセシビリティパネル（固定UI）
-   - ひかるくん(100px+bottom20px=top120px)の上に積む
+   - ゆうゆう(100px+bottom20px=top120px)の上に積む
    - bottom: 140px = 120px + 20px(余白)
 ============================================================ */
 #a11y_panel {
   position: fixed;
   right: 22px;
-  bottom: 140px;               /* ひかるくんの上に配置（重なり防止） */
+  bottom: 140px;               /* ゆうゆうの上に配置（重なり防止） */
   z-index: 900;
   display: flex;
   flex-direction: column;
@@ -3240,7 +3240,7 @@ body.a11y-contrast .news_loading_dot {
   letter-spacing: 0;
 }
 
-/* スマホでは少し小さく・ひかるくん(70px+bottom20px=top90px)の上に積む */
+/* スマホでは少し小さく・ゆうゆう(70px+bottom20px=top90px)の上に積む */
 @media screen and (max-width: 767px) {
   #a11y_panel {
     right: 14px;
@@ -4468,7 +4468,7 @@ body.a11y-contrast .contact_accordion_icon {
   line-height: 1.9;
 }
 
-/* ── ひかるくん動画 ── */
+/* ── ゆうゆう動画 ── */
 .thanks_mascot video {
   display: block;
   max-width: 300px;
@@ -4567,7 +4567,7 @@ body.a11y-contrast .thanks_area > .thanks_inner > p {
   color: #555;
 }
 
-/* ── ひかるくんエリア ── */
+/* ── ゆうゆうエリア ── */
 .thanks_mascot {
   position: relative;
   display: inline-flex;
@@ -4811,7 +4811,7 @@ body.a11y-contrast .flow_lead_inner p {
 
 
 /* ============================================================
-   flow.html：ひかるくんと一緒に戻るセクション
+   flow.html：ゆうゆうと一緒に戻るセクション
 ============================================================ */
 
 .flow_hikaru_return_area {
@@ -4971,7 +4971,7 @@ body.a11y-contrast .header_tel_icon {
 }
 
 /* ============================================================
-   ひかるくんマスコット
+   ゆうゆうマスコット
 ============================================================ */
 
 /* ── コンテナ ── */
@@ -5070,7 +5070,7 @@ body.a11y-contrast .header_tel_icon {
   animation: hikaruPatrol 6.5s linear forwards;
 }
 
-/* パトロール中：ひかるくんをぱたぱたバウンドさせる */
+/* パトロール中：ゆうゆうをぱたぱたバウンドさせる */
 #hikaruMascot.is-patrolling #hikaruImg {
   animation: hikaruFloat 0.42s ease-in-out infinite !important;
 }

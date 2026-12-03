@@ -305,7 +305,7 @@
   <main class="page_wrap" role="main">
     <div class="error_card">
 
-      <!-- ひかるくん動画 -->
+      <!-- ゆうゆう動画 -->
       <div class="hikaru_area">
         <video
           id="hikaruVid"
@@ -317,7 +317,7 @@
           loop
           playsinline
           preload="auto"
-          aria-label="申し訳なさそうなひかるくん"
+          aria-label="申し訳なさそうなゆうゆう"
         ></video>
         <p class="hikaru_caption" id="hikaruCaption" aria-live="polite">ごめんなさい… 🙏</p>
       </div>
@@ -327,7 +327,7 @@
         <div class="error_num" aria-hidden="true">404</div>
         <h1 class="error_title">ページが見つかりませんでした</h1>
         <p class="error_message">
-          ひかるくんも一緒に探しましたが、<br>
+          ゆうゆうも一緒に探しましたが、<br>
           お探しのページは見つからなかったようです…。<br>
           URLをお確かめいただくか、<br>
           トップページからもう一度お探しください。
@@ -366,7 +366,7 @@
       vid.addEventListener('error', function () {
         var img       = document.createElement('img');
         img.src       = 'images/hikaru_mascot.png';
-        img.alt       = '申し訳なさそうなひかるくん';
+        img.alt       = '申し訳なさそうなゆうゆう';
         img.className = vid.className;
         vid.parentNode.replaceChild(img, vid);
       });
@@ -376,13 +376,13 @@
       });
     }
 
-    /* ── ひかるくんのひとことをローテーション ── */
+    /* ── ゆうゆうのひとことをローテーション ── */
     var MESSAGES = [
       'ごめんなさい… 🙏',
       'いっしょに探すよ！🍀',
       'あれれ？ないな〜😅',
       'トップに戻ろう！✨',
-      'ひかるくんも迷子…😢',
+      'ゆうゆうも迷子…😢',
       '見つかりますように🌟'
     ];
     var caption = document.getElementById('hikaruCaption');

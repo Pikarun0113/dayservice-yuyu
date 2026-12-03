@@ -24,6 +24,20 @@
   <!-- スクロールプログレスバー（JS制御） -->
   <div id="scroll_progress" aria-hidden="true"></div>
 
+  <!-- ===== スプラッシュ画面(開いたときのモーション) ===== -->
+  <div id="splash" role="status" aria-label="読み込み中">
+    <div class="splash_inner">
+      <div class="splash_mascot" aria-hidden="true">
+        <video autoplay muted playsinline>
+          <source src="./images/hikaru_intro.webm" type="video/webm">
+          <source src="./images/hikaru_intro.mp4" type="video/mp4">
+        </video>
+      </div>
+      <p class="splash_name">介護(予防)事業 友遊</p>
+      <p class="splash_tagline">住み慣れた地域で、あなたらしい暮らしを</p>
+    </div>
+  </div>
+
   <!-- ===== ヘッダー ===== -->
   <header class="top_header">
     <div class="hd">
@@ -817,7 +831,7 @@
         });
         /* アコーディオンパネルが閉じていれば自動スクロール */
         successEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        /* ひかるくんお祝い演出 */
+        /* ゆうゆうお祝い演出 */
         if (typeof window.hikaruCelebrate === 'function') {
           window.hikaruCelebrate();
         }
@@ -978,18 +992,18 @@
     }());
   </script>
 
-  <!-- ===== ひかるくんマスコット HTML ===== -->
+  <!-- ===== ゆうゆうマスコット HTML ===== -->
   <div id="hikaruMascot" aria-hidden="true">
     <div id="hikaruBubble" role="status"></div>
     <a href="hikaru.html" id="hikaruLink" target="_blank" rel="noopener noreferrer"
-       aria-label="ひかるくんのへや（別タブで開きます）" aria-hidden="false">
+       aria-label="ゆうゆうのへや（別タブで開きます）" aria-hidden="false">
       <video id="hikaruImg" src="images/hikaru_dance.mp4"
              autoplay muted loop playsinline
              poster="images/hikaru_dance.mp4"></video>
     </a>
   </div>
 
-  <!-- ===== ひかるくんマスコット JS ===== -->
+  <!-- ===== ゆうゆうマスコット JS ===== -->
   <script>
   (function () {
 

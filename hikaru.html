@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ひかるくんのへや | 【公式】デイサービス 友遊</title>
+  <title>ゆうゆうのへや | 【公式】デイサービス 友遊</title>
   <meta name="robots" content="noindex">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Noto+Sans+JP:wght@400;700;900&family=Nunito:wght@800;900&display=swap" rel="stylesheet">
   <style>
     /* ============================================================
-       ひかるくんのへや(技術てんこもり版)
+       ゆうゆうのへや(技術てんこもり版)
        外部ライブラリなし。ブラウザ標準の機能だけで動かしています。
     ============================================================ */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -119,7 +119,7 @@
     @keyframes chWave { 0%, 100% { translate: 0 0; } 50% { translate: 0 -7px; } }
     .hikaru_subtitle { margin-top: 14px; color: var(--deep); font-size: .95rem; font-weight: 700; line-height: 1.7; }
 
-    /* ---------- ひかるくん ---------- */
+    /* ---------- ゆうゆう ---------- */
     #hikaruStage {
       position: relative;
       display: inline-block;
@@ -334,7 +334,7 @@
       font: 700 .9rem/1 'Noto Sans JP', sans-serif;
       cursor: pointer;
     }
-    /* View Transitions: ひかるくんの位置から円く広がる */
+    /* View Transitions: ゆうゆうの位置から円く広がる */
     ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
     ::view-transition-new(egg) { animation: eggIn .7s cubic-bezier(.2,.8,.2,1) both; }
     ::view-transition-old(egg) { animation: eggOut .45s cubic-bezier(.5,0,.8,.3) both; }
@@ -749,20 +749,20 @@
 
   <main class="hikaru_page">
 
-    <p class="room_en" aria-hidden="true">HIKARU'S ROOM</p>
+    <p class="room_en" aria-hidden="true">YUYU'S ROOM</p>
     <h1 class="hikaru_title" id="roomTitle">
-      <span class="sr">ひかるくんのへや</span>
-      <span aria-hidden="true"><span class="ch" style="--i:0">🍀</span> <span class="ch" style="--i:1">ひ</span><span class="ch" style="--i:2">か</span><span class="ch" style="--i:3">る</span><span class="ch" style="--i:4">く</span><span class="ch" style="--i:5">ん</span><span class="ch" style="--i:6">の</span><span class="ch" style="--i:7">へ</span><span class="ch" style="--i:8">や</span></span>
+      <span class="sr">ゆうゆうのへや</span>
+      <span aria-hidden="true"><span class="ch" style="--i:0">🍀</span> <span class="ch" style="--i:1">ゆ</span><span class="ch" style="--i:2">う</span><span class="ch" style="--i:3">ゆ</span><span class="ch" style="--i:4">う</span><span class="ch" style="--i:5">の</span><span class="ch" style="--i:6">へ</span><span class="ch" style="--i:7">や</span></span>
     </h1>
-    <p class="hikaru_subtitle">クリックして、ひかるくんと遊ぼう！<br>引っぱって離すと、びよーんと戻るよ。</p>
+    <p class="hikaru_subtitle">クリックして、ゆうゆうと遊ぼう！<br>引っぱって離すと、びよーんと戻るよ。</p>
 
-    <div id="hikaruStage" role="button" tabindex="0" aria-label="ひかるくんをクリックして遊ぶ（Enterキーでも操作できます）">
+    <div id="hikaruStage" role="button" tabindex="0" aria-label="ゆうゆうをクリックして遊ぶ（Enterキーでも操作できます）">
       <div id="hikaruSpring">
         <div id="hikaruTilt">
           <div class="halo" aria-hidden="true"></div>
           <div id="speechBubble" role="status" aria-live="polite" aria-atomic="true"></div>
           <video id="bigHikaru" src="images/hikaru.mp4.mp4" poster="images/hikaru_mascot.png"
-                 autoplay muted loop playsinline preload="auto" aria-label="ひかるくん"></video>
+                 autoplay muted loop playsinline preload="auto" aria-label="ゆうゆう"></video>
         </div>
       </div>
       <div class="stage_shadow" id="stageShadow" aria-hidden="true"></div>
@@ -779,7 +779,7 @@
     <!-- あそぶ -->
     <section class="panel" aria-labelledby="gameTitle">
       <p class="room_en" aria-hidden="true">GAMES</p>
-      <h2 id="gameTitle">ひかるくんとあそぶ</h2>
+      <h2 id="gameTitle">ゆうゆうとあそぶ</h2>
       <div class="picker reveal" id="gamePicker">
         <p class="picker_group" id="pickBody">からだを動かすあそび</p>
         <div class="picker_row" role="group" aria-labelledby="pickBody">
@@ -793,14 +793,14 @@
           </button>
           <button type="button" class="pick" data-game="race" aria-pressed="false" aria-controls="g_race">
             <svg viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="14" fill="#e9f0e2"/><path d="M4 40h44" stroke="#9aa79a" stroke-width="3" stroke-dasharray="6 5"/><path d="M10 31l4-9h18l7 9h4v6H8v-6z" fill="#e2572b"/><path d="M17 24h7v6h-10zM27 24h5l4 6h-9z" fill="#cfeefc"/><circle cx="16" cy="37" r="5" fill="#2b3440"/><circle cx="37" cy="37" r="5" fill="#2b3440"/></svg>
-            <b>ひかるくん<wbr>カートレース</b><span>8台で走る3周のレース</span>
+            <b>ゆうゆう<wbr>カートレース</b><span>8台で走る3周のレース</span>
           </button>
         </div>
         <p class="picker_group" id="pickHead">あたまを使うあそび</p>
         <div class="picker_row" role="group" aria-labelledby="pickHead">
           <button type="button" class="pick" data-game="slide" aria-pressed="false" aria-controls="g_slide">
             <svg viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="14" fill="#f4f8ef"/><g fill="#7bd14a"><rect x="8" y="8" width="11" height="11" rx="3"/><rect x="21" y="8" width="11" height="11" rx="3"/><rect x="34" y="8" width="11" height="11" rx="3"/><rect x="8" y="21" width="11" height="11" rx="3"/><rect x="34" y="21" width="11" height="11" rx="3"/><rect x="8" y="34" width="11" height="11" rx="3"/><rect x="21" y="34" width="11" height="11" rx="3"/><rect x="34" y="34" width="11" height="11" rx="3"/></g><rect x="21" y="21" width="11" height="11" rx="3" fill="none" stroke="#3f8f2a" stroke-width="2" stroke-dasharray="3 2"/></svg>
-            <b>ひかるくん<wbr>スライドパズル</b><span>タイルをすべらせて絵を戻す</span>
+            <b>ゆうゆう<wbr>スライドパズル</b><span>タイルをすべらせて絵を戻す</span>
           </button>
           <button type="button" class="pick" data-game="bloom" aria-pressed="false" aria-controls="g_bloom">
             <svg viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="14" fill="#fbf3f6"/><g fill="#cfe3c4"><circle cx="12" cy="12" r="4"/><circle cx="40" cy="12" r="4"/><circle cx="12" cy="40" r="4"/><circle cx="40" cy="40" r="4"/></g><g fill="#4caf2a"><circle cx="22" cy="22" r="6"/><circle cx="30" cy="22" r="6"/><circle cx="22" cy="30" r="6"/><circle cx="30" cy="30" r="6"/></g><circle cx="26" cy="26" r="2.5" fill="#f5c23b"/></svg>
@@ -817,7 +817,7 @@
         <div class="game_card" id="g_catch" data-game="catch" role="region" aria-labelledby="h_catch" tabindex="-1" hidden>
           <button type="button" class="card_close" data-close>一覧へもどる</button>
           <h3 id="h_catch">クローバーキャッチ</h3>
-          <p>空から落ちてくるクローバーを、ひかるくんの帽子で受け止めよう。金色の四つ葉は5点、時計は残り時間がのびる。かみなり雲に当たると減点でしびれるよ。制限時間は45秒。</p>
+          <p>空から落ちてくるクローバーを、ゆうゆうの帽子で受け止めよう。金色の四つ葉は5点、時計は残り時間がのびる。かみなり雲に当たると減点でしびれるよ。制限時間は45秒。</p>
           <p>マウス・指・キーボードの ← →・ゲームパッド・スマホの傾きで動かせます。</p>
           <p class="game_best">BEST <span id="catchBest">0</span></p>
           <button type="button" class="game_btn" id="catchOpen">あそぶ</button>
@@ -840,15 +840,15 @@
         </div>
         <div class="game_card" id="g_race" data-game="race" role="region" aria-labelledby="h_race" tabindex="-1" hidden>
           <button type="button" class="card_close" data-close>一覧へもどる</button>
-          <h3 id="h_race">ひかるくんカートレース</h3>
-          <p>8台で走る3周のレース。コースは10本。ひかるくんは最後尾からスタートします。速すぎるとタイヤがすべって外へふくらむので、矢印の看板が見えたら手前でブレーキ。木や看板にぶつかるとスピンします。</p>
+          <h3 id="h_race">ゆうゆうカートレース</h3>
+          <p>8台で走る3周のレース。コースは10本。ゆうゆうは最後尾からスタートします。速すぎるとタイヤがすべって外へふくらむので、矢印の看板が見えたら手前でブレーキ。木や看板にぶつかるとスピンします。</p>
           <p>↑ アクセル、↓ ブレーキ、← → ハンドル。スマホは画面のボタン、ゲームパッドやスマホの傾きでも動かせます。</p>
           <p class="game_best">BEST <span id="raceBestCourse">友遊サーキット</span>　かんたん <span id="raceBest_easy">-</span> / ふつう <span id="raceBest_normal">-</span> / むずかしい <span id="raceBest_hard">-</span></p>
           <button type="button" class="game_btn" id="raceOpen">あそぶ</button>
         </div>
         <div class="game_card" id="g_slide" data-game="slide" role="region" aria-labelledby="h_slide" tabindex="-1" hidden>
           <button type="button" class="card_close" data-close>一覧へもどる</button>
-          <h3 id="h_slide">ひかるくんスライドパズル</h3>
+          <h3 id="h_slide">ゆうゆうスライドパズル</h3>
           <p>バラバラになった絵を、空いたマスにタイルをすべらせて元に戻そう。同じ列ならまとめて動かせます。矢印キーでも動かせます。</p>
           <div class="seg_row">
             <button type="button" class="seg" data-size="3" aria-pressed="true">3×3</button>
@@ -879,9 +879,11 @@
         <div class="game_card" id="g_drop" data-game="drop" role="region" aria-labelledby="h_drop" tabindex="-1" hidden>
           <button type="button" class="card_close" data-close>一覧へもどる</button>
           <h3 id="h_drop">クローバーつみき</h3>
-          <p>ブロックを動かしたり回したりして、横一列をうめると消えます。7種類のブロックが1つずつまざって順に出てきて、NEXT で6つ先まで見えます。HOLD には1つしまっておけます。列を消すと、ひかるくんがおじゃま雲にクローバーを投げてこうげき。</p>
-          <p>こうげきの強さは、1列 0、2列 1、3列 2、4列いっぺんの「クローバー」4。T のブロックを回してすき間にはめこむ「Tスピン」は、1列 2、2列 4、3列 6。クローバーと Tスピンを続けると「れんぞく」で +1、列を続けて消す「れんさ」は2回目から数えて最大 +5、盤面を空にする「ぜんけし」は +4。4列いっぺんに消すか、4れんさ以上(そのあとは2れんさごと)で、ひっさつわざが出ます。雲はときどき下から灰色の列を送ってきますが、とどく前に列を消せば打ち消せます。雲をやっつけるたびにレベルが上がって、落ちるのが速くなります。</p>
+          <p>ブロックを動かしたり回したりして、横一列をうめると消えます。7種類のブロックが1つずつまざって順に出てきて、NEXT で6つ先まで見えます。HOLD には1つしまっておけます。列を消すと、ゆうゆうがおじゃま雲にクローバーを投げてこうげき。</p>
+          <p>こうげきの強さは、1列 0、2列 1、3列 2、4列いっぺんの「クローバー」4。T のブロックを回してすき間にはめこむ「Tスピン」は、1列 2、2列 4、3列 6。クローバーと Tスピンを続けると「れんぞく」で +1、列を続けて消す「れんさ」は2回目から数えて最大 +5、盤面を空にする「ぜんけし」は +4。4列いっぺんに消すか、4れんさ以上(そのあとは2れんさごと)で、ひっさつわざが出ます。雲はときどき下から灰色の列を送ってきますが、とどく前に列を消せば打ち消せます。雲をやっつけるたびにレベルが上がって、落ちるのが速くなります。むずかしさは9だんかい。「退屈」は速くならず、雲もこうげきしません。</p>
+          <p>最後の敵(ボス)をやっつけるとクリア。「普通」まではくろくもキングがボスで、「少し難しい」から1体ずつ強い敵がふえ、「極鬼ムズ」のボスはまーぴー、「神の領域」のボスはてっち。敵はときどき画面いっぱいの技を出してきます(きり、NEXTかくし、つみきが見えなくなる、3倍速など)。敵1体ごとに制限時間があり、0になると「じかんぎれ」。ぜんけし、4列消し、Tスピン、れんさ、とどめの一撃では、ゆうゆうのひっさつわざが出ます。クリアしたむずかしさには ★ がつきます。</p>
           <p>← → 移動、↑ か X 右回り、Z か Ctrl 左回り、C か Shift ホールド、↓ ゆっくり落とす、スペース 一気に落とす、P 一時停止。スマホは下のボタンで動かせます。</p>
+          <div class="seg_row drop_diff" id="dropDiff" role="group" aria-label="むずかしさ"></div>
           <canvas class="drop_foe" id="dropFoe" width="320" height="112" aria-hidden="true"></canvas>
           <div class="drop">
             <div class="drop_side">HOLD<canvas class="drop_hold" id="dropHold" aria-hidden="true"></canvas></div>
@@ -912,10 +914,10 @@
       </div>
     </section>
 
-    <!-- ひかるくんの秘密 -->
+    <!-- ゆうゆうの秘密 -->
     <section class="panel" aria-labelledby="profileTitle">
       <p class="room_en" aria-hidden="true">PROFILE</p>
-      <h2 id="profileTitle">ひかるくんの秘密</h2>
+      <h2 id="profileTitle">ゆうゆうの秘密</h2>
       <div class="profile_grid">
         <div class="profile_card reveal"><div class="card_inner"><span class="card_icon" aria-hidden="true">🍀</span><div class="card_label">好きなもの</div><div class="card_value">四つ葉のクローバー</div></div></div>
         <div class="profile_card reveal"><div class="card_inner"><span class="card_icon" aria-hidden="true">😊</span><div class="card_label">お仕事</div><div class="card_value">みんなを笑顔にすること</div></div></div>
@@ -955,7 +957,7 @@
       <div class="easter_emoji" aria-hidden="true">🎉🍀🎉</div>
       <div class="easter_title" id="easterTitle">すごい！10回もクリック！</div>
       <p class="easter_text">
-        ひかるくんはあなたのことが大好きです！<br>
+        ゆうゆうはあなたのことが大好きです！<br>
         友遊で、みんなが笑顔になれる場所でお待ちしています🍀
       </p>
       <button type="button" class="easter_close" id="easterCloseBtn">とじる</button>
@@ -1014,7 +1016,7 @@
     <button type="button" class="pill game_quit" id="raceQuit">やめる</button>
     <div class="game_screen" id="raceStart">
       <div class="game_panel">
-        <h2 id="raceStartTitle">ひかるくんカートレース</h2>
+        <h2 id="raceStartTitle">ゆうゆうカートレース</h2>
         <div class="race_course" id="raceCourse" role="group" aria-label="コース"></div>
         <p class="race_course_desc" id="raceCourseDesc"></p>
         <div class="seg_row race_level" id="raceLevel" role="group" aria-label="むずかしさ">
@@ -1170,7 +1172,7 @@
     }
 
     /* ================================================================
-       Canvas 2D: 粒子(クローバー・光・ひかるくんの画素)
+       Canvas 2D: 粒子(クローバー・光・ゆうゆうの画素)
     ================================================================ */
     const fx = $('fx'), ctx = fx.getContext('2d');
     function sizeFx() {
@@ -1210,8 +1212,15 @@
     const MAX_PARTS = 2600;
     let leafCount = 0;
 
+    /* つみきを開いているあいだは、画面に降るクローバーを出さない(盤面が見にくくなるので)。
+       必殺技などの光のつぶ(addSpark)はそのまま出す */
+    let calmLeaves = false;
+    function setCalmLeaves(on) {
+      calmLeaves = on;
+      if (on) for (const p of parts) if (p.k === 0) p.life = Math.min(p.life, p.age + .5);   // いま降っている分は0.5秒で消す
+    }
     function addLeaf(x, y, vx, vy, size, life) {
-      if (still || parts.length > MAX_PARTS) return;
+      if (still || calmLeaves || parts.length > MAX_PARTS) return;
       parts.push({ k: 0, x, y, vx, vy, s: size, life, age: 0,
         r: Math.random() * 6.28, vr: rand(-3, 3), ph: Math.random() * 6.28,
         spr: Math.random() < .07 ? 4 : (Math.random() * 4) | 0, hue: (Math.random() * 6) | 0 });
@@ -1261,7 +1270,7 @@
     }, { passive: true });
     addEventListener('pointerleave', () => { ptr.x = ptr.y = -9999; });
 
-    /* ひかるくんの絵から背景を取り除く(外側から白を塗りつぶして判定)
+    /* ゆうゆうの絵から背景を取り除く(外側から白を塗りつぶして判定)
        重い計算なので Web Worker(別スレッド)で行い、画面を固まらせない */
     function floodBg(d, w, h) {
       const bg = new Uint8Array(w * h), st = [];
@@ -1398,7 +1407,7 @@
           p.vx *= drag; p.vy *= drag;
           p.x += p.vx * dt; p.y += p.vy * dt;
         } else {
-          /* ひかるくんの画素: 飛び散る → ばねで元の位置に戻る */
+          /* ゆうゆうの画素: 飛び散る → ばねで元の位置に戻る */
           if (p.age < p.delay) {
             p.vy += 900 * dt;
             const drag = Math.exp(-1.4 * dt);
@@ -1432,7 +1441,7 @@
         ctx.drawImage(spr, -p.s / 2, -p.s / 2, p.s, p.s);
       }
       ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-      /* ひかるくんの画素 */
+      /* ゆうゆうの画素 */
       ctx.globalAlpha = 1;
       for (const p of parts) {
         if (p.k !== 2) continue;
@@ -1452,7 +1461,7 @@
         ctx.arc(p.x, p.y, p.s * (.4 + k * .6), 0, Math.PI * 2);
         ctx.fill();
       }
-      /* 音の可視化: 周波数をひかるくんのまわりに放射状の棒で描く */
+      /* 音の可視化: 周波数をゆうゆうのまわりに放射状の棒で描く */
       if (analyser && soundOn && !still) {
         analyser.getByteFrequencyData(freq);
         const r = vid.getBoundingClientRect();
@@ -1534,7 +1543,7 @@
       sp.va += (Math.random() < .5 ? -1 : 1) * rand(180, 420);
     }
 
-    /* マウスの方向にひかるくんが3Dで傾く */
+    /* マウスの方向にゆうゆうが3Dで傾く */
     let rx = 0, ry = 0;
     function tiltStep() {
       const r = stage.getBoundingClientRect();
@@ -1558,7 +1567,7 @@
         const comp = ac.createDynamicsCompressor();
         master = ac.createGain(); master.gain.value = .35;
         master.connect(comp); comp.connect(ac.destination);
-        /* 鳴っている音を解析して、ひかるくんのまわりに描く */
+        /* 鳴っている音を解析して、ゆうゆうのまわりに描く */
         analyser = ac.createAnalyser(); analyser.fftSize = 256; analyser.smoothingTimeConstant = .75;
         freq = new Uint8Array(analyser.frequencyBinCount);
         master.connect(analyser);
@@ -1607,25 +1616,26 @@
       soundOn = !soundOn;
       soundBtn.setAttribute('aria-pressed', String(soundOn));
       soundBtn.textContent = soundOn ? '音 ON' : '音 OFF';
-      if (soundOn) { audio(); pop(4); say('音をオンにしたよ'); unlock('sound'); }
+      if (soundOn) { audio(); pop(4); say('おとをオンにしたよ'); unlock('sound'); }
       if (typeof updateGameSound === 'function') updateGameSound();
       else if ('speechSynthesis' in window) speechSynthesis.cancel();
     });
 
     /* ================================================================
-       Web Speech API: ひかるくんがしゃべる(音ONのときだけ)
+       Web Speech API: ゆうゆうがしゃべる(音ONのときだけ)
     ================================================================ */
     let jaVoice = null;
     function pickVoice() { jaVoice = speechSynthesis.getVoices().find((v) => /^ja/i.test(v.lang)) || null; }
     if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.addEventListener('voiceschanged', pickVoice); }
-    function say(text) {
+    /* v: { pitch, rate } 声の高さと速さ。なければゆうゆうの声 */
+    function say(text, v) {
       if (!soundOn || !('speechSynthesis' in window)) return;
       const t = text.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, '').trim();
       if (!t) return;
       speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(t);
       u.lang = 'ja-JP'; if (jaVoice) u.voice = jaVoice;
-      u.pitch = 1.9; u.rate = 1.15; u.volume = .9;
+      u.pitch = v ? v.pitch : 1.9; u.rate = v ? v.rate : 1.15; u.volume = .9;
       speechSynthesis.speak(u);
     }
 
@@ -1635,7 +1645,7 @@
     const DIALOGUES = [
       'やったー！🍀', 'もっとクリックして！✨', 'ありがとう〜😊', 'うれしいな！💚', '友遊へようこそ！',
       'えへへ、くすぐったい！', 'いっしょに楽しもう！', '元気いっぱい！💪', 'いい天気だね〜☀️', 'お茶でも飲む？🍵',
-      'クローバー大好き🍀', 'まだまだ続くよ〜！', 'ひかるくん、飛べるよ！', 'たのしいね〜🎉', 'また来てね〜🌟'
+      'クローバー大好き🍀', 'まだまだ続くよ〜！', 'ゆうゆう、飛べるよ！', 'たのしいね〜🎉', 'また来てね〜🌟'
     ];
     let bubbleTimer = null;
     function showBubble(text) {
@@ -1671,7 +1681,7 @@
       if (bc) bc.postMessage({ t: 'click' });
     }
 
-    /* 10回: ひかるくんが粒になって飛び散り、組み直ってからお祝い画面 */
+    /* 10回: ゆうゆうが粒になって飛び散り、組み直ってからお祝い画面 */
     function celebrate() {
       fanfare();
       shower(80);
@@ -1797,7 +1807,7 @@
     function toggleHyper() {
       hyperTarget = hyperTarget ? 0 : 1;
       root.classList.toggle('is-hyper', !!hyperTarget);
-      showBubble(hyperTarget ? 'ハイパーひかるくん、参上！' : 'ふつうのひかるくんに戻ったよ');
+      showBubble(hyperTarget ? 'ハイパーゆうゆう、参上！' : 'ふつうのゆうゆうに戻ったよ');
       if (hyperTarget) unlock('hyper');
       if (hyperTarget) { [0, 4, 7, 11, 14, 19, 23, 26].forEach((s, i) => note(s, i * .06, .3, 'sawtooth', .12)); shower(90); }
       skyDirty = true;
@@ -1817,15 +1827,15 @@
        バッジ(実績)と通知(Popover API)
     ================================================================ */
     const BADGES = [
-      ['first', '🍀', 'はじめまして', 'ひかるくんを1回クリック'],
+      ['first', '🍀', 'はじめまして', 'ゆうゆうを1回クリック'],
       ['ten', '🎉', 'なかよし', '1回の訪問で10回クリック'],
       ['hundred', '💯', '常連さん', '合計100回クリック'],
-      ['stretch', '🌀', 'びよーん名人', 'ひかるくんを思いきり引っぱる'],
+      ['stretch', '🌀', 'びよーん名人', 'ゆうゆうを思いきり引っぱる'],
       ['hyper', '🌈', 'ひみつを見つけた', 'ハイパーモードを出す'],
       ['sound', '🎵', 'おしゃべり', '音をONにする'],
       ['mic', '🌬️', 'ふーっ', 'マイクに息をふきかける'],
       ['tilt', '📱', 'かたむけ上手', 'スマホの傾きで遊ぶ'],
-      ['tabs', '🪟', 'どこでもひかるくん', '2つのタブで同時に開く'],
+      ['tabs', '🪟', 'どこでもゆうゆう', '2つのタブで同時に開く'],
       ['catch30', '🧺', 'キャッチ入門', 'クローバーキャッチで30点'],
       ['catch100', '🏆', 'キャッチ名人', 'クローバーキャッチで100点'],
       ['combo20', '🔥', '20コンボ', 'キャッチで20回続けて取る'],
@@ -1893,41 +1903,59 @@
        マイク: 息の強さを計算して風を起こす(getUserMedia + AnalyserNode)
     ================================================================ */
     const micBtn = $('micBtn');
-    let mic = null, micLevel = 0, wind = 0, windTalk = 0;
+    let mic = null, micLevel = 0, micFloor = .01, wind = 0, windTalk = 0, micBusy = false;
     async function startMic() {
       if (!AC || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { showBubble('この端末ではマイクが使えないよ'); return; }
+      if (micBusy) return;
+      micBusy = true;
+      /* AudioContext はクリックの直後に作って起こす。許可ダイアログを待ってから作ると、
+         ブラウザが「ユーザー操作なし」とみなして止まったまま(suspended)になり、音が 0 のままになる */
+      const c = new AC();
+      if (c.state === 'suspended') c.resume().catch(() => {});
       try {
         const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
-        const c = new AC();
+        if (c.state === 'suspended') await c.resume().catch(() => {});
         const an = c.createAnalyser();
-        an.fftSize = 512;
-        c.createMediaStreamSource(stream).connect(an);
-        mic = { c, an, stream, buf: new Float32Array(an.fftSize) };
+        an.fftSize = 1024;
+        const src = c.createMediaStreamSource(stream);
+        src.connect(an);
+        /* Safari などはスピーカーまでつながっていないと解析ノードが動かないので、音量0でつないでおく */
+        const mute = c.createGain(); mute.gain.value = 0;
+        an.connect(mute); mute.connect(c.destination);
+        mic = { c, an, src, stream, buf: new Float32Array(an.fftSize) };
+        micLevel = 0; micFloor = .01;
         micBtn.setAttribute('aria-pressed', 'true');
         micBtn.textContent = 'マイク ON';
         showBubble('マイクに、ふーっと息をふきかけてみて！');
       } catch (e) {
-        showBubble('マイクが使えなかったよ');
+        c.close().catch(() => {});
+        showBubble(e && e.name === 'NotAllowedError' ? 'マイクが許可されていないよ' : 'マイクが使えなかったよ');
       }
+      micBusy = false;
     }
     function stopMic() {
       if (!mic) return;
       mic.stream.getTracks().forEach((t) => t.stop());
-      mic.c.close();
+      mic.c.close().catch(() => {});
       mic = null; micLevel = 0; wind = 0;
+      micBtn.style.removeProperty('--lv');
       micBtn.setAttribute('aria-pressed', 'false');
       micBtn.textContent = 'マイク OFF';
     }
     micBtn.addEventListener('click', () => (mic ? stopMic() : startMic()));
     function micStep(dt) {
       if (!mic) { wind = 0; return; }
+      if (mic.c.state === 'suspended') mic.c.resume().catch(() => {});
       mic.an.getFloatTimeDomainData(mic.buf);
       let sum = 0;
       for (let i = 0; i < mic.buf.length; i++) sum += mic.buf[i] * mic.buf[i];
       const rms = Math.sqrt(sum / mic.buf.length);
       micLevel += (rms - micLevel) * .3;
-      wind = clamp((micLevel - .04) * 20, 0, 3);
-      micBtn.style.setProperty('--lv', `${Math.round(clamp(micLevel * 400, 0, 100))}%`);
+      /* 部屋の雑音の大きさ(床)をゆっくり覚えて、それより大きい分だけを息とみなす。
+         マイクの感度は機種でかなり違うので、固定のしきい値だけだと反応しないことがある */
+      micFloor += (Math.min(micLevel, .2) - micFloor) * (micLevel < micFloor ? .2 : .004);
+      wind = clamp((micLevel - micFloor - .012) * 30, 0, 3);
+      micBtn.style.setProperty('--lv', `${Math.round(clamp((micLevel - micFloor) * 600, 0, 100))}%`);
       if (wind > 0 && !still) {
         sp.vx += rand(-1, 1) * wind * 500 * dt;
         sp.va += rand(-1, 1) * wind * 700 * dt;
@@ -1935,7 +1963,7 @@
         if (Math.random() < wind * .4) addLeaf(rand(0, W), H - 12, rand(-80, 80), -rand(300, 600) * (.5 + wind / 3), rand(18, 32), rand(5, 8));
       }
       windTalk -= dt;
-      if (wind > 1 && windTalk <= 0) { windTalk = 4; showBubble('わー！とばされる〜！'); unlock('mic'); }
+      if (wind > .6 && windTalk <= 0) { windTalk = 4; showBubble('わー！とばされる〜！'); unlock('mic'); }
     }
 
     /* ================================================================
@@ -2331,7 +2359,7 @@
           c.restore();
         }
       }
-      /* ひかるくん */
+      /* ゆうゆう */
       const ground = gH - 18;
       c.fillStyle = 'rgba(20,60,10,.25)';
       c.beginPath(); c.ellipse(px, ground, ps * .3, 8, 0, 0, Math.PI * 2); c.fill();
@@ -2479,7 +2507,7 @@
       x.font = '500 170px Jost, sans-serif'; x.fillText(String(r.score), S / 2, 810);
       x.fillStyle = '#24561a'; x.font = "900 48px 'Noto Sans JP', sans-serif"; x.fillText(r.rank, S / 2, 912);
       x.fillStyle = '#6a8a50'; x.font = "400 28px 'Noto Sans JP', sans-serif";
-      x.fillText(`${new Intl.DateTimeFormat('ja-JP', { dateStyle: 'long' }).format(new Date())}　ひかるくんのへや`, S / 2, 970);
+      x.fillText(`${new Intl.DateTimeFormat('ja-JP', { dateStyle: 'long' }).format(new Date())}　ゆうゆうのへや`, S / 2, 970);
       return new Promise((ok) => c.toBlob(ok, 'image/png'));
     }
     $('gamePhoto').addEventListener('click', async () => {
@@ -2488,7 +2516,7 @@
       if (!blob) return;
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = `hikaru-catch-${lastResult.score}.png`;
+      a.download = `yuyu-catch-${lastResult.score}.png`;
       document.body.append(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(a.href), 5000);
       unlock('photo');
@@ -2497,17 +2525,17 @@
     if (navigator.share) shareBtn.hidden = false;
     shareBtn.addEventListener('click', async () => {
       if (!lastResult) return;
-      const text = `ひかるくんのへや「クローバーキャッチ」で${lastResult.score}点！(${lastResult.rank})`;
+      const text = `ゆうゆうのへや「クローバーキャッチ」で${lastResult.score}点！(${lastResult.rank})`;
       try {
         const blob = await makePhoto(lastResult);
-        const file = blob && new File([blob], 'hikaru-catch.png', { type: 'image/png' });
+        const file = blob && new File([blob], 'yuyu-catch.png', { type: 'image/png' });
         if (file && navigator.canShare && navigator.canShare({ files: [file] })) await navigator.share({ text, files: [file] });
         else await navigator.share({ text, url: location.href });
       } catch (e) {}
     });
 
     /* ================================================================
-       ゲーム3: ひかるくんカートレース
+       ゲーム3: ゆうゆうカートレース
        道を長さ200の区間に切り、遠い区間ほど小さく画面に写す(疑似3D)。
        カーブは区間ごとの曲がり具合を足し合わせ、坂は区間ごとの高さで表す。
        タイヤのグリップ・ギア・スリップストリームを簡単な式で計算し、
@@ -2528,7 +2556,7 @@
       hard: { name: 'むずかしい', ai: .99, items: 1 },
     };
     const RACERS = [
-      { name: 'ひかるくん', color: '#4caf2a' },
+      { name: 'ゆうゆう', color: '#4caf2a' },
       { name: 'きいろ号', color: '#f5b82b' }, { name: 'もも号', color: '#f07aa8' }, { name: 'そら号', color: '#3fb3e8' },
       { name: 'むらさき号', color: '#9b6fd6' }, { name: 'あか号', color: '#e0533d' }, { name: 'しろ号', color: '#e9ecef' },
       { name: 'くろ号', color: '#3b3f45' },
@@ -3054,7 +3082,7 @@
     function resetRace() {
       const lv = LEVELS[raceLevel];
       const racers = RACERS.map((d, i) => {
-        const slot = i ? 7 - i : 7;                       // 速いライバルほど前、ひかるくんは最後尾
+        const slot = i ? 7 - i : 7;                       // 速いライバルほど前、ゆうゆうは最後尾
         const row = 3 + Math.floor(slot / 2) * 5, x = slot % 2 ? .45 : -.45;
         return { ...d, x, vx: 0, steer: 0, row, z0: TL - row * SEG, dist: 0, p: -row * SEG, speed: 0, fin: 0,
           skill: lv.ai * (1 - (7 - i) * .012), lineOff: rand(-.12, .12), passT: 0, passSide: 1, spin: 0,
@@ -3068,7 +3096,7 @@
         boost: 0, wet: 0, spin: 0, draft: 0, hitCd: 0, bumpCd: 0, hits: 0, shake: 0, roll: 0, rev: 0,
         acc: false, sliding: false, onGrass: false, fx: [], msg: null, lap: 1, lapT: 0, laps: [], fins: 0,
         finalT: 0, myRank: 0, endT: 0, paused: false, bgOff: 0, gear: 1,
-        item: null, itemN: 0, itemSpin: 0, itemPrev: false, shield: 0, star: 0, shots: [], clov: 0,
+        item: null, itemN: 0, itemSpin: 0, item2: null, item2N: 0, item2Spin: 0, itemPrev: false, shield: 0, star: 0, shots: [], clov: 0,
         drift: 0, driftT: 0, mt: 0, hop: 0, driftPrev: false, accHold: 0, stall: 0,
         air: 0, airMax: 1, trickDone: false, trickT: 0, holdT: 0, dragging: false, warnT: 0,
         bgmT: 0, bgmI: 0, rankPrev: 0, rankPop: 0 };
@@ -3299,7 +3327,7 @@
       if (c.shield > 0) { c.shield = 0; return; }
       c.spin = mud ? 1.1 : .8;
       c.speed *= mud ? .45 : .6;
-      if (byMe) {   // ひかるくんが当てたときは、音と文字で知らせる
+      if (byMe) {   // ゆうゆうが当てたときは、音と文字で知らせる
         s.msg = { txt: mud ? `${c.name}にあたり！` : `${c.name}がすべった！`, t: 1.1 };
         burstSound(mud ? 300 : 1400, .3, .8);
       }
@@ -3360,6 +3388,12 @@
       else c.boostT = k === 'turbo3' ? 3.5 : 1.5;
       c.item = null;
     }
+    /* アイテムは2こまで持てる。1こ目を使いきったら、2こ目が1こ目の枠へ移る */
+    function shiftItem(s) {
+      if (s.item || s.itemSpin > 0 || !s.item2 || s.item2Spin > 0) return;
+      s.item = s.item2; s.itemN = s.item2N;
+      s.item2 = null; s.item2N = 0;
+    }
     function itemStep(s, dt, inp) {
       if (s.itemSpin > 0) {
         const before = Math.floor(s.itemSpin / .09);
@@ -3371,6 +3405,15 @@
           note(19, 0, .2, 'triangle', .25);
         }
       }
+      if (s.item2Spin > 0) {
+        s.item2Spin -= dt;
+        if (s.item2Spin <= 0) {
+          s.item2Spin = 0; s.item2 = pickItem(rankOf(s).indexOf(s.me) + 1);
+          s.item2N = s.item2 === 'turbo3' ? 3 : 0;
+          note(21, 0, .2, 'triangle', .22);
+        }
+      }
+      shiftItem(s);
       /* どろだんごとみずたまりは、押し続けるとうしろに構えて盾になり、はなすと使う */
       if (inp.item && !s.itemPrev && s.item && s.phase === 'play') {
         if (s.item === 'mud' || s.item === 'water') s.holdT = .001; else useItem(s);
@@ -3542,7 +3585,10 @@
             note(24, 0, .08, 'square', .12); note(28, .05, .12, 'square', .12);
           } else if (it.k === 'box') {
             it.gone = s.t + .8;
-            if (!s.item && !s.itemSpin && !auto) { s.itemSpin = 1.1; note(12, 0, .12, 'triangle', .3); note(16, .06, .12, 'triangle', .3); }
+            if (!auto) {
+              if (!s.item && !s.itemSpin) { s.itemSpin = 1.1; note(12, 0, .12, 'triangle', .3); note(16, .06, .12, 'triangle', .3); }
+              else if (!s.item2 && !s.item2Spin) { s.item2Spin = 1.1; note(14, 0, .12, 'triangle', .26); note(19, .06, .12, 'triangle', .26); }
+            }
           } else if (it.drop) {
             it.until = s.t;
             hitMe('water');
@@ -3895,7 +3941,7 @@
         }
       }
 
-      /* ひかるくんのカート */
+      /* ゆうゆうのカート */
       const kp = kartPos(), kw = kp.w, kh = kp.h;
       const py = kp.y + (s.paused ? 0 : Math.sin(t * 50) * spd * .8);
       if (s.boost > 0) {
@@ -4016,6 +4062,17 @@
       const lines = s.item ? [s.item === 'turbo3' ? 'ターボ' : ITEMS[s.item].name] : [s.itemSpin > 0 ? '…' : 'アイテム'];
       if (s.item && !race.classList.contains('show-pad')) lines.push('スペースで使う');
       lines.forEach((txt, i) => { c.strokeText(txt, x0 + S, y0 + S + 4 + i * 17); c.fillText(txt, x0 + S, y0 + S + 4 + i * 17); });
+      /* 2こ目の枠(小さめ)。1こ目を使うと、こちらが大きい枠へ移る */
+      const S2 = 50, x2 = x0 - S2 - 8, k2 = s.item2Spin > 0 ? ITEM_KEYS[Math.floor(t / .09 + 3) % ITEM_KEYS.length] : s.item2;
+      c.fillStyle = 'rgba(15,25,15,.6)'; rr(c, x2, y0, S2, S2, 12);
+      c.strokeStyle = s.item2 ? 'rgba(255,214,60,.85)' : 'rgba(255,255,255,.6)';
+      c.lineWidth = 2.5; c.beginPath(); if (c.roundRect) c.roundRect(x2, y0, S2, S2, 12); else c.rect(x2, y0, S2, S2); c.stroke();
+      if (k2) c.drawImage(SPR[ITEMS[k2].spr], x2 + 6, y0 + 6, S2 - 12, S2 - 12);
+      if (s.item2 === 'turbo3') {
+        c.font = '900 16px Nunito, sans-serif'; c.textAlign = 'right'; c.textBaseline = 'bottom';
+        c.lineWidth = 3; c.strokeStyle = 'rgba(20,40,20,.9)';
+        c.strokeText(`×${s.item2N}`, x2 + S2 - 3, y0 + S2 - 1); c.fillStyle = '#fff'; c.fillText(`×${s.item2N}`, x2 + S2 - 3, y0 + S2 - 1);
+      }
       c.restore();
     }
     /* 左下の大きな順位と、ミニマップの下の小さいクローバーの数 */
@@ -4209,7 +4266,7 @@
     $('raceMenu').addEventListener('click', () => { resetRace(); showRace('start'); updateLevelBtns(); setTimeout(() => $('raceGo').focus(), 60); });
 
     /* ================================================================
-       あたまを使うあそび1: ひかるくんスライドパズル
+       あたまを使うあそび1: ゆうゆうスライドパズル
        ヒントと自動で解くは、Web Worker の中で A* 探索をして手順を探す
     ================================================================ */
     function solvePuzzle(start, n, w, limit) {
@@ -4340,7 +4397,7 @@
     const slideEl = $('slide'), slideStatus = $('slideStatus');
     let sN = 3, sArr = [], sTiles = [], sMoves = 0, sStart = 0, sTimer = 0, sDone = true, sAssist = false, sHints = 0, sBusy = false, slideUrl = null;
     const fmtTime = (sec) => `${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, '0')}`;
-    /* パズルの絵: 空と丘を Canvas で描き、背景を抜いたひかるくんを重ねる(どのタイルにも模様が入る) */
+    /* パズルの絵: 空と丘を Canvas で描き、背景を抜いたゆうゆうを重ねる(どのタイルにも模様が入る) */
     function slideImage() {
       if (slideUrl) return slideUrl;
       if (!mascotSprite) return 'images/hikaru_mascot.png';
@@ -4525,11 +4582,11 @@
     $('slideHint').addEventListener('click', async () => {
       if (sDone || sBusy) return;
       const snap = sArr.join();
-      slideStatus.textContent = 'ひかるくんが考え中…';
+      slideStatus.textContent = 'ゆうゆうが考え中…';
       const t0 = performance.now();
       const path = await solverRun(sArr, sN);
       if (sDone || sArr.join() !== snap) return;
-      if (!path || !path.length) { slideStatus.textContent = 'むずかしくて、ひかるくんにも分からなかった…'; return; }
+      if (!path || !path.length) { slideStatus.textContent = 'むずかしくて、ゆうゆうにも分からなかった…'; return; }
       sHints++;
       clearSlideHint();
       sTiles[sArr[path[0]]].classList.add('is-hint');
@@ -4539,10 +4596,10 @@
       if (sDone || sBusy) return;
       sBusy = true;
       $('slideHint').disabled = $('slideSolve').disabled = true;
-      slideStatus.textContent = 'ひかるくんが考え中…';
+      slideStatus.textContent = 'ゆうゆうが考え中…';
       const path = await solverRun(sArr, sN);
       if (!sBusy) return;
-      if (!path) { stopAuto(); slideStatus.textContent = 'むずかしくて、ひかるくんにも分からなかった…'; return; }
+      if (!path) { stopAuto(); slideStatus.textContent = 'むずかしくて、ゆうゆうにも分からなかった…'; return; }
       sAssist = true;
       clearSlideHint();
       if (!sStart) { sStart = performance.now(); sTimer = setInterval(slideStatusUpdate, 500); }
@@ -4691,6 +4748,225 @@
     bloomNew(bloomLevel);
 
     /* ================================================================
+           クローバーつみき: まーぴー・てっちの立体の胸像
+           WebGL のフラグメントシェーダーで、だ円体などを組み合わせた形に光線を飛ばして描く(レイマーチング)。
+           顔の線は頭の向きに合わせて動く。外部ライブラリなし。初めて使うときに作る
+        ================================================================ */
+    const BUST_FS = `
+    precision highp float;
+    uniform vec2 uRes; uniform float uT, uWho, uMood, uPx, uFlash;
+    uniform mat3 uHR;
+    float sdE(vec3 p, vec3 r){ float k0=length(p/r); float k1=length(p/(r*r)); return k0*(k0-1.)/k1; }
+    float smin(float a,float b,float k){ float h=clamp(.5+.5*(b-a)/k,0.,1.); return mix(b,a,h)-k*h*(1.-h); }
+    float sdCap(vec3 p, vec3 a, vec3 b, float r){ vec3 pa=p-a, ba=b-a; float h=clamp(dot(pa,ba)/dot(ba,ba),0.,1.); return length(pa-ba*h)-r; }
+    float sdTor(vec3 p, vec2 t){ vec2 q=vec2(length(p.xy)-t.x,p.z); return length(q)-t.y; }
+    mat3 rY(float a){ float c=cos(a), s=sin(a); return mat3(c,0.,-s, 0.,1.,0., s,0.,c); }
+    float tri(float x){ return abs(fract(x)-.5)*2.; }
+    /* 髪: 頭より少し大きい帽子形を、生えぎわより上だけ残す */
+    float hairT(vec3 h){
+      float cap = sdE(h-vec3(-.03,.11,-.03), vec3(.94,.9,.9));
+      cap = smin(cap, sdE(h-vec3(-.3,.46,.36), vec3(.44,.3,.4)), .18);   /* 向かって左にふくらむ前髪 */
+      float hl = .40 + .26*h.x;                                  /* 生えぎわ。向かって左が低い前髪 */
+      hl -= .14*smoothstep(.2,-.5,h.x)*smoothstep(.0,.5,h.z);
+      hl = mix(hl, .14, smoothstep(.55,.76,abs(h.x)));           /* 横は耳の上まで */
+      hl = mix(hl, -.42, smoothstep(-.05,-.45,h.z));             /* うしろは首まで */
+      return max(cap, hl-h.y);
+    }
+    float hairM(vec3 h){
+      float cap = sdE(h-vec3(0.,.08,-.02), vec3(.92,.88,.88));
+      cap = -smin(-cap, -(h.y-.86), .1);                         /* 上は少し平ら */
+      float a = atan(h.x, h.z);
+      cap -= .05*pow(tri(a*2.4+.25),3.)*smoothstep(.4,.8,h.y);   /* 頭の上のつんつん */
+      float hl = .44 - .11*tri(h.x*3.4+.5);                      /* ぎざぎざの前髪 */
+      hl = mix(hl, .10, smoothstep(.58,.78,abs(h.x)));
+      hl = mix(hl, -.36, smoothstep(-.05,-.45,h.z));
+      return max(cap, hl-h.y);
+    }
+    float glasses(vec3 h){
+      vec3 q = vec3(abs(h.x), h.y, h.z);
+      vec3 c = q - vec3(.31,.04,.86);
+      c = rY(.42)*c; c.x *= .86;
+      float d = sdTor(c, vec2(.2,.028));
+      d = min(d, sdCap(h, vec3(-.12,.09,.93), vec3(.12,.09,.93), .024));
+      d = min(d, sdCap(q, vec3(.5,.06,.72), vec3(.88,.06,.02), .024));
+      return d;
+    }
+    /* x: 距離 y: 材質 1肌 2髪 3メガネ 4服 */
+    vec2 map(vec3 p){
+      float body = sdE(p-vec3(0.,-1.5,-.16), vec3(1.12,.6,.62));
+      float neck = sdCap(p, vec3(0.,-.45,-.12), vec3(0.,-.95,-.14), .3);
+      vec2 r = vec2(body, 4.);
+      if (neck < r.x) r = vec2(neck, 1.);
+      vec3 h = uHR*(p-vec3(0.,.12,0.));
+      float head = sdE(h-vec3(0.,.04,0.), vec3(.86,.82,.8));
+      head = smin(head, sdE(h-vec3(0.,-.34,.04), vec3(.8,.56,.7)), .3);
+      head = smin(head, sdE(vec3(abs(h.x),h.y,h.z)-vec3(.86,-.06,-.04), vec3(.11,.19,.10)), .06);
+      if (head < r.x) r = vec2(head, 1.);
+      float hr = uWho < .5 ? hairT(h) : hairM(h);
+      if (hr < r.x) r = vec2(hr, 2.);
+      if (uWho < .5) { float g = glasses(h); if (g < r.x) r = vec2(g, 3.); }
+      return r;
+    }
+    vec3 nrm(vec3 p){ vec2 e=vec2(.002,0.); return normalize(vec3(map(p+e.xyy).x-map(p-e.xyy).x, map(p+e.yxy).x-map(p-e.yxy).x, map(p+e.yyx).x-map(p-e.yyx).x)); }
+    float seg(vec2 p, vec2 a, vec2 b){ vec2 pa=p-a, ba=b-a; float h=clamp(dot(pa,ba)/dot(ba,ba),0.,1.); return length(pa-ba*h); }
+    float arc(vec2 p, vec2 c, float r, float a0, float aw){
+      vec2 q=p-c; float a=atan(q.y,q.x); float d=abs(mod(a-a0+3.14159,6.28318)-3.14159);
+      if (d<aw) return abs(length(q)-r);
+      return min(length(p-c-r*vec2(cos(a0+aw),sin(a0+aw))), length(p-c-r*vec2(cos(a0-aw),sin(a0-aw))));
+    }
+    float ink(float d, float w){ return 1.-smoothstep(w-uPx*.7, w+uPx*.7, d); }
+    vec3 put(vec3 col, vec3 c, float a){ return mix(col, c, clamp(a,0.,1.)); }
+    /* 顔の絵(頭の向きに合わせて動く) */
+    vec3 faceT(vec3 col, vec2 f){
+      vec3 K = vec3(.08,.06,.06), B = vec3(.55,.18,.12);
+      for (int i=0;i<2;i++){
+        float s = i==0 ? -1. : 1.;
+        vec2 e = vec2(.32*s,.03);
+        if (uMood > 1.5) {
+          col = put(col, K, ink(seg(f, e+vec2(-.09,.07), e+vec2(.09,-.07)),.02));
+          col = put(col, K, ink(seg(f, e+vec2(-.09,-.07), e+vec2(.09,.07)),.02));
+        } else if (uMood > .5) {
+          float g = length((f-e)/vec2(1.,.75));
+          col = put(col, vec3(1.), ink(g,.15));                    /* メガネが光る */
+          col = put(col, vec3(.75,.95,1.), ink(g,.09));
+        } else {
+          col = put(col, K, ink(arc(f, e+vec2(0.,-.07), .14, 1.5708, 1.1), .03));
+          col = put(col, K, ink(seg(f, e+vec2(.12*s,-.0), e+vec2(.17*s,-.04)), .015));
+          col = put(col, vec3(.5,.42,.4), ink(arc(f, e+vec2(0.,.12), .17, -1.5708, .55), .009));
+        }
+        float ang = uMood > .5 ? -.06*s : .03*s;
+        col = put(col, B, ink(seg(f, vec2(.17*s,.33+ang), vec2(.46*s,.35-ang)), .04));
+        col = put(col, vec3(.6,.5,.47), ink(arc(f, vec2(.3*s,-.16), .22, -1.5708+.5*s, .35), .009));
+      }
+      col = put(col, K, ink(arc(f, vec2(-.03,-.14), .1, 0., 1.35), .018));
+      float m = uMood > 1.5 ? .07 : 0.;
+      col = put(col, K, ink(seg(f, vec2(-.2,-.4), vec2(.2,-.4-m)), .019));
+      col = put(col, K, ink(seg(f, vec2(-.09,-.48), vec2(.09,-.48)), .013));
+      return col;
+    }
+    vec3 faceM(vec3 col, vec2 f){
+      vec3 K = vec3(.06,.05,.06), dark = col*.78;
+      col = put(col, dark, (1.-smoothstep(.0,.2, length(f-vec2(-.42,-.3))))*.7);
+      col = put(col, dark, (1.-smoothstep(.0,.2, length(f-vec2(.42,-.3))))*.7);
+      col = put(col, col*.86, smoothstep(-.25,-.55,f.y)*.6);
+      for (int i=0;i<2;i++){
+        float s = i==0 ? -1. : 1.;
+        vec2 e = vec2(.29*s,.05);
+        col = put(col, dark, ink(arc(f, e+vec2(0.,.03), .2, -1.5708, .7), .03)*.8);
+        if (uMood > 1.5) {
+          col = put(col, K, ink(seg(f, e+vec2(-.09,.07), e+vec2(.09,-.07)),.022));
+          col = put(col, K, ink(seg(f, e+vec2(-.09,-.07), e+vec2(.09,.07)),.022));
+        } else {
+          float w = length((f-e)/vec2(1.1,1.))-.16;
+          col = put(col, vec3(1.), ink(w+.16,.16));
+          col = put(col, K, ink(abs(w),.012));
+          float pr = uMood > .5 ? .06 : .1;
+          vec2 pc = e+vec2(.03*s*.3+.02,.02);
+          col = put(col, uMood > .5 ? vec3(.6,0.,.05) : K, ink(length(f-pc),pr));
+          col = put(col, vec3(1.), ink(length(f-pc-vec2(.025,.03)),.024));
+        }
+        float ang = uMood > .5 ? -.05 : .04;
+        col = put(col, vec3(.2,.16,.16), ink(arc(f, vec2(.3*s,.17), .18, 1.5708-.25*s, .62), .034));
+        col = put(col, vec3(.28,.2,.18), ink(seg(f, vec2(.13*s,.4+ang), vec2(.17*s,.46+ang)), .011));
+        col = put(col, vec3(.28,.2,.18), ink(seg(f, vec2(.19*s,.4+ang), vec2(.23*s,.46+ang)), .011));
+        col = put(col, K, ink(arc(f, vec2(.095*s,-.2), .095, -1.5708, 1.45), .021));
+      }
+      col = put(col, vec3(.9,.55,.5), ink(length((f-vec2(0.,-.11))/vec2(1.2,1.)),.04));
+      col = put(col, K, ink(length(f-vec2(.36,-.15)),.024));
+      float mw = uMood > 1.5 ? .35 : .55;
+      col = put(col, K, ink(arc(f, vec2(0.,-.1), .44, -1.5708, mw), .022));
+      return col;
+    }
+    void main(){
+      vec2 uv = (gl_FragCoord.xy*2.-uRes)/uRes.y;
+      vec3 ro = vec3(0.,-.3,7.), rd = normalize(vec3(uv*.27,-1.));
+      float t = 5., md = 9.; vec2 hit = vec2(0.);
+      for (int i=0;i<96;i++){
+        vec3 p = ro+rd*t; vec2 d = map(p);
+        md = min(md, d.x);
+        if (d.x < .001) { hit = vec2(t, d.y); break; }
+        t += d.x*.85;
+        if (t > 9.) break;
+      }
+      if (hit.y < .5) {
+        float o = 1.-smoothstep(uPx*.5, uPx*2.2, md);
+        gl_FragColor = vec4(vec3(.18,.12,.12)*o, o*.9);
+        return;
+      }
+      vec3 p = ro+rd*hit.x, n = nrm(p);
+      vec3 h = uHR*(p-vec3(0.,.12,0.)), hn = uHR*n;
+      vec3 col;
+      float who = uWho;
+      if (hit.y < 1.5) {
+        col = who < .5 ? vec3(.95,.9,.86) : vec3(.58,.34,.22);
+        if (p.y > -.5 && hn.z > .15) col = who < .5 ? faceT(col, h.xy) : faceM(col, h.xy);
+      } else if (hit.y < 2.5) {
+        col = who < .5 ? vec3(.42,.08,.1) : mix(vec3(.43,.47,.54), vec3(.68,.78,.88), smoothstep(.45,.75,h.y+.12*(1.-abs(h.x))));
+      } else if (hit.y < 3.5) {
+        col = vec3(.55,.32,.18);
+      } else {
+        col = who < .5 ? vec3(.13,.16,.27) : vec3(.42,.66,.88);
+        float cx = abs(p.x);
+        if (who < .5) {
+          col = put(col, vec3(.2,.25,.4), (1.-smoothstep(.0,.02, abs(cx - (.06 + (-.95-p.y)*.55)) - .05))*step(p.y,-.88)*step(-1.2,p.y));
+        } else {
+          float ring = abs(length(vec2(p.x, (p.y+.93)*1.4))-.36);
+          col = put(col, vec3(.97), (1.-smoothstep(.06,.08,ring))*step(p.y,-.9));
+          vec2 b = abs(vec2(p.x+.05, p.y+1.22))-vec2(.13,.085);
+          float bd = length(max(b,0.))+min(max(b.x,b.y),0.)-.03;
+          col = put(col, vec3(.85,.12,.12), 1.-smoothstep(0.,uPx,bd));
+          col = put(col, vec3(1.), 1.-smoothstep(0.,uPx,bd+.05));
+        }
+      }
+      vec3 L = normalize(vec3(-.45,.65,.75));
+      float dif = max(dot(n,L),0.);
+      float toon = .5 + .5*smoothstep(.05,.55,dif);
+      float fre = pow(1.-max(dot(n,-rd),0.),2.5);
+      vec3 c = col*(toon*.95+.12) + fre*.22*vec3(1.,.95,.9);
+      if (hit.y > 1.5 && hit.y < 3.5) c += pow(max(dot(reflect(rd,n),L),0.),24.)*.35;
+      c *= mix(.62, 1., smoothstep(.0,.3,dot(n,-rd)));
+      c = mix(c, vec3(1.), uFlash);
+      gl_FragColor = vec4(c, 1.);
+    }`;
+    function makeBust() {
+      const cv = document.createElement('canvas');
+      const gl = cv.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: false });
+      if (!gl) return null;
+      const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { console.warn(gl.getShaderInfoLog(s)); return null; } return s; };
+      const vs = sh(gl.VERTEX_SHADER, 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}');
+      const fs = sh(gl.FRAGMENT_SHADER, BUST_FS);
+      if (!vs || !fs) return null;
+      const pr = gl.createProgram(); gl.attachShader(pr, vs); gl.attachShader(pr, fs); gl.linkProgram(pr);
+      if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
+      gl.useProgram(pr);
+      const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      const al = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(al); gl.vertexAttribPointer(al, 2, gl.FLOAT, false, 0, 0);
+      const U = {}; ['uRes', 'uT', 'uWho', 'uMood', 'uPx', 'uFlash', 'uHR'].forEach((n) => { U[n] = gl.getUniformLocation(pr, n); });
+      /* who: 0 まーぴー(メガネ) 1 てっち(名札) / mood: 0 ふつう 1 こうげき 2 やられ */
+      return function render(who, mood, yaw, pitch, size, flash) {
+        size = Math.max(16, Math.round(size));
+        if (cv.width !== size) { cv.width = cv.height = size; }
+        gl.viewport(0, 0, size, size);
+        gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+        const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+        /* 頭の回転(見る点を頭の中の向きへもどす行列) */
+        gl.uniformMatrix3fv(U.uHR, false, new Float32Array([cy, sy * sp, sy * cp, 0, cp, -sp, -sy, cy * sp, cy * cp]));
+        gl.uniform2f(U.uRes, size, size);
+        gl.uniform1f(U.uWho, who); gl.uniform1f(U.uMood, mood); gl.uniform1f(U.uFlash, flash || 0);
+        gl.uniform1f(U.uPx, 2 * .27 * 7 / size);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+        return cv;
+      };
+    }
+
+    let bustFn;
+    function bust(who, mood, yaw, pitch, size, flash) {
+      if (bustFn === undefined) { try { bustFn = makeBust(); } catch (e) { bustFn = null; } }
+      return bustFn ? bustFn(who, mood, yaw, pitch, size, flash) : null;
+    }
+
+    /* ================================================================
        あたまを使うあそび3: クローバーつみき
        10×20 の盤面に7種類のブロックが落ちてくる。横一列がうまったら消して、
        上にいるおじゃま雲にこうげきする。雲はときどき灰色の列を下から送ってくる
@@ -4732,33 +5008,86 @@
     const ATK_LINE = [0, 0, 1, 2, 4], ATK_TSPIN = [0, 2, 4, 6], ATK_MINI = [0, 0, 1];
     const ATK_COMBO = [0, 1, 1, 2, 2, 3, 3, 4, 4, 4, 5];
     const ATK_B2B = 1, ATK_PC = 4, ATK_MAX = 20, INCOMING_MAX = 12;
-    const LOCK_MS = 500, LOCK_RESETS = 15;     // 着地してから固まるまでの時間と、動かして延ばせる回数
+    const LOCK_RESETS = 15;     // 着地してから動かして、固まるまでの時間を延ばせる回数
     const NEXT_N = 6;
+    /* 敵。look は絵の種類、move はド派手に出す技(fx: garb いきなり灰色の列 / warn とどく前の灰色の列 /
+       fog きり(秒) / hide NEXT・HOLD かくし(秒) / blind つみきが見えない(秒) / fast 3倍速(秒) /
+       drops ブロックのつぶ / shuffle NEXT をまぜる / shake 盤面ゆれ) */
     const FOES = [
-      { name: 'もくもく', col: '#c3ced8' },
-      { name: 'ゴロゴロ', col: '#9aa7b3' },
-      { name: 'ビリビリ', col: '#8d8fc4' },
-      { name: 'ザーザー', col: '#6e8ea8' },
-      { name: 'ヒュウヒュウ', col: '#7f9f93' },
-      { name: 'くろくもキング', col: '#5a5a70', king: true },
+      { name: 'もくもく', col: '#c3ced8', look: 'cloud',
+        move: [{ name: 'もくもくスモーク', fx: { fog: 6 }, desc: 'きりで上のほうが見えない！' }] },
+      { name: 'ゴロゴロ', col: '#9aa7b3', look: 'cloud',
+        move: [{ name: 'ゴロゴロどっかーん', fx: { garb: 2, shake: 1 }, desc: '灰色の列がいきなり2列！' }] },
+      { name: 'ビリビリ', col: '#8d8fc4', look: 'cloud',
+        move: [{ name: 'ビリビリしびれ光線', fx: { hide: 8 }, desc: 'NEXT と HOLD が見えない！' }] },
+      { name: 'ザーザー', col: '#6e8ea8', look: 'cloud',
+        move: [{ name: 'ザーザーどしゃぶり', fx: { drops: 6, warn: 1 }, desc: 'ブロックのつぶがふってくる！' }] },
+      { name: 'ヒュウヒュウ', col: '#7f9f93', look: 'cloud',
+        move: [{ name: 'ヒュウヒュウ大突風', fx: { fast: 8 }, desc: '落ちるのが3倍速い！' }] },
+      /* ここから下はどれかのむずかしさのラスボス。voice があると技の名前を声で叫ぶ(yomi は読み方) */
+      { name: 'くろくもキング', col: '#5a5a70', look: 'king', voice: { pitch: .4, rate: .85 },
+        move: [{ name: 'キングサンダーストーム', fx: { garb: 2, fog: 5, shake: 1 }, desc: '灰色の列2列 ＋ きり！' }] },
+      { name: 'フブキひめ', col: '#e6f2fb', look: 'snow', voice: { pitch: 1.6, rate: .95 },
+        move: [{ name: 'ダイヤモンドダスト', fx: { drops: 8, hide: 5 }, desc: 'こおりのつぶ ＋ NEXT がこおる！' }] },
+      { name: 'タツマキ大王', col: '#8f9aa6', look: 'storm', voice: { pitch: .6, rate: 1.25 },
+        move: [{ name: 'だいたつまき', fx: { shuffle: 1, fast: 6, warn: 2 }, desc: 'NEXT がぐちゃぐちゃ ＋ 速い！' }] },
+      { name: 'オーロラまおう', col: '#4b3a6e', look: 'aurora', voice: { pitch: .3, rate: .75 },
+        move: [{ name: 'オーロラカーテン', fx: { blind: 5, warn: 2 }, desc: 'つみきが見えなくなる！' }] },
+      { name: 'まーぴー', col: '#8a2a2a', look: 'mapi', boss: true, voice: { pitch: 1.3, rate: 1.05 },
+        move: [{ name: 'まーぴーメガネビーム', fx: { blind: 5, warn: 3 }, desc: 'つみきが見えない ＋ 灰色の列3列！' },
+          { name: 'にっこりスマイル・ジ・エンド', fx: { garb: 2, fog: 6, fast: 6, shake: 1 }, desc: '灰色2列 ＋ きり ＋ 速い！' }] },
+      { name: 'てっち', col: '#7fb3e0', look: 'tecchi', boss: true, voice: { pitch: .8, rate: 1.1 },
+        move: [{ name: 'てっち流 ちゃぶ台がえし', yomi: 'てっちりゅう、ちゃぶだいがえし', fx: { garb: 3, shake: 1 }, desc: '灰色の列がいきなり3列！' },
+          { name: 'おせっかいラッシュ', fx: { drops: 8, hide: 6, fast: 5 }, desc: 'つぶ ＋ NEXT かくし ＋ 速い！' }] },
     ];
     let db = null, dp = null, dQueue = [], dBag = [], dHold = -1, dHoldUsed = false;
     let dScore = 0, dLines = 0, dLevel = 1;
     let dRun = false, dPaused = false, dOver = false, dAcc = 0, dLast = 0, dRaf = 0;
     let dCombo = -1, dB2B = false, dIncoming = 0, dGarb = [], dFoe = null, dFx = [], dShake = 0;
-    let dHk = { hurt: 0, throw: 0, joy: 0 };   // ひかるくんの動き(しびれる、投げる、よろこぶ)の残り時間
-    let dropBest = store.get('hikaruDropBest', 0);
+    let dHk = { hurt: 0, throw: 0, joy: 0 };   // ゆうゆうの動き(しびれる、投げる、よろこぶ)の残り時間
+    let dDeb = { fog: 0, hide: 0, blind: 0, fast: 0 };   // 敵の技のじゃまの残り秒数
+    let dFinish = false, dPlayT = 0, dEndWhy = '';     // とどめの一撃か / 遊んだ時間(ミリ秒) / おしまいの理由
+    /* むずかしさ。「普通」がもとの設定。
+       start: はじめのレベル / grow: レベルが1上がるごとに落ちる速さが何レベル分上がるか /
+       slow: 落ちる時間の倍率(大きいほどゆっくり) / lock: 着地してから固まるまでのミリ秒 /
+       hp: 雲の HP の倍率 / every: 雲のこうげき間かくの倍率(0 はこうげきしない) / rows: 一度に送ってくる列の追加 */
+    const DROP_DIFFS = [
+      { id: 'bore',   name: '退屈',         start: 1,  grow: 0,  slow: 3,   lock: 1500, hp: .5,  every: 0,   rows: 0,  last: 5,  time: 0,   sp: -1 },
+      { id: 'vezy',   name: 'めちゃ簡単',   start: 1,  grow: .3, slow: 2.2, lock: 1000, hp: .6,  every: 2.5, rows: -1, last: 5,  time: 300, sp: 0 },
+      { id: 'easy',   name: '簡単',         start: 1,  grow: .6, slow: 1.5, lock: 750,  hp: .8,  every: 1.5, rows: 0,  last: 5,  time: 240, sp: 0 },
+      { id: 'normal', name: '普通',         start: 1,  grow: 1,  slow: 1,   lock: 500,  hp: 1,   every: 1,   rows: 0,  last: 5,  time: 180, sp: 4 },
+      { id: 'hard1',  name: '少し難しい',   start: 3,  grow: 1,  slow: 1,   lock: 500,  hp: 1.1, every: .9,  rows: 0,  last: 6,  time: 160, sp: 3 },
+      { id: 'hard2',  name: 'ちゃんと難しい', start: 5, grow: 1,  slow: 1,   lock: 450,  hp: 1.2, every: .85, rows: 0,  last: 7,  time: 150, sp: 3 },
+      { id: 'hard3',  name: '超激ムズ',     start: 8,  grow: 1,  slow: 1,   lock: 400,  hp: 1.3, every: .8,  rows: 1,  last: 8,  time: 140, sp: 2 },
+      { id: 'hard4',  name: '極鬼ムズ',     start: 12, grow: 1,  slow: 1,   lock: 350,  hp: 1.4, every: .7,  rows: 1,  last: 9,  time: 130, sp: 2 },
+      { id: 'god',    name: '神の領域',     start: 20, grow: 1,  slow: 1,   lock: 250,  hp: 1.5, every: .6,  rows: 1,  last: 10, time: 120, sp: 2 },
+    ];
+    /* last: 最後に出てくる敵(FOES の番号)。下のむずかしさの敵はぜんぶ出てくる。これを倒すとクリア
+       time: 敵1体ごとの制限時間(秒、0 はなし)。最後の敵は +60秒。0になったら「じかんぎれ」でおしまい
+       sp: 何回目のこうげきごとに技を出すか(0 は HP が半分になったときだけ、-1 は出さない) */
+    const DROP_NORMAL = 3;
+    let dDiff = DROP_DIFFS.findIndex((d) => d.id === store.get('hikaruDropDiff', 'normal'));
+    if (dDiff < 0) dDiff = DROP_NORMAL;
+    let dD = DROP_DIFFS[dDiff];   // いま遊んでいるむずかしさ(スタートのときに決まる)
+    /* ベストはむずかしさごと。「普通」はもとからある記録をそのまま使う */
+    const dropBestKey = (i) => (i === DROP_NORMAL ? 'hikaruDropBest' : 'hikaruDropBest_' + DROP_DIFFS[i].id);
+    let dropBest = store.get(dropBestKey(dDiff), 0);
     $('dropBest').textContent = dropBest;
 
-    /* 落ちる速さ(1段にかかるミリ秒)。レベル1で1秒、レベル10で約0.06秒 */
-    const dropSpeed = () => Math.max(16, 1000 * Math.pow(.8 - (dLevel - 1) * .007, dLevel - 1));
-    /* 雲は倒すたびに強くなる。HP、こうげきの間かく、一度に送ってくる列の数 */
+    /* 落ちる速さ(1段にかかるミリ秒)。普通はレベル1で1秒、レベル10で約0.06秒、いちばん速くて16ミリ秒 */
+    const dropSpeed = () => {
+      const lv = dD.start + (dLevel - dD.start) * dD.grow;
+      return Math.max(16, 1000 * Math.pow(.8 - (lv - 1) * .007, lv - 1) * dD.slow / (dDeb.fast > 0 ? 3 : 1));
+    };
+    /* 敵は倒すたびに強くなる。HP、こうげきの間かく、一度に送ってくる列の数、制限時間 */
     function foeMake(stage) {
-      const f = FOES[Math.min(stage, FOES.length - 1)];
-      const extra = Math.max(0, stage - FOES.length + 1);
-      const hp = 6 + stage * 4;
-      return { stage, name: f.name + (extra ? ` +${extra}` : ''), col: f.col, king: !!f.king, hp, max: hp, t: 0,
-        every: Math.max(6000, 16000 - stage * 1500), rows: Math.min(4, 1 + (stage >> 1)),
+      const def = FOES[Math.min(stage, FOES.length - 1)], last = stage >= dD.last;
+      const hp = Math.max(2, Math.round((6 + stage * 3.2) * dD.hp * (last ? 1.25 : 1)));
+      const limit = dD.time ? dD.time + (last ? 60 : 0) : 0;
+      return { stage, def, last, name: def.name, col: def.col, king: def.look === 'king', hp, max: hp, t: 0,
+        every: dD.every ? Math.max(6000, 16000 - stage * 1500) * dD.every : Infinity,
+        rows: clamp(1 + (stage >> 2) + dD.rows, 1, 4), limit, left: limit,
+        atkN: 0, half: false, spPend: false, mv: 0,
         hurt: 0, atk: 0, gone: 0, dying: false, enter: 1 };
     }
 
@@ -4896,13 +5225,16 @@
         if (quad || spin === 2) dShake = .35;
         if (atk > 0) foeHit(atk, quad || atk >= 4);
         (quad || spin === 2 ? [12, 16, 19, 24, 28] : [12, 16, 19].slice(0, n)).forEach((m, i) => note(m + Math.min(Math.max(dCombo, 0), 6), i * .06, .25, 'triangle', .35));
-        /* 必殺技: 4列消し、または4れんさ以上(そのあと2れんさごと) */
+        /* 必殺技: ぜんけし、4列消し、Tスピン(2列以上)、4れんさ以上(そのあと2れんさごと)。
+           いちばん強いものを1つ出し、ほかは下の小さい文字にまとめる */
         const chain = dCombo >= 4 && dCombo % 2 === 0;
-        if (quad || chain) {
-          const qb = quad && b2b;
-          const lv = Math.min(4, (quad ? 1 : 0) + (qb ? 1 : 0) + (chain ? 1 + ((dCombo - 4) >> 2) : 0));
-          const sub = [quad ? (qb ? 'れんぞくクローバー！' : 'クローバー！') : '', chain ? `${dCombo}れんさ！` : ''].filter(Boolean).join(' + ');
-          ultReq = { kind: qb ? 'b2b' : quad ? 'quad' : 'chain', sub, lv };
+        const tsp = spin === 2 && n >= 2;
+        if (pc || quad || tsp || chain) {
+          const qb = (quad || tsp) && b2b;
+          const lv = Math.min(4, (pc ? 2 : 0) + (quad || tsp ? 1 : 0) + (qb ? 1 : 0) + (n === 3 && tsp ? 1 : 0) + (chain ? 1 + ((dCombo - 4) >> 2) : 0));
+          const sub = [pc ? 'ぜんけし！' : '', quad ? (qb ? 'れんぞくクローバー！' : 'クローバー！') : '',
+            tsp ? `${qb ? 'れんぞく ' : ''}Tスピン${LINE_NAME[n] || ''}` : '', chain ? `${dCombo}れんさ！` : ''].filter(Boolean).join(' + ');
+          ultReq = { kind: pc ? 'pc' : qb && quad ? 'b2b' : quad ? 'quad' : tsp ? 'tspin' : 'chain', sub, lv: Math.max(1, lv) };
         }
       } else {
         dCombo = -1;
@@ -4914,7 +5246,11 @@
       dHoldUsed = false;
       dropHud();
       if (dRun) dropSpawn();
-      if (ultReq && dRun) ultFire(ultReq.kind, ultReq.sub, ultReq.lv);
+      if (!dRun) { dFinish = false; return; }
+      /* 敵をやっつけた一撃は「とどめ」の演出。最後の敵はこのあとクリアの演出が出るので出さない */
+      if (ultReq) ultFire(ultReq.kind, ultReq.sub, ultReq.lv);
+      else if (dFinish && dFoe && !dFoe.last) ultFire('finish', `${dFoe.name}をやっつけた！`, 2);
+      dFinish = false;
     }
     /* とどく前の灰色の列。雲の1回のこうげきごとに1つのかたまりで、かたまりの中はあなの位置が同じ */
     function garbAdd(n) {
@@ -4951,12 +5287,67 @@
       dHk.hurt = .6;
       thunderSound(); buzz(80);
     }
-    /* ひかるくんがクローバーを投げる。HP はすぐ減らし、当たったときの動きは SHOT_SEC 後に出す */
+    /* 敵の技: 灰色の列をいきなり下から押し上げる。落ちているブロックは上へよける */
+    function garbPush(n) {
+      const hole = (Math.random() * DW) | 0;
+      for (let i = 0; i < n; i++) {
+        if (db[0].some((v) => v)) { dropEnd('top'); return; }
+        db.shift();
+        const row = Array(DW).fill(8);
+        row[hole] = 0;
+        db.push(row);
+      }
+      if (dp) {
+        for (let k = 0; k < 6 && dropHit(dp.m, dp.x, dp.y); k++) dp.y--;
+        if (dropHit(dp.m, dp.x, dp.y)) { dropEnd('top'); return; }
+        dp.low = Math.min(dp.low, dp.y);
+      }
+      dShake = Math.max(dShake, .4);
+      dHk.hurt = .6;
+      thunderSound(); buzz(80);
+    }
+    /* 敵の技: ブロックのつぶを、ばらばらの列のいちばん上に1つずつ落とす */
+    function dropBits(n) {
+      const busy = new Set();
+      if (dp) for (let r = 0; r < dp.m.length; r++) for (let c = 0; c < dp.m.length; c++) if (dp.m[r][c]) busy.add((dp.y + r) * DW + dp.x + c);
+      for (let i = 0; i < n; i++) {
+        const c = (Math.random() * DW) | 0;
+        let y = 0;
+        while (y < DT && !db[y][c]) y++;
+        y--;
+        if (y < HID || busy.has(y * DW + c)) continue;
+        db[y][c] = 8;
+        dFx.push({ k: 'bit', c, y: y - HID, t: 0, life: .5 });
+      }
+      note(26, 0, .06, 'square', .1); note(21, .05, .06, 'square', .1);
+    }
+    /* 敵の技の中身 */
+    function foeFx(fx) {
+      if (!dRun) return;
+      if (fx.shake) dShake = Math.max(dShake, .6);
+      if (fx.warn) garbAdd(fx.warn);
+      for (const k of ['fog', 'hide', 'blind', 'fast']) if (fx[k]) dDeb[k] = Math.max(dDeb[k], fx[k]);
+      if (fx.shuffle) {
+        for (let i = NEXT_N - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [dQueue[i], dQueue[j]] = [dQueue[j], dQueue[i]]; }
+      }
+      if (fx.drops) dropBits(fx.drops);
+      if (fx.garb) garbPush(fx.garb);
+      dropDraw();
+    }
+    /* 敵が技を出す: 画面いっぱいの演出のあとで効く */
+    function foeSpecial(f) {
+      const mv = f.def.move[f.mv++ % f.def.move.length];
+      f.atk = 1; dHk.hurt = .6;
+      ultFire('foe', mv.desc, f.last ? 3 : 2, { foe: f, name: mv.name, yomi: mv.yomi, onEnd: () => foeFx(mv.fx) });
+      dropStatus.textContent = `${f.name}の技「${mv.name}」！ ${mv.desc}`;
+    }
+    /* ゆうゆうがクローバーを投げる。HP はすぐ減らし、当たったときの動きは SHOT_SEC 後に出す */
     const SHOT_SEC = .4;
     function foeHit(dmg, big) {
       const f = dFoe;
       if (!f || f.dying) return;
       f.hp = Math.max(0, f.hp - dmg);
+      if (f.hp > 0 && !f.half && dD.sp >= 0 && f.hp <= f.max / 2) { f.half = true; f.spPend = true; }   // HP が半分を切ったら技
       dHk.throw = .35;
       dFx.push({ k: 'shot', dmg, big, t: 0, life: SHOT_SEC });
       note(9, 0, .08, 'triangle', .2);
@@ -4967,10 +5358,11 @@
       f.dying = true;
       f.gone = -SHOT_SEC;   // クローバーが当たってから消えはじめる
       dHk.joy = 1.6;
+      dFinish = true;
       garbClear();   // 倒したら、とどく前の灰色の列も消える
       dLevel++;
       dScore += 1000 * dLevel;
-      dropStatus.textContent = `${f.name}をやっつけた！ レベル ${dLevel}`;
+      dropStatus.textContent = f.last ? `${f.name}をやっつけた！` : `${f.name}をやっつけた！ レベル ${dLevel}`;
       const r = foeCv.getBoundingClientRect();
       setTimeout(() => burstAt(r.left + r.width * FOE_X / FW, r.top + r.height * FOE_Y / FH, 24, 380), SHOT_SEC * 1000);
       [0, 4, 7, 12, 16, 19, 24].forEach((m, i) => note(m + 7, SHOT_SEC + i * .06, .3, 'triangle', .3));
@@ -4979,11 +5371,25 @@
       const f = dFoe, s = dt / 1000;
       f.hurt = Math.max(0, f.hurt - s); f.atk = Math.max(0, f.atk - s);
       dHk.hurt = Math.max(0, dHk.hurt - s); dHk.throw = Math.max(0, dHk.throw - s); dHk.joy = Math.max(0, dHk.joy - s);
-      if (f.dying) { f.gone += s; if (f.gone > 1.2) dFoe = foeMake(f.stage + 1); return; }
+      if (f.dying) {
+        f.gone += s;
+        if (f.gone > 1.2) { if (f.last) dropEnd('clear'); else dFoe = foeMake(f.stage + 1); }
+        return;
+      }
       if (f.enter > 0) { f.enter = Math.max(0, f.enter - s * 1.5); return; }
+      /* 制限時間。のこり10秒から1秒ごとにピッと鳴らす */
+      if (f.limit) {
+        const before = Math.ceil(f.left);
+        f.left -= s;
+        if (f.left <= 10 && f.left > 0 && Math.ceil(f.left) !== before) note(19, 0, .08, 'square', .14);
+        if (f.left <= 0) { f.left = 0; dropEnd('time'); return; }
+      }
+      if (f.spPend) { f.spPend = false; foeSpecial(f); return; }
       f.t += dt;
       if (f.t >= f.every) {
-        f.t = 0; f.atk = .7; dHk.hurt = .6;
+        f.t = 0; f.atkN++;
+        if (dD.sp > 0 && f.atkN % dD.sp === 0) { foeSpecial(f); return; }
+        f.atk = .7; dHk.hurt = .6;
         garbAdd(f.rows);
         dropStatus.textContent = `${f.name}のこうげき！ 灰色の列が${dIncoming}列やってくる。列を消すと打ち消せるよ`;
         note(-8, 0, .25, 'sawtooth', .15); note(-14, .12, .35, 'sawtooth', .15);
@@ -5000,25 +5406,47 @@
       $('dropLines').textContent = dLines;
       $('dropLevel').textContent = dLevel;
     }
-    function dropEnd() {
+    /* おしまい。reason: top 積み上がった / time じかんぎれ / clear 最後の敵をやっつけた */
+    function dropEnd(reason) {
+      reason = reason || 'top';
       ultEnd(true);
-      dRun = false; dOver = true;
+      dRun = false; dOver = true; dEndWhy = reason;
       cancelAnimationFrame(dRaf);
-      let msg = `おしまい！ ${dScore}点(${dFoe ? dFoe.name : ''}まで)`;
-      if (dScore > dropBest) { dropBest = dScore; store.set('hikaruDropBest', dScore); $('dropBest').textContent = dScore; msg += '(ベスト更新！)'; }
-      dropStatus.textContent = msg;
+      const bi = DROP_DIFFS.indexOf(dD);
+      let msg = reason === 'time' ? `じかんぎれ！ ${dD.name}で ${dScore}点(${dFoe ? dFoe.name : ''}まで)`
+        : `おしまい！ ${dD.name}で ${dScore}点(${dFoe ? dFoe.name : ''}まで)`;
+      if (reason === 'clear') {
+        msg = `クリア！ ${dD.name}を ${fmtTime(dPlayT / 1000)} で、${dScore}点`;
+        const cl = store.get('hikaruDropClears', {}), prev = cl[dD.id];
+        cl[dD.id] = { time: Math.min(prev ? prev.time : Infinity, Math.round(dPlayT / 1000)), score: Math.max(prev ? prev.score : 0, dScore) };
+        store.set('hikaruDropClears', cl);
+        updateDiffBtns();
+      }
+      if (dScore > store.get(dropBestKey(bi), 0)) {
+        store.set(dropBestKey(bi), dScore); msg += '(ベスト更新！)';
+        if (bi === dDiff) { dropBest = dScore; $('dropBest').textContent = dScore; }
+      }
       dropStartBtn.textContent = 'もう一回';
       dropPauseBtn.disabled = true;
-      note(-5, 0, .3, 'sawtooth', .18); note(-10, .2, .5, 'sawtooth', .18);
-      buzz(150);
+      if (reason === 'clear') {
+        dHk.joy = 30;
+        ultFire('clear', `${dD.name} ${dScore}点`, 4);
+        fanfare();
+      } else {
+        note(-5, 0, .3, 'sawtooth', .18); note(-10, .2, .5, 'sawtooth', .18);
+        buzz(150);
+      }
+      dropStatus.textContent = msg;
       dropDraw();
       foeDraw(performance.now());
     }
     function dropStart() {
       ultEnd(true);
       db = Array.from({ length: DT }, () => Array(DW).fill(0));
-      dScore = 0; dLines = 0; dLevel = 1; dAcc = 0;
+      dD = DROP_DIFFS[dDiff];
+      dScore = 0; dLines = 0; dLevel = dD.start; dAcc = 0;
       dCombo = -1; dB2B = false; garbClear(); dFx = []; dShake = 0;
+      dDeb = { fog: 0, hide: 0, blind: 0, fast: 0 }; dFinish = false; dPlayT = 0; dEndWhy = '';
       dQueue = []; dBag = []; dHold = -1; dHoldUsed = false;
       dHk = { hurt: 0, throw: 0, joy: 0 };
       dFoe = foeMake(0);
@@ -5050,7 +5478,9 @@
       dLast = now;
       if (dPaused) return;
       if (ult) return;   // 必殺技のあいだは盤面も雲も止める
-      /* 重力: 決まった時間ごとに1段落ちる。着地したら LOCK_MS たつか、15回動かしたところで固まる */
+      dPlayT += dt;
+      for (const k in dDeb) dDeb[k] = Math.max(0, dDeb[k] - dt / 1000);
+      /* 重力: 決まった時間ごとに1段落ちる。着地したら dD.lock(普通は500ミリ秒)たつか、15回動かしたところで固まる */
       dAcc += dt;
       const sp = dropSpeed();
       while (dAcc >= sp) {
@@ -5059,7 +5489,7 @@
       }
       if (dropGrounded()) {
         dp.lockT += dt;
-        if (dp.lockT >= LOCK_MS || dp.resets >= LOCK_RESETS) dropLock();
+        if (dp.lockT >= dD.lock || dp.resets >= LOCK_RESETS) dropLock();
       } else dp.lockT = 0;
       if (!dRun) return;
       foeStep(dt);
@@ -5092,6 +5522,13 @@
       x.fillStyle = 'rgba(255,255,255,.4)';
       x.fillRect(px + g + s * .18, py + g + s * .14, w * .45, s * .14);
     }
+    /* NEXT・HOLD かくし: 灰色にして「？」 */
+    function dropQ(x, w, h) {
+      x.fillStyle = 'rgba(141,143,196,.35)'; x.fillRect(0, 0, w, h);
+      x.fillStyle = '#5b4fa0'; x.font = "900 30px 'Noto Sans JP', sans-serif";
+      x.textAlign = 'center'; x.textBaseline = 'middle';
+      for (let yy = 32; yy < h; yy += 64) x.fillText('？', w / 2, yy);
+    }
     /* 小さなブロックを (cx, cy) を中心に描く(HOLD と NEXT) */
     function dropMini(x, k, cx, cy, s, col) {
       const m = DROP_SHAPES[k];
@@ -5121,7 +5558,11 @@
       for (let i = 1; i < DH; i++) { x.moveTo(0, i * DC + .5); x.lineTo(DW * DC, i * DC + .5); }
       x.stroke();
       if (db) {
+        /* オーロラカーテンなど: 置いたつみきが見えない(ときどき、うっすら光る) */
+        const blind = dDeb.blind > 0 && !dOver;
+        if (blind) x.globalAlpha = .05 + .25 * Math.max(0, Math.sin(performance.now() / 260)) ** 8;
         for (let y = HID; y < DT; y++) for (let c = 0; c < DW; c++) if (db[y][c]) dropBlock(x, c * DC, (y - HID) * DC, DC, DROP_COLORS[db[y][c] - 1]);
+        x.globalAlpha = 1;
         if (dp && !dOver) {
           /* ゴースト: このまま落としたときに止まる場所 */
           let gy = dp.y;
@@ -5135,6 +5576,33 @@
             if (dp.m[r][c] && dp.y + r >= HID) dropBlock(x, (dp.x + c) * DC, (dp.y + r - HID) * DC, DC, DROP_COLORS[dp.k]);
           }
         }
+      }
+      /* 敵の技: きりが上のほうをおおう */
+      if (dDeb.fog > 0 && !dOver) {
+        const a = Math.min(1, dDeb.fog / .6), now = performance.now() / 1000;
+        const g = x.createLinearGradient(0, 0, 0, DH * DC * .62);
+        g.addColorStop(0, `rgba(236,240,246,${.97 * a})`); g.addColorStop(.75, `rgba(230,236,244,${.9 * a})`); g.addColorStop(1, 'rgba(230,236,244,0)');
+        x.fillStyle = g; x.fillRect(0, 0, DW * DC, DH * DC * .62);
+        x.fillStyle = `rgba(255,255,255,${.75 * a})`;
+        for (let i = 0; i < 7; i++) {
+          const fx = ((i * 53 + now * (12 + i * 3)) % (DW * DC + 80)) - 40, fy = DH * DC * (.1 + (i % 4) * .12);
+          x.beginPath(); x.arc(fx, fy, 26 + (i % 3) * 8, 0, Math.PI * 2); x.fill();
+        }
+      }
+      /* 敵の技: 3倍速のあいだは、横に風の線 */
+      if (dDeb.fast > 0 && !dOver && !still) {
+        const now = performance.now() / 1000;
+        x.strokeStyle = 'rgba(80,140,200,.35)'; x.lineWidth = 2;
+        for (let i = 0; i < 6; i++) {
+          const yy = ((i * 67 + now * 420) % (DH * DC)), xx = (i * 37) % (DW * DC - 40);
+          x.beginPath(); x.moveTo(xx, yy); x.lineTo(xx, yy + 26); x.stroke();
+        }
+      }
+      /* ブロックのつぶが落ちてきたところ */
+      for (const f of dFx) {
+        if (f.k !== 'bit') continue;
+        x.fillStyle = `rgba(255,255,255,${.85 * (1 - f.t / f.life)})`;
+        x.fillRect(f.c * DC, f.y * DC, DC, DC);
       }
       /* 消えた列の光 */
       for (const f of dFx) {
@@ -5162,7 +5630,8 @@
       }
       x.globalAlpha = 1;
       x.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const msg = !dRun && !dOver ? 'スタートを押してね' : dPaused ? '一時停止中' : dOver ? 'おしまい' : '';
+      const msg = !dRun && !dOver ? 'スタートを押してね' : dPaused ? '一時停止中'
+        : dOver ? (dEndWhy === 'clear' ? 'クリア！' : dEndWhy === 'time' ? 'じかんぎれ' : 'おしまい') : '';
       if (msg) {
         x.fillStyle = 'rgba(255,255,255,.78)';
         x.fillRect(0, DH * DC / 2 - 28, DW * DC, 56);
@@ -5172,14 +5641,29 @@
         x.fillText(msg, DW * DC / 2, DH * DC / 2);
       }
       const live = dRun || dOver;
-      /* HOLD(使ったあとは灰色) */
+      /* じゃまの残り秒数を盤面の下に出す */
+      if (dRun) {
+        const tags = [['きり', dDeb.fog], ['NEXTかくし', dDeb.hide], ['見えない', dDeb.blind], ['3倍速', dDeb.fast]].filter((t) => t[1] > 0);
+        x.font = "700 11px 'Noto Sans JP', sans-serif"; x.textAlign = 'left'; x.textBaseline = 'middle';
+        let tx = 4;
+        for (const [nm, sec] of tags) {
+          const txt = `${nm} ${Math.ceil(sec)}`, w = x.measureText(txt).width + 10;
+          x.fillStyle = 'rgba(120,20,50,.82)'; x.fillRect(tx, DH * DC - 20, w, 16);
+          x.fillStyle = '#fff'; x.fillText(txt, tx + 5, DH * DC - 12);
+          tx += w + 4;
+        }
+      }
+      /* HOLD(使ったあとは灰色)。NEXT かくしのあいだは「？」 */
+      const hide = dDeb.hide > 0 && dRun;
       const h = dropHoldCx;
       dropSideCanvas(h, 64, 64, dpr);
-      if (live && dHold >= 0) dropMini(h, dHold, 32, 32, 13, dHoldUsed ? '#c4cbbf' : DROP_COLORS[dHold]);
+      if (hide) dropQ(h, 64, 64);
+      else if (live && dHold >= 0) dropMini(h, dHold, 32, 32, 13, dHoldUsed ? '#c4cbbf' : DROP_COLORS[dHold]);
       /* NEXT 6つ。いちばん上だけ大きく */
       const n = dropNextCx;
       dropSideCanvas(n, 64, 276, dpr);
-      if (live) {
+      if (hide) dropQ(n, 64, 276);
+      else if (live) {
         dropMini(n, dQueue[0], 32, 28, 13, DROP_COLORS[dQueue[0]]);
         for (let j = 1; j < NEXT_N; j++) dropMini(n, dQueue[j], 32, 56 + (j - .5) * 44, 10, DROP_COLORS[dQueue[j]]);
       }
@@ -5216,7 +5700,76 @@
       }
       x.restore();
     }
-    /* ひかるくん(背景を抜いた絵)。投げるときは雲のほうへ体をたおし、しびれると震え、おしまいで倒れる */
+    /* 敵の絵。雲の仲間は 2D、まーぴー・てっちは立体(bust)。(cx, cy) が真ん中、sc=1 で高さ約90px */
+    function drawFoeArt(x, def, cx, cy, sc, mood, alpha, flash, now) {
+      const look = def.look;
+      if (look === 'mapi' || look === 'tecchi') {
+        const px = Math.min(720, Math.round(110 * sc * DPR));
+        const yaw = still ? 0 : Math.sin(now / 900) * .28 + (mood === 'hurt' ? Math.sin(now / 40) * .12 : 0);
+        const img = bust(look === 'tecchi' ? 1 : 0, mood === 'hurt' ? 2 : mood === 'angry' ? 1 : 0, yaw, still ? 0 : Math.sin(now / 1300) * .06, px, flash ? .55 : 0);
+        x.save(); x.globalAlpha = alpha;
+        if (img) x.drawImage(img, cx - 55 * sc, cy - 55 * sc, 110 * sc, 110 * sc);
+        else {   /* WebGL が使えないときの平らな絵 */
+          x.fillStyle = look === 'tecchi' ? '#94583a' : '#f3e6dc';
+          x.beginPath(); x.arc(cx, cy, 36 * sc, 0, Math.PI * 2); x.fill();
+          x.fillStyle = look === 'tecchi' ? '#a9b9cc' : '#6b1418';
+          x.beginPath(); x.arc(cx, cy - 8 * sc, 38 * sc, Math.PI * 1.05, Math.PI * 1.95); x.fill();
+        }
+        x.restore();
+        return;
+      }
+      const t = now / 1000;
+      x.save(); x.globalAlpha = alpha;
+      if (look === 'storm') {   /* うしろで回るうずまき */
+        x.strokeStyle = 'rgba(120,135,150,.55)'; x.lineWidth = 3 * sc;
+        for (let k = 0; k < 3; k++) {
+          x.beginPath();
+          for (let i = 0; i <= 40; i++) {
+            const a = i * .32 + t * 4 + k * 2.1, r = (8 + i * 1.3) * sc;
+            const px = cx + Math.cos(a) * r, py = cy + 6 * sc + Math.sin(a) * r * .45;
+            i ? x.lineTo(px, py) : x.moveTo(px, py);
+          }
+          x.stroke();
+        }
+      }
+      if (look === 'aurora') {   /* うしろにゆれるオーロラ */
+        for (let k = 0; k < 3; k++) {
+          const g = x.createLinearGradient(cx - 60 * sc, 0, cx + 60 * sc, 0);
+          g.addColorStop(0, 'rgba(80,255,180,0)'); g.addColorStop(.5, ['rgba(80,255,180,.45)', 'rgba(150,120,255,.45)', 'rgba(255,120,220,.4)'][k]); g.addColorStop(1, 'rgba(80,255,180,0)');
+          x.fillStyle = g;
+          x.beginPath();
+          for (let i = 0; i <= 24; i++) {
+            const px = cx + (i / 24 - .5) * 130 * sc, py = cy - (30 + k * 9) * sc + Math.sin(i * .6 + t * 2 + k) * 6 * sc;
+            i ? x.lineTo(px, py) : x.moveTo(px, py);
+          }
+          for (let i = 24; i >= 0; i--) x.lineTo(cx + (i / 24 - .5) * 130 * sc, cy - (12 + k * 9) * sc + Math.sin(i * .6 + t * 2 + k + 1) * 6 * sc);
+          x.fill();
+        }
+      }
+      foeCloud(x, cx, cy, sc, def.col, mood, look === 'king', 1, flash);
+      if (look === 'snow') {   /* ティアラと、まわりの雪 */
+        x.save(); x.translate(cx, cy); x.scale(sc, sc);
+        x.fillStyle = '#bfe6ff'; x.strokeStyle = '#5aa8d8'; x.lineWidth = 1.4;
+        x.beginPath(); x.moveTo(-12, -26); x.lineTo(-8, -36); x.lineTo(-3, -28); x.lineTo(0, -40); x.lineTo(3, -28); x.lineTo(8, -36); x.lineTo(12, -26); x.closePath(); x.fill(); x.stroke();
+        x.fillStyle = '#fff';
+        for (let i = 0; i < 6; i++) { const a = i * 1.05 + t; x.beginPath(); x.arc(Math.cos(a) * 46, Math.sin(a) * 26, 2.4, 0, Math.PI * 2); x.fill(); }
+        x.restore();
+      }
+      if (look === 'storm') {   /* 銀の王冠 */
+        x.save(); x.translate(cx, cy); x.scale(sc, sc);
+        x.fillStyle = '#d8dde3'; x.strokeStyle = '#7d8893'; x.lineWidth = 1.5;
+        x.beginPath(); x.moveTo(-16, -26); x.lineTo(-16, -42); x.lineTo(-8, -32); x.lineTo(0, -46); x.lineTo(8, -32); x.lineTo(16, -42); x.lineTo(16, -26); x.closePath(); x.fill(); x.stroke();
+        x.restore();
+      }
+      if (look === 'aurora') {   /* 角 */
+        x.save(); x.translate(cx, cy); x.scale(sc, sc);
+        x.fillStyle = '#f5c23b'; x.strokeStyle = '#8a5a00'; x.lineWidth = 1.4;
+        for (const s of [-1, 1]) { x.beginPath(); x.moveTo(s * 10, -26); x.quadraticCurveTo(s * 22, -40, s * 30, -48); x.quadraticCurveTo(s * 20, -34, s * 20, -22); x.closePath(); x.fill(); x.stroke(); }
+        x.restore();
+      }
+      x.restore();
+    }
+    /* ゆうゆう(背景を抜いた絵)。投げるときは雲のほうへ体をたおし、しびれると震え、おしまいで倒れる */
     function foeHikaru(x, now) {
       if (!mascotSprite) return;
       const h = dHk, size = 84;
@@ -5253,7 +5806,7 @@
       const f = dFoe;
       x.textBaseline = 'middle'; x.textAlign = 'left';
       x.fillStyle = '#2f5a1f'; x.font = "700 12px 'Noto Sans JP', sans-serif";
-      x.fillText('ひかるくん', 10, 12);
+      x.fillText('ゆうゆう', 10, 12);
       if (!f) {
         foeCloud(x, FOE_X, FOE_Y, 1, FOES[0].col, 'sleep', false, 1, false);
         x.textAlign = 'center'; x.fillStyle = '#55704a'; x.font = "700 12px 'Noto Sans JP', sans-serif";
@@ -5267,8 +5820,9 @@
       const cy = FOE_Y + (still ? 0 : Math.sin(now / 500) * 3);
       const angry = f.atk > 0 || f.t / f.every > .75;
       const mood = f.hurt > 0 || g ? 'hurt' : dOver ? 'normal' : angry ? 'angry' : 'normal';
-      foeCloud(x, cx, cy, sc, f.col, mood, f.king, alpha, f.hurt > .3 && !still);
-      /* 雲のこうげき: ひかるくんにかみなりを落とす */
+      const big3d = f.def.look === 'mapi' || f.def.look === 'tecchi';
+      drawFoeArt(x, f.def, cx, big3d ? cy + 6 : cy, big3d ? sc * .74 : sc, mood, alpha, f.hurt > .3 && !still, now);
+      /* 雲のこうげき: ゆうゆうにかみなりを落とす */
       if (f.atk > 0 && !dOver) {
         const x0 = cx - 30, y0 = cy + 14, x1 = 66, y1 = FH - 54, n = 7;
         x.lineJoin = 'round'; x.lineCap = 'round';
@@ -5282,7 +5836,7 @@
           x.lineTo(x1, y1); x.stroke();
         }
       }
-      /* 投げたクローバー: ひかるくんの手から雲へ山なりに飛ぶ */
+      /* 投げたクローバー: ゆうゆうの手から雲へ山なりに飛ぶ */
       for (const d of dFx) {
         if (d.k !== 'shot') continue;
         const p = Math.min(1, d.t / d.life), sx = 88 + (FOE_X - 30 - 88) * p, sy = 58 - Math.sin(p * Math.PI) * 34 + p * 4;
@@ -5324,12 +5878,24 @@
         x.fillStyle = '#d9392b'; x.font = "700 11px 'Noto Sans JP', sans-serif";
         x.fillText(`灰色の列 ×${dIncoming}`, 142, FH - 28);
       }
+      /* 制限時間。のこり30秒から赤く点めつ */
+      if (f.limit) {
+        const lo = f.left <= 30, blink = lo && !still && Math.floor(now / 250) % 2;
+        x.textAlign = 'center';
+        x.font = `900 ${lo ? 16 : 13}px Nunito, 'Noto Sans JP', sans-serif`;
+        x.lineWidth = 3; x.strokeStyle = '#fff'; x.lineJoin = 'round';
+        const txt = fmtTime(Math.ceil(f.left));
+        x.strokeText(txt, 142, 14); x.fillStyle = lo ? (blink ? '#ff7a6a' : '#d9392b') : '#2f5a1f'; x.fillText(txt, 142, 14);
+      }
+      /* 何体目か(ボスは BOSS) */
+      x.textAlign = 'left'; x.font = "700 10px 'Noto Sans JP', sans-serif"; x.fillStyle = f.last ? '#d9392b' : '#55704a';
+      x.fillText(f.last ? 'BOSS' : `${f.stage + 1}/${dD.last + 1}体目`, bx, 33);
     }
 
     /* ================================================================
        クローバーつみき: ひっさつわざ
        4列消しやれんさのとき、画面全体に重ねたキャンバスで演出する。
-       白い光 → 放射線と衝撃の輪 → 斜めの帯にひかるくんが飛びこむ → 技の名前がドンと出る。
+       白い光 → 放射線と衝撃の輪 → 斜めの帯にゆうゆうが飛びこむ → 技の名前がドンと出る。
        クローバーは渦をまいて飛び散り、上からも降る。演出のあいだ盤面は止まる
     ================================================================ */
     const ultCv = $('dropUlt'), ultCx = ultCv.getContext('2d');
@@ -5345,21 +5911,43 @@
       chain: { name: 'れんさトルネード', glow: 'rgba(255,120,185,.6)', dark: 'rgba(40,3,22,.96)',
         ray: ['rgba(255,120,185,.32)', 'rgba(255,205,90,.24)'], band: ['#9c0f50', '#f07aa8', '#f5b82b'],
         fill: ['#fff2f8', '#ffc2db', '#ff6a3d'], edge: '#4d0526', spr: PINK_SPR },
+      tspin: { name: 'スピンスラッシュ', glow: 'rgba(190,120,255,.62)', dark: 'rgba(22,4,44,.96)',
+        ray: ['rgba(190,120,255,.32)', 'rgba(120,230,255,.22)'], band: ['#3b0a7a', '#9b4fd0', '#ff7ad9'],
+        fill: ['#ffffff', '#f3d0ff', '#b05cff'], edge: '#1e0440', spr: RAINBOW_SPR, slash: true },
+      pc:    { name: 'ぜんけしビッグバン', glow: 'rgba(255,236,140,.75)', dark: 'rgba(34,22,0,.96)',
+        ray: ['rgba(255,225,110,.38)', 'rgba(255,255,255,.22)'], band: ['#8a5200', '#ffcf2a', '#fff4b8'],
+        fill: ['#ffffff', '#fff0a0', '#ffb300'], edge: '#3d2400', spr: [GREEN_SPR[4], GREEN_SPR[4], GREEN_SPR[0]], bang: true },
+      finish: { name: 'とどめのクローバーメテオ', glow: 'rgba(120,220,255,.62)', dark: 'rgba(0,14,40,.96)',
+        ray: ['rgba(120,220,255,.3)', 'rgba(255,255,255,.18)'], band: ['#0a3d91', '#3fb3e8', '#bff0ff'],
+        fill: ['#ffffff', '#c8f4ff', '#3fb3e8'], edge: '#02183d', spr: GREEN_SPR },
+      clear: { name: 'クリア！', glow: 'rgba(255,255,210,.8)', dark: 'rgba(8,40,8,.93)',
+        ray: null, band: ['#2f9e1a', '#f5c23b', '#ff7ab0'],
+        fill: ['#ffffff', '#fff27a', '#ff9a2a'], edge: '#0f3a05', spr: RAINBOW_SPR },
+      /* 敵の技。赤黒くして、敵が大きく出てくる */
+      foe:   { name: '', glow: 'rgba(255,60,60,.55)', dark: 'rgba(28,0,8,.96)',
+        ray: ['rgba(255,50,50,.3)', 'rgba(90,0,30,.35)'], band: ['#1c0008', '#8f0b25', '#ff4a2a'],
+        fill: ['#ffffff', '#ffd3c8', '#ff3a2a'], edge: '#2a0008', spr: [CLOUD_SPR], foe: true },
     };
     const ULT_SKIP = .6;   // ここより前は早送りできない(押しっぱなしで一瞬で消えないように)
     let ult = null, ultRaf = 0;
     const ultEase = (p) => 1 - Math.pow(1 - clamp(p, 0, 1), 3);
     const ultBack = (p) => { p = clamp(p, 0, 1) - 1; return 1 + 2.9 * p * p * p + 1.9 * p * p; };
 
-    function ultFire(kind, sub, lv) {
+    /* opt: { name 技の名前, foe 敵(敵の技のとき), onEnd 演出が終わったら呼ぶ } */
+    function ultFire(kind, sub, lv, opt) {
+      opt = opt || {};
       const k = ULT_KINDS[kind], vw = innerWidth, vh = innerHeight;
       const r = dropCv.getBoundingClientRect();
       const cx = clamp(r.left + r.width / 2, 0, vw), cy = clamp(r.top + r.height / 2, 0, vh);
       ultCv.width = Math.round(vw * DPR); ultCv.height = Math.round(vh * DPR);
       ultCv.style.display = 'block';
       ultCv.style.opacity = 0;
+      /* こうげきのビームが向かう先(敵のいる場所) */
+      const fr = foeCv.getBoundingClientRect();
       const u = { kind, k, sub, lv, t: 0, out: 0, last: performance.now(), vw, vh, cx, cy,
-        dur: still ? 1.4 : 2.2 + lv * .15, spin: Math.random() * 6.28, ps: [], streaks: [], rainAcc: 0 };
+        name: opt.name || k.name, foe: opt.foe ? opt.foe.def : null, onEnd: opt.onEnd || null,
+        tx: clamp(fr.left + fr.width * FOE_X / FW, 40, vw - 40), ty: clamp(fr.top + fr.height * FOE_Y / FH, 40, vh - 40),
+        dur: still ? 1.4 : (kind === 'clear' ? 3.6 : 2.2 + lv * .15), spin: Math.random() * 6.28, ps: [], streaks: [], bolts: [], rainAcc: 0 };
       if (!still) {
         /* 盤面の中心から渦をまいて広がるクローバー */
         const n = 70 + lv * 45;
@@ -5384,9 +5972,13 @@
         }
       }
       ult = u;
-      dropStatus.textContent = `ひっさつわざ「${k.name}」！ ${sub}`;
-      ultSound(lv);
-      buzz([40, 30, 60, 30, 220]);
+      if (!k.foe && kind !== 'clear') dropStatus.textContent = `ひっさつわざ「${u.name}」！ ${sub}`;
+      if (k.foe) foeSound(lv); else ultSound(lv);
+      /* 技の名前を声で叫ぶ。ゆうゆうの技はぜんぶ、敵はラスボス(voice があるもの)だけ。どーんの音に合わせる */
+      const vo = k.foe ? u.foe && u.foe.voice : null;
+      const line = k.foe ? (vo ? (opt.yomi || u.name) + '！' : '') : kind === 'clear' ? 'やったね！ クリア！' : u.name + '！';
+      if (line) setTimeout(() => { if (ult === u) say(line, vo); }, 400);
+      buzz(k.foe ? [120, 40, 120, 40, 300] : [40, 30, 60, 30, 220]);
       cancelAnimationFrame(ultRaf);
       ultRaf = requestAnimationFrame(ultTick);
     }
@@ -5401,7 +5993,8 @@
       ultCx.setTransform(1, 0, 0, 1, 0, 0);
       ultCx.clearRect(0, 0, ultCv.width, ultCv.height);
       ultCv.style.display = 'none';
-      if (quiet || still) return;
+      if (!quiet && u.onEnd) u.onEnd();
+      if (quiet || still || u.k.foe) return;
       /* 余韻: 背景のクローバーが盤面からはじけて、空からも降ってくる */
       const r = dropCv.getBoundingClientRect();
       burstAt(r.left + r.width / 2, r.top + r.height / 2, 30 + u.lv * 10, 600);
@@ -5439,7 +6032,8 @@
 
     function ultParts(x, u, front) {
       for (const p of u.ps) {
-        if (p.delay > 0 || p.front !== front) continue;
+        /* 敵の技は技の名前を読めるように、雲はすべて文字の後ろに描く */
+        if (p.delay > 0 || (p.front && !u.k.foe) !== front) continue;
         const px = p.rain ? p.x : u.cx + Math.cos(p.a) * p.rad, py = p.rain ? p.y : u.cy + Math.sin(p.a) * p.rad * .8;
         if (px < -60 || px > u.vw + 60 || py < -60 || py > u.vh + 60) continue;
         x.save();
@@ -5500,6 +6094,7 @@
           x.lineWidth = 34 * (1 - rt) + 2;
           x.beginPath(); x.arc(u.cx, u.cy, ultEase(rt) * R * .7, 0, Math.PI * 2); x.stroke();
         }
+        ultFlashy(x, u, t, vw, vh, R);
         ultParts(x, u, false);
       }
 
@@ -5525,7 +6120,7 @@
         }
         x.restore();
 
-        /* ひかるくんが右から飛びこんで、最後は左へ飛んでいく */
+        /* ゆうゆうが右から飛びこんで、最後は左へ飛んでいく */
         const size = bh * 1.3;
         const enter = still ? 1 : ultEase((t - .12) / .3), leave = still ? 0 : ultEase((t - (u.dur - .45)) / .3);
         const mx = vw + size - (vw * .26 + size) * enter - (still ? 0 : (t - .4) * vw * .025) - leave * vw * 1.2;
@@ -5533,7 +6128,11 @@
         x.save();
         x.globalAlpha = open;
         x.translate(mx, my); x.rotate(-.13 + (still ? 0 : Math.sin(t * 14) * .03));
-        if (mascotSprite) x.drawImage(mascotSprite, -size / 2, -size, size, size);
+        if (u.foe) {
+          /* 敵が大きく出てくる。技のあいだは怒った顔で、ゆれる */
+          const sh = still ? 0 : Math.sin(t * 40) * size * .015;
+          drawFoeArt(x, u.foe, sh, -size * .5, size / 100, 'angry', 1, !still && t > .44 && t < .52, performance.now());
+        } else if (mascotSprite) x.drawImage(mascotSprite, -size / 2, -size, size, size);
         else { x.rotate(t * 3); x.drawImage(k.spr[0], -size * .4, -size * .4 - size * .5, size * .8, size * .8); }
         x.restore();
       }
@@ -5542,7 +6141,7 @@
       const wide = vw > 720;
       const tx = wide ? vw * .42 : vw * .5;
       x.font = "900 100px 'Noto Sans JP', sans-serif";
-      const mw = x.measureText(k.name).width / 100;   // 1px あたりの名前の幅
+      const mw = x.measureText(u.name).width / 100;   // 1px あたりの名前の幅
       const fs = Math.min((vw * (wide ? .6 : .9)) / mw, 140, vh * .15);
       const p = still ? 1 : clamp((t - .22) / .25, 0, 1);
       if (still || t > .22) {
@@ -5556,9 +6155,10 @@
         x.save();
         x.translate(-fs * mw / 2 + fs * .95, -fs * .92);
         x.rotate(-.08);
-        ultText(x, 'ひっさつ！', fs * .36, { ...k, fill: ['#fff', '#fff6a0', '#ffd23a'] }, 0);
+        ultText(x, k.foe ? `${u.foe.name}の技！` : u.kind === 'clear' ? 'やったね！' : 'ひっさつ！', fs * .36,
+          { ...k, fill: k.foe ? ['#fff', '#ffd0c0', '#ff6a4a'] : ['#fff', '#fff6a0', '#ffd23a'] }, 0);
         x.restore();
-        ultText(x, k.name, fs, k, still ? 0 : Math.max(1 - p, Math.max(0, 1 - Math.abs(t - .5) / .25) * .4));
+        ultText(x, u.name, fs, k, still ? 0 : Math.max(1 - p, Math.max(0, 1 - Math.abs(t - .5) / .25) * .4));
         x.restore();
       }
       /* 4列消しやれんさの数 */
@@ -5578,6 +6178,129 @@
         const fl = Math.max(1 - t / .16, (1 - Math.abs(t - .47) / .1) * .55, 0);
         if (fl > 0) { x.setTransform(DPR, 0, 0, DPR, 0, 0); x.fillStyle = `rgba(255,255,255,${fl})`; x.fillRect(0, 0, vw, vh); }
       }
+    }
+    /* 派手な追加演出。技の種類ごとに重ねる */
+    function ultFlashy(x, u, t, vw, vh, R) {
+      const k = u.k;
+      /* うしろで回る、クローバーの花びらの輪(まんだら) */
+      const mOpen = ultEase((t - .15) / .4) * (1 - ultEase((t - (u.dur - .5)) / .4));
+      if (mOpen > 0) {
+        x.save(); x.translate(u.cx, u.cy); x.rotate(t * (k.foe ? -1.4 : 1.1) + u.spin);
+        x.globalAlpha = .28 * mOpen;
+        const pr = Math.min(vw, vh) * (.42 + .06 * Math.sin(t * 9)) * mOpen;
+        for (let i = 0; i < 12; i++) {
+          x.rotate(Math.PI / 6);
+          x.fillStyle = k.band[i % 3];
+          x.beginPath(); x.ellipse(pr * .55, 0, pr * .5, pr * .16, 0, 0, Math.PI * 2); x.fill();
+        }
+        x.restore();
+      }
+      if (k.foe) {
+        /* 敵の技: 赤く点めつするふち、あぶないテープ、いなずま */
+        const pulse = .35 + .25 * Math.sin(t * 18);
+        const vg = x.createRadialGradient(vw / 2, vh / 2, Math.min(vw, vh) * .3, vw / 2, vh / 2, R * .6);
+        vg.addColorStop(0, 'rgba(255,0,0,0)'); vg.addColorStop(1, `rgba(255,20,40,${pulse})`);
+        x.fillStyle = vg; x.fillRect(-60, -60, vw + 120, vh + 120);
+        for (const yy of [18, vh - 46]) {
+          x.save(); x.beginPath(); x.rect(0, yy, vw, 28); x.clip();
+          x.fillStyle = '#ffcf1a'; x.fillRect(0, yy, vw, 28);
+          x.fillStyle = '#1a0006';
+          const off = (t * 160) % 56;
+          for (let xx = -56 + off; xx < vw + 56; xx += 56) { x.beginPath(); x.moveTo(xx, yy); x.lineTo(xx + 28, yy); x.lineTo(xx + 10, yy + 28); x.lineTo(xx - 18, yy + 28); x.closePath(); x.fill(); }
+          x.fillStyle = '#1a0006'; x.font = "900 18px 'Noto Sans JP', sans-serif"; x.textAlign = 'center'; x.textBaseline = 'middle';
+          x.fillStyle = '#fff'; x.fillRect(vw / 2 - 90, yy + 3, 180, 22);
+          x.fillStyle = '#c4001e'; x.fillText('てきの ひっさつわざ', vw / 2, yy + 14);
+          x.restore();
+        }
+        if (Math.random() < .18) u.bolts.push({ x0: Math.random() * vw, life: .18, t: 0, seed: Math.random() * 99 });
+        for (const b of u.bolts) {
+          b.t += 1 / 60;
+          x.strokeStyle = `rgba(255,240,160,${1 - b.t / b.life})`; x.lineWidth = 4;
+          x.beginPath(); let bx = b.x0; x.moveTo(bx, 0);
+          for (let yy = 0; yy < vh; yy += vh / 9) { bx += Math.sin(b.seed + yy) * 40; x.lineTo(bx, yy); }
+          x.stroke();
+        }
+        u.bolts = u.bolts.filter((b) => b.t < b.life);
+        return;
+      }
+      if (u.kind === 'clear') {
+        /* クリア: あちこちで花火 */
+        if (Math.random() < .25) u.bolts.push({ x: rand(.1, .9) * vw, y: rand(.1, .6) * vh, t: 0, life: .9, hue: rand(0, 360) });
+        for (const b of u.bolts) {
+          b.t += 1 / 60;
+          const q = b.t / b.life, r = ultEase(q) * 110;
+          for (let i = 0; i < 16; i++) {
+            const a = i * Math.PI / 8;
+            x.fillStyle = `hsla(${b.hue + i * 8},95%,65%,${1 - q})`;
+            x.beginPath(); x.arc(b.x + Math.cos(a) * r, b.y + Math.sin(a) * r + q * q * 40, 4 * (1 - q) + 1.5, 0, Math.PI * 2); x.fill();
+          }
+        }
+        u.bolts = u.bolts.filter((b) => b.t < b.life);
+        return;
+      }
+      if (k.slash) {
+        /* Tスピン: ななめの切りさき線 */
+        for (let i = 0; i < 4; i++) {
+          const q = (t - .28 - i * .07) / .18;
+          if (q <= 0 || q >= 1.6) continue;
+          const a = Math.min(1, q), fade = Math.max(0, 1 - (q - 1) / .6);
+          const y0 = vh * (.2 + i * .2);
+          x.strokeStyle = `rgba(255,255,255,${.95 * fade})`; x.lineWidth = 10 * fade + 2;
+          x.beginPath(); x.moveTo(-40, y0 - vh * .25); x.lineTo(-40 + (vw + 80) * a, y0 - vh * .25 + vh * .5 * a); x.stroke();
+          x.strokeStyle = `rgba(200,120,255,${.7 * fade})`; x.lineWidth = 26 * fade;
+          x.stroke();
+        }
+      }
+      if (k.bang) {
+        /* ぜんけし: 金色の大きな光の玉がふくらむ */
+        const q = clamp((t - .2) / .7, 0, 1);
+        if (q > 0 && q < 1) {
+          const gr = x.createRadialGradient(u.cx, u.cy, 0, u.cx, u.cy, R * .8 * ultEase(q));
+          gr.addColorStop(0, `rgba(255,255,255,${.9 * (1 - q)})`); gr.addColorStop(.5, `rgba(255,220,90,${.6 * (1 - q)})`); gr.addColorStop(1, 'rgba(255,200,40,0)');
+          x.fillStyle = gr; x.fillRect(-60, -60, vw + 120, vh + 120);
+        }
+      }
+      /* 盤面から敵へのビームと、当たったところの爆発 */
+      const bq = clamp((t - .5) / .3, 0, 1), bout = clamp((t - 1.25) / .3, 0, 1);
+      if (bq > 0 && bout < 1) {
+        const w = (22 + u.lv * 10) * (1 - bout) * (1 + .15 * Math.sin(t * 50));
+        const ex = u.cx + (u.tx - u.cx) * ultEase(bq), ey = u.cy + (u.ty - u.cy) * ultEase(bq);
+        for (const [lw, c] of [[w * 2.4, k.ray ? k.ray[0] : 'rgba(255,255,255,.3)'], [w, k.band[1]], [w * .4, '#ffffff']]) {
+          x.strokeStyle = c; x.lineWidth = lw; x.lineCap = 'round';
+          x.beginPath(); x.moveTo(u.cx, u.cy); x.lineTo(ex, ey); x.stroke();
+        }
+        if (bq >= 1) {
+          const iq = clamp((t - .8) / .6, 0, 1);
+          for (let i = 0; i < 3; i++) {
+            const rr = ultEase(clamp(iq - i * .12, 0, 1)) * (120 + u.lv * 40);
+            x.strokeStyle = `rgba(255,255,255,${(1 - iq) * .9})`; x.lineWidth = 12 * (1 - iq) + 1;
+            x.beginPath(); x.arc(u.tx, u.ty, rr, 0, Math.PI * 2); x.stroke();
+          }
+          x.save(); x.translate(u.tx, u.ty); x.rotate(t * 6);
+          x.fillStyle = `rgba(255,250,200,${1 - iq})`;
+          for (let i = 0; i < 8; i++) { x.rotate(Math.PI / 4); x.beginPath(); x.moveTo(0, -8); x.lineTo((90 + u.lv * 25) * (1 - iq * .5), 0); x.lineTo(0, 8); x.closePath(); x.fill(); }
+          x.restore();
+        }
+      }
+    }
+    /* 敵の技の音: 低いサイレン → どーん */
+    function foeSound(lv) {
+      const a = audio(); if (!a) return;
+      const t = a.currentTime;
+      for (let i = 0; i < 2; i++) {
+        const o = a.createOscillator(), g = a.createGain();
+        o.type = 'sawtooth';
+        o.frequency.setValueAtTime(420, t + i * .3); o.frequency.linearRampToValueAtTime(260, t + i * .3 + .28);
+        g.gain.setValueAtTime(.12, t + i * .3); g.gain.exponentialRampToValueAtTime(.001, t + i * .3 + .3);
+        o.connect(g); g.connect(master); o.start(t + i * .3); o.stop(t + i * .3 + .32);
+      }
+      const o = a.createOscillator(), og = a.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(120, t + .5); o.frequency.exponentialRampToValueAtTime(30, t + 1.5);
+      og.gain.setValueAtTime(0, t); og.gain.setValueAtTime(1, t + .5); og.gain.exponentialRampToValueAtTime(.001, t + 1.6);
+      o.connect(og); og.connect(master); o.start(t + .5); o.stop(t + 1.65);
+      [0, 1, 6].forEach((s) => note(s - 24 + lv, .5, 1.1, 'sawtooth', .1));
+      thunderSound();
     }
     /* 必殺技の音: 吸いこむ音 → どーん → 和音と上がっていく音 */
     function ultSound(lv) {
@@ -5646,6 +6369,38 @@
     });
     ['pointerup', 'pointercancel', 'pointerleave'].forEach((t) => $('dropPad').addEventListener(t, () => clearTimeout(dropHold)));
     dropStartBtn.addEventListener('click', dropStart);
+    /* むずかしさのボタン。クリアしたものには ★ */
+    function updateDiffBtns() {
+      const cl = store.get('hikaruDropClears', {});
+      $('dropDiff').querySelectorAll('.seg').forEach((b, i) => {
+        const d = DROP_DIFFS[i], c = cl[d.id];
+        b.textContent = d.name + (c ? ' ★' : '');
+        b.title = c ? `クリア済み(いちばん速いクリア ${fmtTime(c.time)}、最高 ${c.score}点)` : '';
+      });
+    }
+    /* 遊んでいる途中で変えたときは、次のスタートから */
+    (function () {
+      const box = $('dropDiff');
+      const label = document.createElement('span');
+      label.textContent = 'むずかしさ';
+      box.append(label);
+      DROP_DIFFS.forEach((d, i) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'seg'; b.textContent = d.name;
+        b.addEventListener('click', () => {
+          dDiff = i;
+          store.set('hikaruDropDiff', d.id);
+          box.querySelectorAll('.seg').forEach((x, j) => x.setAttribute('aria-pressed', String(j === i)));
+          dropBest = store.get(dropBestKey(i), 0);
+          $('dropBest').textContent = dropBest;
+          if (dRun && dD !== d) dropStatus.textContent = `「${d.name}」は次のスタートから`;
+          else if (!dRun) dropStatus.textContent = `「${d.name}」でスタートを押してね`;
+        });
+        b.setAttribute('aria-pressed', String(i === dDiff));
+        box.append(b);
+      });
+      updateDiffBtns();
+    })();
     dropPauseBtn.addEventListener('click', () => dropPause(!dPaused));
     document.addEventListener('visibilitychange', () => { if (document.hidden && dRun && !dPaused) dropPause(true); });
     dropDraw();
@@ -5661,6 +6416,7 @@
       /* つみきを遊んでいる途中で別のあそびに切りかえたら、一時停止しておく */
       if (pickedGame === 'drop' && name !== 'drop' && dRun && !dPaused) dropPause(true);
       pickedGame = name;
+      setCalmLeaves(name === 'drop');
       picks.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.game === name)));
       gameCards.forEach((c) => { c.hidden = c.dataset.game !== name; });
       $('pickerHint').hidden = !!name;
@@ -5714,6 +6470,16 @@
         kick: 'x..x..x.x..x..x.', snare: '....x.......x...', hat: '.x.x.x.x.x.x.x.x',
         bass: 'R.RR.R.RO.R.R.O.', arp: '0.1.2.3.2.1.0.1.', arpType: 'square',
         rhythm: ['x.x.xx.xx...x.x.', 'xx..x.x.x.x.x...'], lead: 'square', leadVol: .09 },
+      /* ゆうゆうのへや: 明るくのんびり、少しはねるポップ。F 長調 I-vi-IV-V、ベルの分散和音 */
+      room: { bpm: 112, key: 65, minor: false, prog: [0, 5, 3, 4], sev: false, pad: true, swing: .58,
+        kick: 'x.....x.x.......', snare: '....x.......x...', hat: 'x.x.x.x.x.x.x.x.',
+        bass: 'R..R..O.R..R..5.', arp: '0.1.2.1.0.1.2.1.', arpType: 'bell',
+        rhythm: ['x.x.x...x...x.x.', 'x...x.x.x.x.x...'], lead: 'triangle', leadVol: .1 },
+      /* ハイパーゆうゆう: 速くてきらきら。G 長調 IV-V-iii-vi、ベースはオクターブで刻む */
+      hyper: { bpm: 168, key: 67, minor: false, prog: [3, 4, 2, 5], sev: true, pad: true,
+        kick: 'x...x...x...x...', snare: '....x.......x...', hat: 'xxxxxxxxxxxxxxxx',
+        bass: 'RORORORORORORORO', arp: '0123012301230123', arpType: 'square',
+        rhythm: ['x.xxx.x.x.xxx.x.', 'x.x.x.xxx.x.x...'], lead: 'sawtooth', leadVol: .07 },
     };
     const SCALE_MAJ = [0, 2, 4, 5, 7, 9, 11], SCALE_MIN = [0, 2, 3, 5, 7, 8, 10];
     const mtof = (m) => 440 * Math.pow(2, (m - 69) / 12);
@@ -5867,7 +6633,7 @@
       if (!a) return;
       bgmStop();
       const S = SONGS[name];
-      bgm.name = name; bgm.song = S; bgm.step = 0;
+      bgm.name = name; bgm.song = S; bgm.step = 0; bgm.duck = 1;   // 新しい曲は .55 で始まるので、小さくする指定は次の bgmTick でかけなおす
       bgm.mel = bgmMelody(S, name);
       bgm.out = a.createGain();
       bgm.out.gain.setValueAtTime(0, a.currentTime);
@@ -5899,14 +6665,18 @@
         const fin = rs.lap >= LAPS;   // ファイナルラップは速く、高く、全部の楽器
         return { name: 'race', inten: fin ? 4 : 3, tempo: fin ? 1.1 : 1, up: fin ? 2 : 0 };
       }
-      if (pickedGame === 'drop') {
-        if (!dRun || dPaused) return null;
-        return { name: 'drop', inten: dCombo >= 2 || dB2B ? 4 : 3, tempo: Math.min(1.45, 1 + (dLevel - 1) * .05), duck: ult ? .45 : 1 };
+      if (pickedGame === 'drop' && dRun) {
+        if (dPaused) return null;
+        /* 制限時間のこり30秒は、曲を速く高くする */
+        const hurry = dFoe && dFoe.limit && dFoe.left <= 30 && !dFoe.dying;
+        return { name: 'drop', inten: dCombo >= 2 || dB2B || hurry ? 4 : 3, tempo: Math.min(1.45, 1 + (dLevel - 1) * .05) + (hurry ? .15 : 0), up: hurry ? 2 : 0, duck: ult ? .45 : 1 };
       }
       if (pickedGame === 'memo') return { name: 'memo', inten: memoOn ? 2 : 1, duck: memoBusy ? .3 : 1 };   // お手本が鳴っているあいだは小さく
       if (pickedGame === 'slide') return { name: 'slide', inten: 3 };
       if (pickedGame === 'bloom') return { name: 'bloom', inten: 3 };
-      return null;
+      /* どのゲームもしていないときは、へやの曲。ハイパーモードのときは別の曲。
+         マイクが ON のときは、曲をマイクが拾って風と取りちがえないように小さくする */
+      return { name: hyperTarget ? 'hyper' : 'room', inten: hyperTarget ? 4 : 3, duck: mic ? .2 : 1 };
     }
     function bgmTick() {
       const w = bgmWanted();
@@ -5939,16 +6709,16 @@
       const list = [
         ['WebGL シェーダー', '背景の空・雲・太陽・丘は画像ではありません。GPU が画面の点ひとつずつの色を毎フレーム計算しています。', !!gl],
         ['Canvas 2D の物理演算', 'クローバーの重力、空気抵抗、ひらひら揺れ、床での跳ね返りを1枚ずつ計算。マウスの速さが風になります。', true],
-        ['画像の画素分解', mascot ? `10回クリックすると、ひかるくんの絵を${mascot.pts.length.toLocaleString()}粒に分けて飛ばし、ばねの力で組み直します。` : '10回クリックすると、ひかるくんの絵を粒に分けて飛ばし、組み直します。', !!mascot],
-        ['Web Worker', '絵の背景を外側から塗りつぶして見分ける重い計算を、別のスレッドで動かしています。ゲームのひかるくんはこの結果で背景を抜いた絵です。', usedWorker],
-        ['ばねの物理', 'ひかるくんを引っぱって離すと、ばねの式で揺れながら戻ります。速さに合わせて縦横に伸び縮みします。', 'PointerEvent' in window],
+        ['画像の画素分解', mascot ? `10回クリックすると、ゆうゆうの絵を${mascot.pts.length.toLocaleString()}粒に分けて飛ばし、ばねの力で組み直します。` : '10回クリックすると、ゆうゆうの絵を粒に分けて飛ばし、組み直します。', !!mascot],
+        ['Web Worker', '絵の背景を外側から塗りつぶして見分ける重い計算を、別のスレッドで動かしています。ゲームのゆうゆうはこの結果で背景を抜いた絵です。', usedWorker],
+        ['ばねの物理', 'ゆうゆうを引っぱって離すと、ばねの式で揺れながら戻ります。速さに合わせて縦横に伸び縮みします。', 'PointerEvent' in window],
         ['Web Audio API', '効果音は音のファイルを使わず、その場で波形を合成しています。かみなりの音は雑音を作って低い音だけ通したもの。', !!AC],
-        ['音の可視化', '音をONにすると、鳴っている音を周波数に分けて、ひかるくんのまわりに棒で描きます(AnalyserNode)。', !!AC],
+        ['音の可視化', '音をONにすると、鳴っている音を周波数に分けて、ゆうゆうのまわりに棒で描きます(AnalyserNode)。', !!AC],
         ['マイクで風', 'マイクに息をふきかけると、音の大きさを計算して風を起こし、クローバーが舞い上がります(getUserMedia)。', !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)],
-        ['Web Speech API', '音をONにすると、ひかるくんが吹き出しのセリフを読み上げます。', 'speechSynthesis' in window],
-        ['View Transitions API', 'お祝い画面が、ひかるくんの位置から円く広がって開きます。', !!document.startViewTransition],
+        ['Web Speech API', '音をONにすると、ゆうゆうが吹き出しのセリフを読み上げます。', 'speechSynthesis' in window],
+        ['View Transitions API', 'お祝い画面が、ゆうゆうの位置から円く広がって開きます。', !!document.startViewTransition],
         ['スクロール連動アニメーション', 'カードの登場と上端の進み具合バーは、JavaScript を使わず CSS だけでスクロールに連動しています。', !!(window.CSS && CSS.supports('animation-timeline: view()'))],
-        ['CSS @property', 'ひかるくんの後ろの光の輪は、角度を型付きの CSS 変数にして回しています。', !!(window.CSS && CSS.registerProperty)],
+        ['CSS @property', 'ゆうゆうの後ろの光の輪は、角度を型付きの CSS 変数にして回しています。', !!(window.CSS && CSS.registerProperty)],
         ['Web Animations API', 'クリック回数の数字が跳ねる動きは、JavaScript からその場でアニメーションを作っています。', !!Element.prototype.animate],
         ['Popover API', 'バッジを取ったときの通知は、ゲーム画面よりも上の最前面に出しています。', canPop],
         ['Gamepad API', 'クローバーキャッチは、パソコンにつないだゲームパッドでも遊べます。', 'getGamepads' in navigator],
@@ -5960,7 +6730,7 @@
         ['BroadcastChannel', '同じブラウザで2つのタブを開くと、片方のクリックがもう片方にもクローバーを降らせます。', !!bc],
         ['探索アルゴリズム(A*)', 'スライドパズルの「ヒント」と「自動で解く」は、Web Worker の中で A* 探索をして手順を探します。3×3 は必ず最短手順、4×4 は速さ優先の近道探索です。', typeof Worker === 'function'],
         ['0と1の連立方程式', '四つ葉さかせでは、25マスを押す・押さないを0と1の連立方程式にして、ガウスの消去法で解き、最少手数とヒントを出しています。', true],
-        ['画像の切り分け', 'スライドパズルの絵は、Canvas で描いた空と丘に背景を抜いたひかるくんを重ね、CSS でタイルに切り分けて表示しています。', !!mascotSprite],
+        ['画像の切り分け', 'スライドパズルの絵は、Canvas で描いた空と丘に背景を抜いたゆうゆうを重ね、CSS でタイルに切り分けて表示しています。', !!mascotSprite],
         ['DeviceOrientation', 'スマホでは右上の「傾き」を押すと、端末の傾きでクローバーの落ちる向きが変わります。ゲームの操作にも使えます。', canOrient],
         ['localStorage', '合計クリック数、ゲームの最高記録、集めたバッジを、このブラウザの中に覚えています。', hasStorage],
       ];
