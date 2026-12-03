@@ -1,0 +1,130 @@
+/* =========================================================
+   見本用(案1・2・3)  ※公開サイトには入っていません
+   案1: 最初の画面に大きな一行
+   案2: 英語の小見出しと英語用フォント
+   案3: 白地+緑1色、余白を広く
+   ========================================================= */
+:root {
+  --font-en: 'Jost', 'Zen Maru Gothic', sans-serif;
+  --tint: #f3f6f1; /* 緑をごく薄くした背景 */
+}
+
+/* ---------- 案3: 白地+緑1色、余白を広く ---------- */
+body { background: #fff; }
+.sec { padding: 144px 0; }
+.sec_head { margin-bottom: 64px; }
+.top_faq_area, .top_news_area, .top_contact_area { background: #fff; }
+.sec_features, .top_faq_area, .top_company_area { background: var(--tint); }
+.top_faq_area, .top_news_area, .top_company_area, .top_contact_area { padding-top: 144px; padding-bottom: 144px; }
+/* 見出しの上のオレンジの線をやめ、英語の小見出しに置き換える */
+.sec_head h2::before, .section_main_heading::before,
+.top_news_wrap > h3::before, .top_company_wrap > h3::before { display: none; }
+/* オレンジは「お問い合わせ」系のボタンだけに残す */
+.hero_title span:last-child { background: linear-gradient(transparent 70%, rgba(47, 106, 60, .16) 70%); }
+
+/* ---------- 案2: 英語の小見出し ---------- */
+.sec_en {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+  color: var(--green);
+  font-family: var(--font-en);
+  font-size: 1.4rem;
+  font-weight: 500;
+  letter-spacing: .26em;
+  line-height: 1;
+}
+.sec_en::before { content: ''; flex: none; width: 36px; height: 2px; background: currentColor; }
+.sec_day .sec_en { color: #cfe3d2; }
+
+/* ---------- 案1: 最初の画面 ---------- */
+.hero {
+  position: relative;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 6fr);
+  min-height: min(860px, 100vh);
+  background: #fff;
+}
+.hero_body { position: relative; z-index: 1; padding-top: 72px; padding-bottom: 72px; }
+.hero_en {
+  margin-bottom: 28px;
+  color: var(--green);
+  font-family: var(--font-en);
+  font-size: 1.3rem;
+  font-weight: 500;
+  letter-spacing: .26em;
+}
+.hero_copy {
+  margin-bottom: 36px;
+  color: var(--green-deep);
+  font-family: var(--font-head);
+  font-size: clamp(3.6rem, 3.9vw, 6rem);
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: .02em;
+}
+.hero_copy .br_sp { display: none; }
+.hero_copy .nw { white-space: nowrap; }
+.hero .hero_name { margin-bottom: 6px; font-size: clamp(2.2rem, 1.9vw, 2.8rem); }
+.hero_area { margin-bottom: 22px; color: var(--sub); font-size: 1.3rem; font-weight: 400; }
+.hero .hero_title { margin-bottom: 36px; font-size: clamp(1.7rem, 1.4vw, 2rem); line-height: 1.6; }
+.hero_title span { display: inline-block; margin-right: 1em; }
+
+/* 写真を斜めに切り、後ろに緑の帯を見せる */
+.hero::before {
+  content: '';
+  position: absolute;
+  top: var(--head-h);
+  right: 0;
+  bottom: 0;
+  width: calc(46.2% + 56px);
+  background: var(--green);
+  clip-path: polygon(12% 0, 100% 0, 100% 100%, 0 100%);
+}
+.hero_media {
+  z-index: 1;
+  border-radius: 0;
+  clip-path: polygon(16% 0, 100% 0, 100% 100%, 4% 100%);
+}
+/* 写真の切り替えを止めるボタンを、斜めで隠れない右上へ */
+.hero_media .motion_toggle { top: 16px; right: 16px; bottom: auto; left: auto; }
+
+@media (max-width: 900px) {
+  .sec { padding: 88px 0; }
+  .top_faq_area, .top_news_area, .top_company_area, .top_contact_area { padding-top: 88px; padding-bottom: 88px; }
+  .sec_head { margin-bottom: 44px; }
+  .hero::before { display: none; }
+  .hero_media { clip-path: polygon(0 0, 100% 0, 100% 86%, 0 100%); }
+  .hero_body { padding-top: 32px; padding-bottom: 8px; }
+  .hero_en { margin-bottom: 18px; font-size: 1.1rem; letter-spacing: .2em; }
+  .hero_copy { margin-bottom: 24px; font-size: clamp(3.2rem, 8.6vw, 4.4rem); }
+  .hero_copy .br_sp { display: inline; }
+}
+
+/* 案3: お問い合わせ以外のボタンは緑にする(オレンジは連絡のボタンだけ) */
+.top_news_area .more_btn, .top_news_area a.more_btn { background: var(--green); border-color: var(--green); }
+.top_news_area .more_btn:hover, .top_news_area a.more_btn:hover { background: var(--green-deep); border-color: var(--green-deep); }
+
+/* =========================================================
+   全ページ共通(下層ページにもそろえる)
+   ========================================================= */
+/* 案3: ベージュをやめ、ごく薄い緑にそろえる */
+:root { --paper: var(--tint); --color-bg: var(--tint); }
+.doc_tab { background: #e6ede3; }
+.quick a:hover { background: var(--tint); }
+/* 飾りのオレンジを緑に(連絡用ボタンと、キーボード操作の枠は残す) */
+.hd_nav > ul > li > a:hover { border-bottom-color: var(--green); }
+.aw_quote::before { background: var(--green); }
+.steps li:not(:last-child)::after { border-top-color: var(--green); border-right-color: var(--green); }
+
+/* 下層ページのタイトル帯: 薄い緑の帯+英語の小見出し */
+.page_title_area, .subpage .page_title_area { background: var(--tint); border-bottom: 0; padding-bottom: 64px; }
+.page_title_ja::before { display: none; }
+.page_title_area .sec_en { margin-bottom: 16px; }
+@media (max-width: 900px) {
+  .page_title_area, .subpage .page_title_area { padding-bottom: 44px; }
+}
+
+/* 「トップへ戻る」「一覧へ戻る」は連絡用ではないので緑にする */
+a.more_btn[href="./index.html"], a.more_btn[href="index.html#news"] { background: var(--green); border-color: var(--green); }
+a.more_btn[href="./index.html"]:hover, a.more_btn[href="index.html#news"]:hover { background: var(--green-deep); border-color: var(--green-deep); }
