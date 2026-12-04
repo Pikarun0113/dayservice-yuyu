@@ -1572,8 +1572,14 @@
         freq = new Uint8Array(analyser.frequencyBinCount);
         master.connect(analyser);
       }
-      if (ac.state === 'suspended') ac.resume();
+      if (ac.state === 'suspended' || ac.state === 'interrupted') ac.resume().catch(() => {});
       return ac;
+    }
+    /* iPhone は消音モードだと Web Audio が鳴らない。audioSession を playback にすると消音中でも鳴る
+       (iOS 17 以降の Safari 系)。マイクを使っているあいだは録音もできる play-and-record にする */
+    function setAudioSession(rec) {
+      const s = navigator.audioSession; if (!s) return;
+      try { s.type = rec ? 'play-and-record' : (soundOn ? 'playback' : 'auto'); } catch (e) {}
     }
     const PENTA = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24];
     function note(semi, delay, dur, type, vol) {
@@ -1616,6 +1622,7 @@
       soundOn = !soundOn;
       soundBtn.setAttribute('aria-pressed', String(soundOn));
       soundBtn.textContent = soundOn ? '音 ON' : '音 OFF';
+      setAudioSession(!!mic);
       if (soundOn) { audio(); pop(4); say('おとをオンにしたよ'); unlock('sound'); }
       if (typeof updateGameSound === 'function') updateGameSound();
       else if ('speechSynthesis' in window) speechSynthesis.cancel();
@@ -1910,11 +1917,13 @@
       micBusy = true;
       /* AudioContext はクリックの直後に作って起こす。許可ダイアログを待ってから作ると、
          ブラウザが「ユーザー操作なし」とみなして止まったまま(suspended)になり、音が 0 のままになる */
+      setAudioSession(true);
       const c = new AC();
       if (c.state === 'suspended') c.resume().catch(() => {});
       try {
         const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
-        if (c.state === 'suspended') await c.resume().catch(() => {});
+        /* iPhone はマイクを使いはじめると suspended ではなく interrupted になることがあるので、running 以外は起こす */
+        if (c.state !== 'running') await c.resume().catch(() => {});
         const an = c.createAnalyser();
         an.fftSize = 1024;
         const src = c.createMediaStreamSource(stream);
@@ -1929,6 +1938,7 @@
         showBubble('マイクに、ふーっと息をふきかけてみて！');
       } catch (e) {
         c.close().catch(() => {});
+        setAudioSession(false);
         showBubble(e && e.name === 'NotAllowedError' ? 'マイクが許可されていないよ' : 'マイクが使えなかったよ');
       }
       micBusy = false;
@@ -1938,14 +1948,19 @@
       mic.stream.getTracks().forEach((t) => t.stop());
       mic.c.close().catch(() => {});
       mic = null; micLevel = 0; wind = 0;
+      setAudioSession(false);
       micBtn.style.removeProperty('--lv');
       micBtn.setAttribute('aria-pressed', 'false');
       micBtn.textContent = 'マイク OFF';
     }
     micBtn.addEventListener('click', () => (mic ? stopMic() : startMic()));
+    /* iPhone は画面にさわった直後でないと音を起こせないことがあるので、タップのたびに止まっていないか見る */
+    addEventListener('pointerdown', () => {
+      for (const c of [mic && mic.c, ac]) if (c && (c.state === 'suspended' || c.state === 'interrupted')) c.resume().catch(() => {});
+    }, { capture: true, passive: true });
     function micStep(dt) {
       if (!mic) { wind = 0; return; }
-      if (mic.c.state === 'suspended') mic.c.resume().catch(() => {});
+      if (mic.c.state === 'suspended' || mic.c.state === 'interrupted') mic.c.resume().catch(() => {});
       mic.an.getFloatTimeDomainData(mic.buf);
       let sum = 0;
       for (let i = 0; i < mic.buf.length; i++) sum += mic.buf[i] * mic.buf[i];
