@@ -732,7 +732,30 @@
     .drop_pad .seg { min-width: 48px; padding: 10px 0; font-size: 1.1rem; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
     .drop_pad .seg:active { background: #eef8e6; }
     .drop_exit { display: none; }
+    /* 敵(CPU)の盤面。名前が長いときは … で切る */
+    .drop_side canvas.drop_cpu { width: min(24vw, 110px); height: auto; background: #f8f1ee; box-shadow: inset 0 0 0 2px #ecd6cf; }
+    .drop_side canvas.rensa_cpu { width: min(30vw, 144px); height: auto; border-radius: 10px; background: linear-gradient(#fbf1f1, #f3f0ea); box-shadow: inset 0 0 0 3px #e6cfcf; }
+    :is(.drop_cpuside, .rensa_cpuside) span { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-family: 'Noto Sans JP', sans-serif; letter-spacing: 0; }
     .drop_ctrl { display: contents; }   /* ふだんは箱がないのと同じ。大画面の横長では右の列にまとめる */
+    /* ---------- なかよしれんさ ----------
+       ふだんは上から 敵 → 盤面と NEXT → 点数と操作。大画面の横長では、左に盤面、右に敵と操作 */
+    .rensa_wrap { display: flex; flex-direction: column; gap: 12px; }
+    .rensa_ctrl { display: contents; }
+    .rensa_foe { order: -1; }
+    .rensa { display: flex; justify-content: center; align-items: flex-start; gap: 12px; }
+    .rensa_board { width: min(50vw, 192px); height: auto; border-radius: 10px; background: linear-gradient(#f7f3fb, #eef7e6); box-shadow: inset 0 0 0 3px #d9cfe6; touch-action: none; }
+    .rensa_board:focus-visible { outline: 3px solid #f5a623; outline-offset: 3px; }
+    .rensa_next { height: 128px; }
+    #g_rensa.is-full .rensa_board { width: auto; height: max(240px, calc(100vh - 490px)); }
+    #g_rensa.is-full .rensa_foe { max-width: 240px; }
+    #g_rensa.is-full .drop_side canvas.rensa_cpu { width: auto; height: calc(max(240px, calc(100vh - 490px)) * .75); }
+    @media (min-aspect-ratio: 1/1) {
+      #g_rensa.is-full .rensa_wrap { flex-direction: row; align-items: center; justify-content: center; gap: 28px; }
+      #g_rensa.is-full .rensa_ctrl { display: flex; flex-direction: column; gap: 10px; width: min(340px, 40vw); }
+      #g_rensa.is-full .rensa_foe { order: 0; max-width: 100%; margin: 0; }
+      #g_rensa.is-full .rensa_board { height: max(220px, calc(100vh - 150px)); }
+      #g_rensa.is-full .drop_side canvas.rensa_cpu { height: calc(max(220px, calc(100vh - 150px)) * .75); }
+    }
 
     /* ---------- つみき 20×50 の大画面 ----------
        つみきのカードを画面いっぱいに広げる。親のパネルのぼかしがあると position: fixed が
@@ -750,7 +773,8 @@
     #g_drop.is-big .drop_exit { display: inline-block; }
     #g_drop.is-big .drop_foe { flex: none; width: auto; height: min(12vh, 90px); max-width: 100%; margin: 0 auto; }
     #g_drop.is-big .drop { flex: 1; min-height: 0; margin: 0; gap: 8px; align-items: stretch; }
-    #g_drop.is-big .drop_board { width: auto; height: 100%; max-width: calc(100vw - 168px); object-fit: contain; }
+    #g_drop.is-big .drop_board { width: auto; height: 100%; max-width: calc(100vw - 176px - 17vh); object-fit: contain; }
+    #g_drop.is-big .drop_side canvas.drop_cpu { width: auto; height: 34vh; }
     #g_drop.is-big .drop_stats { gap: 20px; }
     #g_drop.is-big .drop_stats b { font-size: 1.05rem; }
     #g_drop.is-big .memo_status { margin: 0; min-height: 1.4em; font-size: .85rem; }
@@ -761,7 +785,7 @@
        スマホの縦持ちなど横幅が足りないときは、上の縦ならびのまま */
     #g_drop.is-big.is-side {
       display: grid; align-items: start; column-gap: 14px; row-gap: 10px;
-      grid-template-columns: minmax(0, 1fr) auto auto auto minmax(0, .3fr);
+      grid-template-columns: minmax(0, 1fr) auto auto auto auto;
       grid-template-rows: auto minmax(0, 1fr);
       padding: max(8px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
     }
@@ -774,14 +798,19 @@
       height: calc(100dvh - max(8px, env(safe-area-inset-top)) - max(8px, env(safe-area-inset-bottom)));
     }
     #g_drop.is-side .drop > .drop_side:first-child { grid-column: 3; grid-row: 1; }
-    #g_drop.is-side .drop > .drop_side:last-child { grid-column: 4; grid-row: 1; }
+    #g_drop.is-side .drop > .drop_side:nth-child(3) { grid-column: 4; grid-row: 1; }
+    /* 敵の盤面は右はしに、盤面の 0.62 倍の高さで(背が低いときは 0.4 倍で操作のさらに右) */
+    #g_drop.is-side .drop > .drop_cpuside { grid-column: 5; grid-row: 1 / 3; align-self: center; }
+    #g_drop.is-side .drop_side canvas.drop_cpu { width: auto; height: calc((100dvh - 16px) * .62); }
     #g_drop.is-side .drop_ctrl { grid-column: 3 / 5; grid-row: 2; display: flex; flex-direction: column; gap: 10px; width: 236px; }
     #g_drop.is-side .drop_pad { flex-wrap: wrap; gap: 8px; }
     #g_drop.is-side .drop_pad .seg { min-width: 50px; }
     #g_drop.is-side .memo_status { min-height: 2.8em; }
     #g_drop.is-side .btn_row { justify-content: flex-start; }
     /* 背が低い画面(スマホの横持ちなど、is-low): 操作を NEXT のさらに右の列へ */
-    #g_drop.is-side.is-low { grid-template-columns: minmax(0, 1fr) auto auto auto auto; }
+    #g_drop.is-side.is-low { grid-template-columns: minmax(0, 1fr) auto auto auto auto auto; }
+    #g_drop.is-side.is-low .drop > .drop_cpuside { grid-column: 6; }
+    #g_drop.is-side.is-low .drop_side canvas.drop_cpu { height: calc((100dvh - 16px) * .4); }
     #g_drop.is-side.is-low .drop_ctrl { grid-column: 5; grid-row: 1 / 3; align-self: center; }
 
     /* ---------- ハイパーモード ---------- */
@@ -816,12 +845,24 @@
       .pick b { font-size: .7rem; letter-spacing: -.02em; }
       .pick span { display: none; }
       .game_stage .game_card { padding: 22px 16px; scroll-margin-top: 112px; }
-      .drop { gap: 8px; }
-      .drop_board { width: min(52vw, 200px); }
+      /* スマホ: 横に4つ並べると入らないので、CPU の盤面は HOLD(れんさは NEXT)の下の空きに置く */
+      .drop { gap: 6px; }
+      #g_drop:not(.is-big) .drop { display: grid; grid-template-columns: auto auto auto; grid-template-rows: auto 1fr; justify-content: center; }
+      #g_drop:not(.is-big) .drop > .drop_side:first-child { grid-column: 1; grid-row: 1; }
+      #g_drop:not(.is-big) .drop_board { grid-column: 2; grid-row: 1 / 3; width: min(calc(82vw - 164px), 200px); }
+      #g_drop:not(.is-big) .drop > .drop_side:nth-child(3) { grid-column: 3; grid-row: 1 / 3; }
+      #g_drop:not(.is-big) .drop > .drop_cpuside { grid-column: 1; grid-row: 2; margin-top: 6px; }
+      .drop_side canvas.drop_cpu { width: 18vw; }
+      #g_rensa:not(.is-full) .rensa { display: grid; grid-template-columns: auto auto; grid-template-rows: auto 1fr; justify-content: center; gap: 6px 8px; }
+      #g_rensa:not(.is-full) .rensa_board { grid-column: 1; grid-row: 1 / 3; width: min(calc(78vw - 114px), 192px); }
+      #g_rensa:not(.is-full) .rensa > .drop_side { grid-column: 2; justify-self: center; }
+      .rensa_board { width: min(42vw, 192px); }
+      .drop_side canvas.rensa_cpu { width: 22vw; }
       .drop_side { font-size: .62rem; }
       .drop_side canvas { width: 46px; }
       .drop_hold { height: 46px; }
       .drop_next { height: 198px; }
+      .rensa_next { height: 92px; }
       .drop_pad { gap: 4px; }
       .drop_pad .seg { min-width: 38px; }
       .picker { scroll-margin-top: 112px; }
@@ -919,6 +960,10 @@
             <svg viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="14" fill="#eef6fb"/><g stroke="#fff" stroke-width="1.5"><rect x="9" y="33" width="9" height="9" rx="2" fill="#3fb3e8"/><rect x="18" y="33" width="9" height="9" rx="2" fill="#3fb3e8"/><rect x="27" y="33" width="9" height="9" rx="2" fill="#f07aa8"/><rect x="36" y="33" width="9" height="9" rx="2" fill="#f07aa8"/><rect x="27" y="24" width="9" height="9" rx="2" fill="#f07aa8"/><rect x="9" y="24" width="9" height="9" rx="2" fill="#f5b82b"/><rect x="18" y="10" width="9" height="9" rx="2" fill="#4caf2a"/><rect x="18" y="19" width="9" height="5" rx="2" fill="#4caf2a"/><rect x="27" y="10" width="9" height="9" rx="2" fill="#4caf2a"/></g></svg>
             <b>クローバー<wbr>つみき</b><span>列を消して雲をやっつける</span>
           </button>
+          <button type="button" class="pick" data-game="rensa" aria-pressed="false" aria-controls="g_rensa">
+            <svg viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="14" fill="#f6f1fb"/><circle cx="16" cy="36" r="8" fill="#5cbf3a"/><circle cx="32" cy="36" r="8" fill="#5cbf3a"/><circle cx="16" cy="20" r="8" fill="#c0504a"/><circle cx="34" cy="17" r="8" fill="#4f8fd6"/><g fill="#2b3440"><circle cx="13.5" cy="35" r="1.4"/><circle cx="18.5" cy="35" r="1.4"/><circle cx="29.5" cy="35" r="1.4"/><circle cx="34.5" cy="35" r="1.4"/><circle cx="13.5" cy="19" r="1.4"/><circle cx="18.5" cy="19" r="1.4"/><circle cx="31.5" cy="16" r="1.4"/><circle cx="36.5" cy="16" r="1.4"/></g></svg>
+            <b>なかよし<wbr>れんさ</b><span>同じ顔を4つつなげて消す</span>
+          </button>
         </div>
         <p class="picker_hint" id="pickerHint">あそびたいものを選んでね</p>
       </div>
@@ -995,9 +1040,9 @@
           <button type="button" class="card_close" data-close>一覧へもどる</button>
           <button type="button" class="card_full" data-full aria-pressed="false">大画面</button>
           <h3 id="h_drop">クローバーつみき</h3>
-          <p>ブロックを動かしたり回したりして、横一列をうめると消えます。7種類のブロックが1つずつまざって順に出てきて、NEXT で6つ先まで見えます。HOLD には1つしまっておけます。列を消すと、ゆうゆうがおじゃま雲にクローバーを投げてこうげき。</p>
-          <p>こうげきの強さは、1列 0、2列 1、3列 2、4列いっぺんの「クローバー」4。T のブロックを回してすき間にはめこむ「Tスピン」は、1列 2、2列 4、3列 6。クローバーと Tスピンを続けると「れんぞく」で +1、列を続けて消す「れんさ」は2回目から数えて最大 +5、盤面を空にする「ぜんけし」は +4。4列いっぺんに消すか、4れんさ以上(そのあとは2れんさごと)で、ひっさつわざが出ます。雲はときどき下から灰色の列を送ってきますが、とどく前に列を消せば打ち消せます。雲をやっつけるたびにレベルが上がって、落ちるのが速くなります。むずかしさは9だんかい。「退屈」は速くならず、雲もこうげきしません。</p>
-          <p>最後の敵(ボス)をやっつけるとクリア。「普通」まではくろくもキングがボスで、「少し難しい」から1体ずつ強い敵がふえ、「極鬼ムズ」のボスはまーぴー、「神の領域」のボスはてっち。敵はときどき画面いっぱいの技を出してきます(きり、NEXTかくし、つみきが見えなくなる、3倍速など)。敵1体ごとに制限時間があり、0になると「じかんぎれ」。ぜんけし、4列消し、Tスピン、れんさ、とどめの一撃では、ゆうゆうのひっさつわざが出ます。クリアしたむずかしさには ★ がつきます。</p>
+          <p>ブロックを動かしたり回したりして、横一列をうめると消えます。7種類のブロックが1つずつまざって順に出てきて、NEXT で6つ先まで見えます。HOLD には1つしまっておけます。CPU 対戦で、右の盤面では敵(CPU)が同じルールでつみきをしています。列を消すと、ゆうゆうがクローバーを投げて、敵の盤面に灰色の列を送ります。</p>
+          <p>こうげきの強さは、1列 0、2列 1、3列 2、4列いっぺんの「クローバー」4。T のブロックを回してすき間にはめこむ「Tスピン」は、1列 2、2列 4、3列 6。クローバーと Tスピンを続けると「れんぞく」で +1、列を続けて消す「れんさ」は2回目から数えて最大 +5、盤面を空にする「ぜんけし」は +4。4列いっぺんに消すか、4れんさ以上(そのあとは2れんさごと)で、ひっさつわざが出ます。敵も列を消すと灰色の列を送ってきますが、とどく前に列を消せば打ち消せます。敵の盤面がいちばん上までうまるとやっつけたことになり、そのたびにレベルが上がって、落ちるのが速くなります。むずかしさは9だんかい。「退屈」は速くならず、敵もこうげきしません。「退屈」「めちゃ簡単」「簡単」は、1列消しでも敵に1列送れます。</p>
+          <p>最後の敵(ボス)をやっつけるとクリア。「普通」まではくろくもキングがボスで、「少し難しい」から1体ずつ強い敵がふえ、「極鬼ムズ」のボスはまーぴー、「神の領域」のボスはてっち。あとの敵ほど、考えるのも手を動かすのも速くなります。敵はときどき画面いっぱいの技を出してきます(きり、NEXTかくし、つみきが見えなくなる、3倍速など)。敵1体ごとに制限時間があり、0になると「じかんぎれ」。ぜんけし、4列消し、Tスピン、れんさ、とどめの一撃では、ゆうゆうのひっさつわざが出ます。クリアしたむずかしさには ★ がつきます。</p>
           <p>← → 移動、↑ か X 右回り、Z か Ctrl 左回り、C か Shift ホールド、↓ ゆっくり落とす、スペース 一気に落とす、P 一時停止。スマホは下のボタンで動かせます。</p>
           <p>盤面は「10×20」と、横20・縦50の「20×50」から選べます。20×50 は画面いっぱいの大画面で遊び、下の「もどる」で一時停止してカードにもどります。10×20 も、上の「大画面」ボタンで画面いっぱいにできます。20×50 は列が長いぶん、落ちる速さと敵1体ごとの制限時間を盤面に合わせて調整してあり、ベストとクリアの記録も 10×20 とは別です。</p>
           <div class="seg_row drop_size" id="dropSize" role="group" aria-label="盤面の大きさ"><span>ばんめん</span><button type="button" class="seg" data-board="std">10×20</button><button type="button" class="seg" data-board="big">20×50 大画面</button></div>
@@ -1007,6 +1052,7 @@
             <div class="drop_side">HOLD<canvas class="drop_hold" id="dropHold" aria-hidden="true"></canvas></div>
             <canvas class="drop_board" id="drop" width="200" height="400" tabindex="0" aria-label="クローバーつみきの盤面(矢印キーとスペースで操作)"></canvas>
             <div class="drop_side">NEXT<canvas class="drop_next" id="dropNext" aria-hidden="true"></canvas></div>
+            <div class="drop_side drop_cpuside"><span id="dropCpuName">CPU</span><canvas class="drop_cpu" id="dropCpu" width="200" height="400" aria-label="敵(CPU)の盤面"></canvas></div>
           </div>
           <div class="drop_ctrl">
           <div class="drop_stats">
@@ -1031,6 +1077,45 @@
             <button type="button" class="game_btn is-sub drop_exit" id="dropExit">もどる</button>
             <button type="button" class="game_btn is-sub drop_exit" data-sound aria-pressed="false">音 OFF</button>
           </div>
+          </div>
+        </div>
+        <div class="game_card" id="g_rensa" data-game="rensa" role="region" aria-labelledby="h_rensa" tabindex="-1" hidden>
+          <button type="button" class="card_close" data-close>一覧へもどる</button>
+          <button type="button" class="card_full" data-full aria-pressed="false">大画面</button>
+          <button type="button" class="card_sound" data-sound aria-pressed="false">音 OFF</button>
+          <h3 id="h_rensa">なかよしれんさ</h3>
+          <p>ゆうゆう・まーぴー・てっち・ちーたんの顔の粒が、2つ1組で落ちてきます。同じ顔を上下左右に4つ以上つなげると消えます。消えたあとに上の粒が落ちて、またつながって消えると「れんさ」。れんさが長いほど、敵へのこうげきが強くなります。</p>
+          <p>CPU 対戦です。右の盤面では敵(CPU)が、同じ順番で出てくる粒で遊んでいます。れんさで消すと相手に灰色のおじゃま粒が送られます。相手から来たおじゃまは盤面の上に数が出て、粒を置いてなにも消えなかったときに降ってきますが、それまでに消せば打ち消せます。おじゃま粒は、となりの粒が消えるといっしょに消えます。左から3列目(× の印)のいちばん上までつみあがるとおしまい。相手の × がうまったら勝ちで、次の敵と新しい盤面で勝負。敵1体ごとに制限時間があり、0になると「じかんぎれ」(「退屈」はなし)。最後の敵(ボス)に勝つとクリアで、むずかしさに ★ がつきます。</p>
+          <p>3れんさ以上、ぜんけし、8こ以上つなげて消す、4人の顔をいっしょに消す、おじゃまを12こ以上打ち消す、のどれかで、ひっさつわざが画面いっぱいに出ます。技を出すのは、いちばん多く消えた顔の子。れんさが長いほど技が強くなり(3〜4、5〜6、7以上)、ゆうゆう・まーぴー・てっち・ちーたんで技の名前がちがいます。敵も大きいれんさのときやピンチのときに技を出してきます。</p>
+          <p>← → 移動、↑ か X 右回り、Z 左回り、↓ はやく落とす、P 一時停止。スマホは下のボタンで動かせます。</p>
+          <div class="seg_row" id="rensaDiff" role="group" aria-label="むずかしさ"></div>
+          <div class="rensa_wrap">
+            <div class="rensa">
+              <canvas class="rensa_board" id="rensa" width="192" height="384" tabindex="0" aria-label="なかよしれんさの盤面(矢印キーで操作)"></canvas>
+              <div class="drop_side">NEXT<canvas class="rensa_next" id="rensaNext" aria-hidden="true"></canvas></div>
+              <div class="drop_side rensa_cpuside"><span id="rensaCpuName">CPU</span><canvas class="rensa_cpu" id="rensaCpu" width="192" height="384" aria-label="敵(CPU)の盤面"></canvas></div>
+            </div>
+            <div class="rensa_ctrl">
+              <canvas class="drop_foe rensa_foe" id="rensaFoe" width="320" height="110" aria-hidden="true"></canvas>
+              <div class="drop_stats">
+                <div>SCORE<b id="rensaScore">0</b></div>
+                <div>MAX れんさ<b id="rensaMax">0</b></div>
+                <div>LEVEL<b id="rensaLevel">1</b></div>
+              </div>
+              <div class="drop_pad" id="rensaPad">
+                <button type="button" class="seg" tabindex="-1" data-act="left" aria-label="左へ">←</button>
+                <button type="button" class="seg" tabindex="-1" data-act="ccw" aria-label="左回り">↺</button>
+                <button type="button" class="seg" tabindex="-1" data-act="rotate" aria-label="右回り">↻</button>
+                <button type="button" class="seg" tabindex="-1" data-act="right" aria-label="右へ">→</button>
+                <button type="button" class="seg" tabindex="-1" data-act="soft" aria-label="はやく落とす">↓</button>
+              </div>
+              <p class="memo_status" id="rensaStatus" role="status" aria-live="polite">スタートを押してね</p>
+              <p class="game_best" style="text-align:center">BEST <span id="rensaBest">0</span></p>
+              <div class="btn_row">
+                <button type="button" class="game_btn" id="rensaStart">スタート</button>
+                <button type="button" class="game_btn is-sub" id="rensaPause" disabled>一時停止</button>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -4921,6 +5006,17 @@
       hl = mix(hl, -.36, smoothstep(-.05,-.45,h.z));
       return max(cap, hl-h.y);
     }
+    /* 4人目: まっすぐ切りそろえた前髪と、胸まで下りる長い髪 */
+    float hairG(vec3 h){
+      float cap = sdE(h-vec3(0.,.1,-.04), vec3(.95,.93,.92));
+      float hl = mix(.16, -.15, smoothstep(.5,.72,abs(h.x)));    /* まっすぐな前髪。横はほおの横まで */
+      hl = mix(hl, -.5, smoothstep(-.05,-.45,h.z));
+      float d = max(cap, hl-h.y);
+      vec3 q = vec3(abs(h.x), h.y, h.z);
+      float side = sdE(q-vec3(.8,-.7,0.), vec3(.3,1.05,.46));    /* 顔の両横から胸まで */
+      float back = sdE(h-vec3(0.,-.55,-.38), vec3(.92,1.15,.5)); /* うしろの髪 */
+      return smin(d, min(side, back), .12);
+    }
     float glasses(vec3 h){
       vec3 q = vec3(abs(h.x), h.y, h.z);
       vec3 c = q - vec3(.31,.04,.86);
@@ -4941,7 +5037,7 @@
       head = smin(head, sdE(h-vec3(0.,-.34,.04), vec3(.8,.56,.7)), .3);
       head = smin(head, sdE(vec3(abs(h.x),h.y,h.z)-vec3(.86,-.06,-.04), vec3(.11,.19,.10)), .06);
       if (head < r.x) r = vec2(head, 1.);
-      float hr = uWho < .5 ? hairT(h) : hairM(h);
+      float hr = uWho < .5 ? hairT(h) : uWho < 1.5 ? hairM(h) : hairG(h);
       if (hr < r.x) r = vec2(hr, 2.);
       if (uWho < .5) { float g = glasses(h); if (g < r.x) r = vec2(g, 3.); }
       return r;
@@ -5016,6 +5112,33 @@
       col = put(col, K, ink(arc(f, vec2(0.,-.1), .44, -1.5708, mw), .022));
       return col;
     }
+    /* 4人目の顔: 大きな茶色の目、ほおの赤み、小さなピンクのくちびる */
+    vec3 faceG(vec3 col, vec2 f){
+      vec3 K = vec3(.14,.08,.08);
+      for (int i=0;i<2;i++){
+        float s = i==0 ? -1. : 1.;
+        vec2 e = vec2(.3*s,.0);
+        col = put(col, vec3(1.,.62,.68), (1.-smoothstep(0.,.18, length((f-vec2(.44*s,-.22))/vec2(1.,.7))))*.6);
+        if (uMood > 1.5) {
+          col = put(col, K, ink(seg(f, e+vec2(-.09,.07), e+vec2(.09,-.07)),.022));
+          col = put(col, K, ink(seg(f, e+vec2(-.09,-.07), e+vec2(.09,.07)),.022));
+        } else if (uMood > .5) {
+          col = put(col, K, ink(arc(f, e+vec2(0.,-.06), .13, 1.5708, 1.05), .026));   /* にっこり目 */
+        } else {
+          vec2 c = e+vec2(0.,-.01);
+          col = put(col, vec3(1.), ink(length((f-e)/vec2(1.,.85)),.15));             /* 白目 */
+          col = put(col, vec3(.33,.18,.13), ink(length(f-c),.105));                 /* 茶色のひとみ */
+          col = put(col, K, ink(length(f-c),.06));
+          col = put(col, vec3(1.), ink(length(f-c-vec2(.035,.04)),.03));           /* 光 */
+          col = put(col, K, ink(arc(f, e+vec2(0.,-.03), .165, 1.5708, 1.15), .026));   /* 上のまつげ */
+          col = put(col, K, ink(seg(f, e+vec2(.15*s,.05), e+vec2(.21*s,.1)), .012));   /* 目じりのまつげ */
+        }
+      }
+      col = put(col, col*.86, ink(length((f-vec2(0.,-.17))/vec2(1.,1.4)),.03)*.6);    /* 鼻のかげ */
+      col = put(col, vec3(.92,.46,.52), ink(length((f-vec2(0.,-.38))/vec2(1.,.45)),.1)); /* くちびる */
+      col = put(col, vec3(.62,.22,.27), ink(arc(f, vec2(0.,-.33), .1, -1.5708, .9), .01));
+      return col;
+    }
     void main(){
       vec2 uv = (gl_FragCoord.xy*2.-uRes)/uRes.y;
       vec3 ro = vec3(0.,-.3,7.), rd = normalize(vec3(uv*.27,-1.));
@@ -5037,16 +5160,19 @@
       vec3 col;
       float who = uWho;
       if (hit.y < 1.5) {
-        col = who < .5 ? vec3(.95,.9,.86) : vec3(.58,.34,.22);
-        if (p.y > -.5 && hn.z > .15) col = who < .5 ? faceT(col, h.xy) : faceM(col, h.xy);
+        col = who < .5 ? vec3(.95,.9,.86) : who < 1.5 ? vec3(.58,.34,.22) : vec3(.98,.9,.87);
+        if (p.y > -.5 && hn.z > .15) col = who < .5 ? faceT(col, h.xy) : who < 1.5 ? faceM(col, h.xy) : faceG(col, h.xy);
       } else if (hit.y < 2.5) {
-        col = who < .5 ? vec3(.42,.08,.1) : mix(vec3(.43,.47,.54), vec3(.68,.78,.88), smoothstep(.45,.75,h.y+.12*(1.-abs(h.x))));
+        col = who < .5 ? vec3(.42,.08,.1) : who < 1.5 ? mix(vec3(.43,.47,.54), vec3(.68,.78,.88), smoothstep(.45,.75,h.y+.12*(1.-abs(h.x))))
+          : mix(vec3(.86,.74,.58), vec3(.99,.94,.82), smoothstep(-1.2,.8,h.y));   /* 白っぽい金色。下ほど少し濃い */
       } else if (hit.y < 3.5) {
         col = vec3(.55,.32,.18);
       } else {
-        col = who < .5 ? vec3(.13,.16,.27) : vec3(.42,.66,.88);
+        col = who < .5 ? vec3(.13,.16,.27) : who < 1.5 ? vec3(.42,.66,.88) : vec3(.9,.84,.93);
         float cx = abs(p.x);
-        if (who < .5) {
+        if (who > 1.5) {   /* 首の前で交差する細いひも */
+          col = put(col, vec3(.72,.6,.78), (1.-smoothstep(.0,.02, abs(cx - abs(.3 - (-.92-p.y)*.9)) - .02))*step(p.y,-.9)*step(-1.5,p.y));
+        } else if (who < .5) {
           col = put(col, vec3(.2,.25,.4), (1.-smoothstep(.0,.02, abs(cx - (.06 + (-.95-p.y)*.55)) - .05))*step(p.y,-.88)*step(-1.2,p.y));
         } else {
           float ring = abs(length(vec2(p.x, (p.y+.93)*1.4))-.36);
@@ -5082,7 +5208,7 @@
       gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
       const al = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(al); gl.vertexAttribPointer(al, 2, gl.FLOAT, false, 0, 0);
       const U = {}; ['uRes', 'uT', 'uWho', 'uMood', 'uPx', 'uFlash', 'uHR'].forEach((n) => { U[n] = gl.getUniformLocation(pr, n); });
-      /* who: 0 まーぴー(メガネ) 1 てっち(名札) / mood: 0 ふつう 1 こうげき 2 やられ */
+      /* who: 0 まーぴー(メガネ) 1 てっち(名札) 2 ちーたん(なかよしれんさの粒だけ) / mood: 0 ふつう 1 こうげき 2 やられ */
       return function render(who, mood, yaw, pitch, size, flash) {
         size = Math.max(16, Math.round(size));
         if (cv.width !== size) { cv.width = cv.height = size; }
@@ -5243,29 +5369,39 @@
       const lv = dD.start + (dLevel - dD.start) * dD.grow;
       return Math.max(16 * dB.fall, 1000 * Math.pow(.8 - (lv - 1) * .007, lv - 1) * dD.slow * dB.fall / (dDeb.fast > 0 ? 3 : 1));
     };
-    /* 敵は倒すたびに強くなる。HP、こうげきの間かく、一度に送ってくる列の数、制限時間 */
+    /* 敵は CPU として自分の盤面でつみきをする。倒すたびに強くなる(考える速さ、手の速さ、まちがえやすさ)。
+       制限時間は CPU 対戦になって1体の勝負が長くなったので、もとの 1.5 倍 */
+    const CPU_TIME = 1.5;
     function foeMake(stage) {
       const def = FOES[Math.min(stage, FOES.length - 1)], last = stage >= dD.last;
-      const hp = Math.max(2, Math.round((6 + stage * 3.2) * dD.hp * (last ? 1.25 : 1)));
-      const limit = dD.time ? (dD.time + (last ? 60 : 0)) * dB.time : 0;
-      return { stage, def, last, name: def.name, col: def.col, king: def.look === 'king', hp, max: hp, t: 0,
-        every: dD.every ? Math.max(6000, 16000 - stage * 1500) * dD.every : Infinity,
-        rows: clamp(1 + (stage >> 2) + dD.rows, 1, 4), limit, left: limit,
-        atkN: 0, half: false, spPend: false, mv: 0,
+      const limit = dD.time ? (dD.time + (last ? 60 : 0)) * dB.time * CPU_TIME : 0;
+      return { stage, def, last, name: def.name, col: def.col, king: def.look === 'king', t: 0, every: Infinity,
+        ai: cpuParams(stage, last), limit, left: limit,
+        atkN: 0, half: false, spPend: false, spT: -1e9, mv: 0,
         hurt: 0, atk: 0, gone: 0, dying: false, enter: 1 };
+    }
+    /* CPU の強さ。sk 0(よわい)〜1(つよい)はむずかしさと何体目かで決まる。
+       think: 1つ置くまでに考えるミリ秒 / act: 1回動かすミリ秒 / err: いちばんよくない場所に置く確率 /
+       noise: 評価のぶれ / hold: ホールドを使う / tetris: 右はしをあけて4列消しをねらう */
+    function cpuParams(stage, last) {
+      const sk = clamp(DROP_DIFFS.indexOf(dD) * .1 + stage * .045 + (last ? .06 : 0) - .05, 0, 1);
+      return { sk, think: 1400 - 1330 * sk, act: 170 - 152 * sk, err: .35 * Math.pow(1 - sk, 1.5), noise: .9 * (1 - sk),
+        hold: sk > .3, tetris: sk > .45 };
     }
 
     const dropRotCW = (m) => m[0].map((_, c) => m.map((r) => r[c]).reverse());
     const dropRotCCW = (m) => m[0].map((_, c) => m.map((r) => r[m.length - 1 - c]));
-    function dropHit(m, x, y) {
+    /* B: 盤面(ゆうゆうの db か、CPU の盤面) */
+    function boardHit(B, m, x, y) {
       for (let r = 0; r < m.length; r++) for (let c = 0; c < m.length; c++) {
         if (!m[r][c]) continue;
         const nx = x + c, ny = y + r;
         if (nx < 0 || nx >= DW || ny >= DT) return true;
-        if (ny >= 0 && db[ny][nx]) return true;
+        if (ny >= 0 && B[ny][nx]) return true;
       }
       return false;
     }
+    const dropHit = (m, x, y) => boardHit(db, m, x, y);
     /* 7種類を1つずつ袋に入れてまぜ、なくなったら次の袋。同じ形が何回も続かない */
     function dropRefill() {
       while (dQueue.length < NEXT_N + 1) {
@@ -5298,21 +5434,25 @@
       if (dropGrounded()) { dp.lockT = 0; dp.resets++; }
     }
     /* dir: 1 で右回り、-1 で左回り。回せないときは表の順に5か所ずらして試す */
-    function dropTurn(dir) {
-      if (dp.k === 1) return;
-      const m = dir > 0 ? dropRotCW(dp.m) : dropRotCCW(dp.m);
-      const to = (dp.r + (dir > 0 ? 1 : 3)) % 4;
-      const tests = (dp.k === 0 ? KICK_I : KICK_JLSTZ)[dp.r + '>' + to];
+    function srsTurn(B, p, dir) {
+      if (p.k === 1) return false;
+      const m = dir > 0 ? dropRotCW(p.m) : dropRotCCW(p.m);
+      const to = (p.r + (dir > 0 ? 1 : 3)) % 4;
+      const tests = (p.k === 0 ? KICK_I : KICK_JLSTZ)[p.r + '>' + to];
       for (let i = 0; i < tests.length; i++) {
         const [kx, ky] = tests[i];
-        if (dropHit(m, dp.x + kx, dp.y + ky)) continue;
-        dp.m = m; dp.x += kx; dp.y += ky; dp.r = to;
-        dp.last = 'rot'; dp.kick = i;
-        if (dp.y > dp.low) { dp.low = dp.y; dp.resets = 0; }
-        dropNudge();
-        note(7, 0, .08, 'square', .12);
-        return;
+        if (boardHit(B, m, p.x + kx, p.y + ky)) continue;
+        p.m = m; p.x += kx; p.y += ky; p.r = to;
+        p.last = 'rot'; p.kick = i;
+        return true;
       }
+      return false;
+    }
+    function dropTurn(dir) {
+      if (!srsTurn(db, dp, dir)) return;
+      if (dp.y > dp.low) { dp.low = dp.y; dp.resets = 0; }
+      dropNudge();
+      note(7, 0, .08, 'square', .12);
     }
     /* ホールド: 今のブロックをしまう。しまってあったものがあれば入れかえる。1つ置くまでに1回だけ */
     function dropHoldAct() {
@@ -5374,6 +5514,7 @@
         if (b2b) atk += ATK_B2B;
         atk += ATK_COMBO[Math.min(dCombo, ATK_COMBO.length - 1)];
         if (pc) atk += ATK_PC;
+        if (!atk && dD.hp < 1) atk = 1;   // やさしいむずかしさでは、1列消しでも CPU に1列送れる
         atk = Math.min(atk, ATK_MAX);
         dB2B = hard;   // 1〜3列のふつうの消し方をすると「れんぞく」が切れる
         /* こうげきは、まずとどく前の灰色の列を打ち消すのに使い、残りで雲をこうげき */
@@ -5411,9 +5552,7 @@
       dropHud();
       if (dRun) dropSpawn();
       if (!dRun) { dFinish = false; return; }
-      /* 敵をやっつけた一撃は「とどめ」の演出。最後の敵はこのあとクリアの演出が出るので出さない */
       if (ultReq) ultFire(ultReq.kind, ultReq.sub, ultReq.lv);
-      else if (dFinish && dFoe && !dFoe.last) ultFire('finish', `${dFoe.name}をやっつけた！`, 2);
       dFinish = false;
     }
     /* とどく前の灰色の列。雲の1回のこうげきごとに1つのかたまりで、かたまりの中はあなの位置が同じ */
@@ -5501,28 +5640,28 @@
     /* 敵が技を出す: 画面いっぱいの演出のあとで効く */
     function foeSpecial(f) {
       const mv = f.def.move[f.mv++ % f.def.move.length];
-      f.atk = 1; dHk.hurt = .6;
+      f.atk = 1; dHk.hurt = .6; f.spT = dPlayT;
       ultFire('foe', mv.desc, f.last ? 3 : 2, { foe: f, name: mv.name, yomi: mv.yomi, onEnd: () => foeFx(mv.fx) });
       dropStatus.textContent = `${f.name}の技「${mv.name}」！ ${mv.desc}`;
     }
-    /* ゆうゆうがクローバーを投げる。HP はすぐ減らし、当たったときの動きは SHOT_SEC 後に出す */
+    /* ゆうゆうがクローバーを投げる。CPU の盤面へ灰色の列を送り、当たったときの動きは SHOT_SEC 後に出す。
+       dD.hp は CPU のしぶとさ(大きいほど送る列が少なくなる) */
     const SHOT_SEC = .4;
     function foeHit(dmg, big) {
       const f = dFoe;
-      if (!f || f.dying) return;
-      f.hp = Math.max(0, f.hp - dmg);
-      if (f.hp > 0 && !f.half && dD.sp >= 0 && f.hp <= f.max / 2) { f.half = true; f.spPend = true; }   // HP が半分を切ったら技
+      if (!f || f.dying || !cpu || cpu.dead) return;
+      cpuGarbAdd(cpu, Math.max(1, Math.round(dmg / dD.hp)));
       dHk.throw = .35;
       dFx.push({ k: 'shot', dmg, big, t: 0, life: SHOT_SEC });
       note(9, 0, .08, 'triangle', .2);
-      if (f.hp <= 0) foeDown();
     }
+    /* CPU の盤面がいっぱいになった: 敵をやっつけた */
     function foeDown() {
       const f = dFoe;
+      if (f.dying) return;
       f.dying = true;
-      f.gone = -SHOT_SEC;   // クローバーが当たってから消えはじめる
+      f.gone = -SHOT_SEC;
       dHk.joy = 1.6;
-      dFinish = true;
       garbClear();   // 倒したら、とどく前の灰色の列も消える
       dLevel++;
       dScore += 1000 * dLevel;
@@ -5530,14 +5669,21 @@
       const r = foeCv.getBoundingClientRect();
       setTimeout(() => burstAt(r.left + r.width * FOE_X / FW, r.top + r.height * FOE_Y / FH, 24, 380), SHOT_SEC * 1000);
       [0, 4, 7, 12, 16, 19, 24].forEach((m, i) => note(m + 7, SHOT_SEC + i * .06, .3, 'triangle', .3));
+      dropHud();
+      /* とどめの演出。最後の敵はこのあとクリアの演出が出るので出さない */
+      if (!f.last) ultFire('finish', `${f.name}をやっつけた！`, 2);
     }
     function foeStep(dt) {
       const f = dFoe, s = dt / 1000;
       f.hurt = Math.max(0, f.hurt - s); f.atk = Math.max(0, f.atk - s);
       dHk.hurt = Math.max(0, dHk.hurt - s); dHk.throw = Math.max(0, dHk.throw - s); dHk.joy = Math.max(0, dHk.joy - s);
+      if (cpu) { cpu.shake = Math.max(0, cpu.shake - s); for (const t of cpu.fx) t.t += s; cpu.fx = cpu.fx.filter((t) => t.t < t.life); }
       if (f.dying) {
         f.gone += s;
-        if (f.gone > 1.2) { if (f.last) dropEnd('clear'); else dFoe = foeMake(f.stage + 1); }
+        if (f.gone > 1.2) {
+          if (f.last) dropEnd('clear');
+          else { dFoe = foeMake(f.stage + 1); cpu = cpuNew(); }
+        }
         return;
       }
       if (f.enter > 0) { f.enter = Math.max(0, f.enter - s * 1.5); return; }
@@ -5549,16 +5695,246 @@
         if (f.left <= 0) { f.left = 0; dropEnd('time'); return; }
       }
       if (f.spPend) { f.spPend = false; foeSpecial(f); return; }
-      f.t += dt;
-      if (f.t >= f.every) {
-        f.t = 0; f.atkN++;
-        if (dD.sp > 0 && f.atkN % dD.sp === 0) { foeSpecial(f); return; }
-        f.atk = .7; dHk.hurt = .6;
-        garbAdd(f.rows);
-        dropStatus.textContent = `${f.name}のこうげき！ 灰色の列が${dIncoming}列やってくる。列を消すと打ち消せるよ`;
-        note(-8, 0, .25, 'sawtooth', .15); note(-14, .12, .35, 'sawtooth', .15);
+      cpuStep(dt);
+    }
+
+    /* ================================================================
+       クローバーつみき: CPU
+       敵が自分の盤面(cpu.b)で同じルールのつみきをする。置く場所は、置いたあとの盤面を
+       高さ・あな・でこぼこ・消える列で点数にして、いちばんよいところを選ぶ。
+       列を2列以上消すと(れんさ・4列消しも同じ表で)ゆうゆうに灰色の列を送ってくる
+    ================================================================ */
+    const cpuCv = $('dropCpu'), cpuCx = cpuCv.getContext('2d');
+    let cpu = null;
+    function cpuNew() {
+      const c = { b: Array.from({ length: DT }, () => Array(DW).fill(0)), p: null, q: [], bag: [], hold: -1, holdUsed: false,
+        combo: -1, b2b: false, garb: [], inc: 0, plan: null, flash: null, fx: [], shake: 0, dead: false };
+      $('dropCpuName').textContent = dFoe ? dFoe.name : 'CPU';
+      cpuSpawn(c);
+      return c;
+    }
+    function cpuRefill(c) {
+      while (c.q.length < 3) {
+        if (!c.bag.length) {
+          c.bag = [0, 1, 2, 3, 4, 5, 6];
+          for (let i = 6; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [c.bag[i], c.bag[j]] = [c.bag[j], c.bag[i]]; }
+        }
+        c.q.push(c.bag.pop());
       }
     }
+    /* k を渡すとホールドから出す。keep: ホールドしただけなので、考えた手をそのまま使う */
+    function cpuSpawn(c, k, keep) {
+      cpuRefill(c);
+      if (k == null) { k = c.q.shift(); cpuRefill(c); }
+      const m = DROP_SHAPES[k];
+      c.p = { k, m, x: ((DW - m.length) / 2) | 0, y: 0, r: 0 };
+      if (boardHit(c.b, m, c.p.x, 0)) { cpuDie(c); return; }
+      if (!boardHit(c.b, m, c.p.x, 1)) c.p.y = 1;
+      if (!keep) cpuPlan(c);
+    }
+    function cpuHeights(B) {
+      const H = [];
+      for (let x = 0; x < DW; x++) { let y = 0; while (y < DT && !B[y][x]) y++; H.push(DT - y); }
+      return H;
+    }
+    const cpuStackH = (c) => Math.max(...cpuHeights(c.b));
+    /* 置いたあとの盤面の点数(大きいほどよい) */
+    function cpuEval(c, m, k, x, y, ai) {
+      const B = c.b.map((r) => r.slice());
+      for (let r = 0; r < m.length; r++) for (let cc = 0; cc < m.length; cc++) if (m[r][cc] && y + r >= 0) B[y + r][x + cc] = k + 1;
+      let n = 0;
+      for (let yy = DT - 1; yy >= 0; yy--) if (B[yy].every((v) => v)) { B.splice(yy, 1); n++; }
+      for (let i = 0; i < n; i++) B.unshift(Array(DW).fill(0));
+      const H = cpuHeights(B), maxH = Math.max(...H);
+      let holes = 0, bump = 0;
+      for (let xx = 0; xx < DW; xx++) for (let yy = DT - H[xx] + 1; yy < DT; yy++) if (!B[yy][xx]) holes++;
+      const well = ai.tetris && maxH < DH * .5;   // 低いうちは右はしをあけて4列消しをねらう
+      const bw = well ? DW - 2 : DW - 1;
+      for (let xx = 0; xx < bw; xx++) bump += Math.abs(H[xx] - H[xx + 1]);
+      let v = -.51 * H.reduce((s, h) => s + h, 0) - 3.6 * holes - .18 * bump;
+      if (well) v += (n === 4 ? 12 : -1.2 * n) - H[DW - 1] * .9;
+      else v += .76 * n * (1 + n * .3);
+      if (maxH > DH * .7) v -= (maxH - DH * .7) * 4;
+      return v + Math.random() * ai.noise;
+    }
+    /* 今のブロック(とホールド)を、向き4つ × 横の位置ぜんぶで試す。上の段で横に動かせるところだけ */
+    function cpuPlan(c) {
+      const ai = dFoe.ai, opts = [{ k: c.p.k, hold: false }];
+      if (ai.hold && !c.holdUsed) { const hk = c.hold >= 0 ? c.hold : c.q[0]; if (hk !== c.p.k) opts.push({ k: hk, hold: true }); }
+      const cands = [];
+      for (const o of opts) {
+        let m = DROP_SHAPES[o.k];
+        const x0 = ((DW - m.length) / 2) | 0;
+        for (let r = 0; r < 4; r++) {
+          if (r) m = dropRotCW(m);
+          if (o.k === 1 && r) break;
+          if (boardHit(c.b, m, x0, 0)) continue;
+          for (const dir of [-1, 1]) {
+            for (let x = dir < 0 ? x0 : x0 + 1; !boardHit(c.b, m, x, 0); x += dir) {
+              let y = 0;
+              while (!boardHit(c.b, m, x, y + 1)) y++;
+              cands.push({ v: cpuEval(c, m, o.k, x, y, ai), hold: o.hold, r, x });
+            }
+          }
+        }
+      }
+      if (!cands.length) { c.plan = { hold: false, rot: 0, x: c.p.x, wait: ai.think }; return; }
+      cands.sort((a, b) => b.v - a.v);
+      let pick = cands[0];
+      if (Math.random() < ai.err) pick = cands[(Math.random() * Math.min(cands.length, 8)) | 0];
+      c.plan = { hold: pick.hold, rot: pick.r === 3 ? -1 : pick.r, x: pick.x, wait: ai.think * rand(.7, 1.3) };
+    }
+    /* 考えた手を1つずつ動かす(ホールド → 回す → 横へ → 一気に落とす) */
+    function cpuStep(dt) {
+      const c = cpu;
+      if (!c || c.dead || !c.p || !c.plan) return;
+      const pl = c.plan, ai = dFoe.ai;
+      pl.wait -= dt;
+      if (pl.wait > 0) return;
+      pl.wait = ai.act;
+      if (pl.hold) {
+        pl.hold = false;
+        const k = c.p.k, h = c.hold;
+        c.hold = k; c.holdUsed = true;
+        cpuSpawn(c, h >= 0 ? h : undefined, true);
+        return;
+      }
+      if (pl.rot) { srsTurn(c.b, c.p, Math.sign(pl.rot)); pl.rot -= Math.sign(pl.rot); return; }
+      if (c.p.x !== pl.x) {
+        const dx = Math.sign(pl.x - c.p.x);
+        if (!boardHit(c.b, c.p.m, c.p.x + dx, c.p.y)) { c.p.x += dx; return; }
+      }
+      while (!boardHit(c.b, c.p.m, c.p.x, c.p.y + 1)) c.p.y++;
+      cpuLock(c);
+    }
+    function cpuText(c, txt, col) { c.fx.push({ txt, col, t: 0, life: 1.1 }); }
+    function cpuLock(c) {
+      const { m, x, y, k } = c.p;
+      let above = true;
+      for (let r = 0; r < m.length; r++) for (let cc = 0; cc < m.length; cc++) {
+        if (!m[r][cc] || y + r < 0) continue;
+        c.b[y + r][x + cc] = k + 1;
+        if (y + r >= HID) above = false;
+      }
+      c.p = null; c.plan = null; c.holdUsed = false;
+      if (above) { cpuDie(c); return; }
+      const full = [];
+      for (let yy = 0; yy < DT; yy++) if (c.b[yy].every((v) => v)) full.push(yy);
+      const n = full.length;
+      if (n) {
+        for (const yy of full) { c.b.splice(yy, 1); c.b.unshift(Array(DW).fill(0)); }
+        c.flash = { rows: full.map((yy) => yy - HID), t: 0 };
+        c.combo++;
+        const pc = c.b.every((row) => row.every((v) => !v));
+        let atk = ATK_LINE[n];
+        if (n === 4 && c.b2b) atk += ATK_B2B;
+        c.b2b = n === 4;
+        atk += ATK_COMBO[Math.min(c.combo, ATK_COMBO.length - 1)];
+        if (pc) atk += ATK_PC;
+        if (n === 4) cpuText(c, 'クローバー！', '#3c9a1e');
+        else if (n >= 2) cpuText(c, LINE_NAME[n], '#e0782a');
+        if (c.combo >= 1) cpuText(c, `${c.combo}れんさ！`, '#d9468a');
+        /* まず自分にとどく前の灰色の列を打ち消し、残りをゆうゆうへ */
+        let cancel = Math.min(atk, c.inc);
+        atk -= cancel; c.inc -= cancel;
+        while (cancel > 0 && c.garb.length) { const d = Math.min(cancel, c.garb[0]); c.garb[0] -= d; cancel -= d; if (!c.garb[0]) c.garb.shift(); }
+        atk = Math.max(0, atk + dD.rows);
+        if (atk > 0 && dD.every) cpuAttack(atk);
+      } else {
+        c.combo = -1;
+        if (c.inc) { cpuGarbage(c); if (c.dead) return; }
+      }
+      /* 盤面が半分より高くなったら、ピンチの技(HP が半分になったときの技のかわり) */
+      const f = dFoe;
+      if (!f.half && dD.sp >= 0 && cpuStackH(c) >= DH * .55) { f.half = true; f.spPend = true; }
+      cpuSpawn(c);
+    }
+    function cpuAttack(n) {
+      const f = dFoe;
+      garbAdd(n);
+      f.atk = .7; dHk.hurt = .6; f.atkN++;
+      dropStatus.textContent = `${f.name}のこうげき！ 灰色の列が${dIncoming}列やってくる。列を消すと打ち消せるよ`;
+      note(-8, 0, .25, 'sawtooth', .15); note(-14, .12, .35, 'sawtooth', .15);
+      /* sp 回こうげきするごとに技。ただし 15 秒はあける */
+      if (dD.sp > 0 && f.atkN % dD.sp === 0 && dPlayT - f.spT > 15000) f.spPend = true;
+    }
+    function cpuGarbAdd(c, n) {
+      n = Math.min(n, INCOMING_MAX - c.inc);
+      if (n <= 0) return;
+      c.garb.push(n); c.inc += n;
+    }
+    function cpuGarbage(c) {
+      const sets = c.garb;
+      c.garb = []; c.inc = 0;
+      for (const n of sets) {
+        const hole = (Math.random() * DW) | 0;
+        for (let i = 0; i < n; i++) {
+          if (c.b[0].some((v) => v)) { cpuDie(c); return; }
+          c.b.shift();
+          const row = Array(DW).fill(8);
+          row[hole] = 0;
+          c.b.push(row);
+        }
+      }
+      c.shake = .3;
+      dFoe.hurt = .45;
+      note(-2, 0, .12, 'square', .2);
+    }
+    function cpuDie(c) {
+      if (c.dead) return;
+      c.dead = true; c.p = null; c.plan = null;
+      foeDown();
+    }
+    /* CPU の盤面。表示が小さいので、1マス DC の盤面をそのまま縮めて見せる */
+    function cpuDraw() {
+      const W = DW * DC, H = DH * DC;
+      if (cpuCv.width !== W || cpuCv.height !== H) { cpuCv.width = W; cpuCv.height = H; }
+      const x = cpuCx, c = cpu, FS = DW / 10;
+      x.setTransform(1, 0, 0, 1, 0, 0);
+      x.clearRect(0, 0, W, H);
+      if (c && c.shake > 0 && !still) x.translate((Math.random() - .5) * c.shake * 16, (Math.random() - .5) * c.shake * 10);
+      x.strokeStyle = '#eee2dc'; x.lineWidth = 1;
+      x.beginPath();
+      for (let i = 1; i < DW; i++) { x.moveTo(i * DC + .5, 0); x.lineTo(i * DC + .5, H); }
+      for (let i = 1; i < DH; i++) { x.moveTo(0, i * DC + .5); x.lineTo(W, i * DC + .5); }
+      x.stroke();
+      if (c) {
+        if (c.b.length === DT) for (let y = HID; y < DT; y++) for (let cc = 0; cc < DW; cc++) if (c.b[y][cc]) dropBlock(x, cc * DC, (y - HID) * DC, DC, c.dead ? '#b9bdb5' : DROP_COLORS[c.b[y][cc] - 1]);
+        if (c.p) {
+          const p = c.p;
+          for (let r = 0; r < p.m.length; r++) for (let cc = 0; cc < p.m.length; cc++) {
+            if (p.m[r][cc] && p.y + r >= HID) dropBlock(x, (p.x + cc) * DC, (p.y + r - HID) * DC, DC, DROP_COLORS[p.k]);
+          }
+        }
+        if (c.flash) {
+          x.fillStyle = `rgba(255,255,220,${.9 * (1 - c.flash.t / .25)})`;
+          for (const yy of c.flash.rows) x.fillRect(0, yy * DC, W, DC);
+          c.flash.t += 1 / 60;
+          if (c.flash.t > .25) c.flash = null;
+        }
+        if (c.inc && !c.dead) { x.fillStyle = 'rgba(217,57,43,.8)'; x.fillRect(W - 5 * FS, (DH - c.inc) * DC, 5 * FS, c.inc * DC); }
+        x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round';
+        c.fx.forEach((t, i) => {
+          const p = t.t / t.life, ty = H * .3 + (i * 34 - p * 24) * FS;
+          x.globalAlpha = 1 - p * p;
+          x.font = `900 ${24 * FS}px 'Noto Sans JP', sans-serif`;
+          x.lineWidth = 6 * FS; x.strokeStyle = '#fff'; x.strokeText(t.txt, W / 2, ty);
+          x.fillStyle = t.col; x.fillText(t.txt, W / 2, ty);
+        });
+        x.globalAlpha = 1;
+      }
+      x.setTransform(1, 0, 0, 1, 0, 0);
+      const f = dFoe;
+      const msg = !c ? 'CPU' : c.dead ? 'やっつけた！' : f && f.enter > 0 ? 'よーい' : '';
+      if (msg) {
+        x.fillStyle = 'rgba(255,255,255,.8)'; x.fillRect(0, H / 2 - 36 * FS, W, 72 * FS);
+        x.fillStyle = c && c.dead ? '#d9392b' : '#7a4a3a';
+        x.font = `900 ${26 * FS}px 'Noto Sans JP', sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle';
+        x.fillText(msg, W / 2, H / 2);
+      }
+    }
+    /* 敵の HP のかわり: CPU の盤面の、のこりの高さ(0〜1) */
+    const cpuRoom = () => (cpu && !cpu.dead ? clamp(1 - cpuStackH(cpu) / DH, 0, 1) : 0);
     function dropHard() {
       let n = 0;
       while (!dropHit(dp.m, dp.x, dp.y + 1)) { dp.y++; n++; }   // 落ちるだけなら、直前の回転はそのまま(Tスピンが消えない)
@@ -5616,6 +5992,7 @@
       dQueue = []; dBag = []; dHold = -1; dHoldUsed = false;
       dHk = { hurt: 0, throw: 0, joy: 0 };
       dFoe = foeMake(0);
+      cpu = cpuNew();
       dRun = true; dPaused = false; dOver = false;
       dropRefill();
       dropSpawn();
@@ -5835,6 +6212,7 @@
         dropMini(n, dQueue[0], 32, 28, 13, DROP_COLORS[dQueue[0]]);
         for (let j = 1; j < NEXT_N; j++) dropMini(n, dQueue[j], 32, 56 + (j - .5) * 44, 10, DROP_COLORS[dQueue[j]]);
       }
+      cpuDraw();
     }
 
     /* おじゃま雲の絵。mood: normal / angry / hurt / sleep */
@@ -5988,7 +6366,7 @@
       if (f.hurt && !still) cx += Math.sin(now / 22) * 5 * (f.hurt / .45);
       if (g) { sc = FG.fs * (1 + g * .5); alpha = Math.max(0, 1 - g / .7); }
       const cy = FOE_Y + (still ? 0 : Math.sin(now / 500) * 3);
-      const angry = f.atk > 0 || f.t / f.every > .75;
+      const angry = f.atk > 0 || (cpu && !cpu.dead && cpuRoom() < .3);
       const mood = f.hurt > 0 || g ? 'hurt' : dOver ? 'normal' : angry ? 'angry' : 'normal';
       const big3d = f.def.look === 'mapi' || f.def.look === 'tecchi';
       drawFoeArt(x, f.def, cx, big3d ? cy + 6 : cy, big3d ? sc * .74 : sc, mood, alpha, f.hurt > .3 && !still, now);
@@ -6031,23 +6409,26 @@
         x.fillStyle = '#d9392b'; x.fillText(d.txt, FOE_X + FG.dmg[0], FOE_Y + FG.dmg[1] - p * 18);
       }
       x.globalAlpha = 1;
-      /* 雲の名前と HP、つぎのこうげきまでのゲージ */
+      /* 敵の名前と HP(CPU の盤面の、のこりの高さ)。CPU へとどく前の灰色の列 */
       const bx = FG.hud, bw = FW - bx - 8, tall = FG === FOE_GEOM.tall;
       x.textAlign = 'left';
       x.fillStyle = '#2f5a1f'; x.font = "700 12px 'Noto Sans JP', sans-serif";
       x.fillText(g ? 'やっつけた！' : f.name, bx, 10);
       x.fillStyle = '#e6eee0'; x.fillRect(bx, 18, bw, 8);
-      const hr = f.hp / f.max;
+      const hr = g ? 0 : cpuRoom();
       x.fillStyle = hr > .5 ? '#4caf2a' : hr > .25 ? '#f5b82b' : '#d9392b';
       x.fillRect(bx, 18, bw * hr, 8);
       x.fillStyle = '#55704a'; x.font = "500 10px 'Noto Sans JP', sans-serif";
       x.textAlign = 'right';
-      x.fillText(`HP ${f.hp}/${f.max}`, FW - 8, 33);
+      x.fillText(`のこり ${Math.round(hr * 100)}%`, FW - 8, 33);
       x.textAlign = 'left';
-      x.fillText('こうげき', bx, FG.atk + 4);
-      x.fillStyle = '#e6eee0'; x.fillRect(bx + 44, FG.atk, bw - 44, 7);
-      x.fillStyle = angry ? '#d9392b' : '#f5a623';
-      x.fillRect(bx + 44, FG.atk, (bw - 44) * (f.dying || f.enter ? 0 : f.t / f.every), 7);
+      if (cpu && cpu.inc && !cpu.dead) {
+        x.fillStyle = '#3f7fc4'; x.font = "700 10px 'Noto Sans JP', sans-serif";
+        x.fillText(`CPUへ 灰色 ×${cpu.inc}`, bx, FG.atk + 4);
+      } else if (hr && hr < .3) {
+        x.fillStyle = '#d9392b'; x.font = "900 11px 'Noto Sans JP', sans-serif";
+        x.fillText('ピンチ！', bx, FG.atk + 4);
+      }
       if (dIncoming && !dOver) {
         x.textAlign = 'center';
         x.fillStyle = '#d9392b'; x.font = "700 11px 'Noto Sans JP', sans-serif";
@@ -6104,32 +6485,39 @@
         fill: ['#ffffff', '#ffd3c8', '#ff3a2a'], edge: '#2a0008', spr: [CLOUD_SPR], foe: true },
     };
     const ULT_SKIP = .6;   // ここより前は早送りできない(押しっぱなしで一瞬で消えないように)
-    let ult = null, ultRaf = 0;
+    let ult = null, ultRaf = 0, ultQ = [];   // ultQ: 演出中に出た次の技(順番に出す)
     const ultEase = (p) => 1 - Math.pow(1 - clamp(p, 0, 1), 3);
     const ultBack = (p) => { p = clamp(p, 0, 1) - 1; return 1 + 2.9 * p * p * p + 1.9 * p * p; };
 
-    /* opt: { name 技の名前, foe 敵(敵の技のとき), onEnd 演出が終わったら呼ぶ } */
+    /* opt: { name 技の名前, yomi 読み方, foe 敵(敵の技のとき), onEnd 演出が終わったら呼ぶ,
+       src 光が出る盤面(ふだんはつみき) / tgt ビームの行き先を [x, y] で返す関数 / status 技の名前を書く所 /
+       spr 飛びちる絵 / art カットインの絵を描く関数 (x, size, t) / tag 名前の上の札 / voice 声 / fx 追加の演出 / big うしろの大きな数字 } */
     function ultFire(kind, sub, lv, opt) {
       opt = opt || {};
+      if (ult) { ultQ.push([kind, sub, lv, opt]); return; }
       const k = ULT_KINDS[kind], vw = innerWidth, vh = innerHeight;
-      const r = dropCv.getBoundingClientRect();
+      const src = opt.src || dropCv, r = src.getBoundingClientRect();
       const cx = clamp(r.left + r.width / 2, 0, vw), cy = clamp(r.top + r.height / 2, 0, vh);
       ultCv.width = Math.round(vw * DPR); ultCv.height = Math.round(vh * DPR);
       ultCv.style.display = 'block';
       ultCv.style.opacity = 0;
       /* こうげきのビームが向かう先(敵のいる場所) */
-      const fr = foeCv.getBoundingClientRect();
-      const u = { kind, k, sub, lv, t: 0, out: 0, last: performance.now(), vw, vh, cx, cy,
+      let tg = opt.tgt ? opt.tgt() : null;
+      if (!tg) { const fr = foeCv.getBoundingClientRect(); tg = [fr.left + fr.width * FOE_X / FW, fr.top + fr.height * FOE_Y / FH]; }
+      const u = { kind, k, sub, lv, t: 0, out: 0, last: performance.now(), vw, vh, cx, cy, src,
         name: opt.name || k.name, foe: opt.foe ? opt.foe.def : null, onEnd: opt.onEnd || null,
-        tx: clamp(fr.left + fr.width * FOE_X / FW, 40, vw - 40), ty: clamp(fr.top + fr.height * FOE_Y / FH, 40, vh - 40),
-        dur: still ? 1.4 : (kind === 'clear' ? 3.6 : 2.2 + lv * .15), spin: Math.random() * 6.28, ps: [], streaks: [], bolts: [], rainAcc: 0 };
+        status: opt.status || dropStatus, spr: opt.spr || k.spr, art: opt.art || null, tag: opt.tag || '', fx: opt.fx || [], big: opt.big || '',
+        tx: clamp(tg[0], 40, vw - 40), ty: clamp(tg[1], 40, vh - 40),
+        dur: still ? 1.4 : (kind === 'clear' ? 3.6 : 2.2 + lv * .15 + (opt.fx && opt.fx.length > 3 ? .5 : 0)),
+        spin: Math.random() * 6.28, ps: [], streaks: [], bolts: [], rainAcc: 0 };
       if (!still) {
+        ultExtraInit(u);
         /* 盤面の中心から渦をまいて広がるクローバー */
         const n = 70 + lv * 45;
         for (let i = 0; i < n; i++) {
           u.ps.push({ a: Math.random() * 6.28, rad: rand(0, 30), vrad: rand(500, 1500) * (1 + lv * .15),
             w: rand(2.5, 6) * (Math.random() < .5 ? 1 : -1) * (kind === 'chain' ? 1.6 : 1), s: rand(20, 58),
-            rot: Math.random() * 6.28, vrot: rand(-9, 9), spr: (Math.random() * k.spr.length) | 0,
+            rot: Math.random() * 6.28, vrot: rand(-9, 9), spr: (Math.random() * u.spr.length) | 0,
             delay: rand(0, .35), front: Math.random() < .3 });
         }
         for (let i = 0; i < 30; i++) {
@@ -6147,11 +6535,11 @@
         }
       }
       ult = u;
-      if (!k.foe && kind !== 'clear') dropStatus.textContent = `ひっさつわざ「${u.name}」！ ${sub}`;
+      if (!k.foe && kind !== 'clear') u.status.textContent = `ひっさつわざ「${u.name}」！ ${sub}`;
       if (k.foe) foeSound(lv); else ultSound(lv);
       /* 技の名前を声で叫ぶ。ゆうゆうの技はぜんぶ、敵はラスボス(voice があるもの)だけ。どーんの音に合わせる */
-      const vo = k.foe ? u.foe && u.foe.voice : null;
-      const line = k.foe ? (vo ? (opt.yomi || u.name) + '！' : '') : kind === 'clear' ? 'やったね！ クリア！' : u.name + '！';
+      const vo = k.foe ? u.foe && u.foe.voice : opt.voice || null;
+      const line = k.foe ? (vo ? (opt.yomi || u.name) + '！' : '') : kind === 'clear' ? 'やったね！ クリア！' : (opt.yomi || u.name) + '！';
       if (line) setTimeout(() => { if (ult === u) say(line, vo); }, 400);
       buzz(k.foe ? [120, 40, 120, 40, 300] : [40, 30, 60, 30, 220]);
       cancelAnimationFrame(ultRaf);
@@ -6161,6 +6549,7 @@
       if (ult && !ult.out && ult.t > ULT_SKIP) ult.out = .001;
     }
     function ultEnd(quiet) {
+      if (quiet) ultQ = [];
       if (!ult) return;
       const u = ult;
       ult = null;
@@ -6169,11 +6558,13 @@
       ultCx.clearRect(0, 0, ultCv.width, ultCv.height);
       ultCv.style.display = 'none';
       if (!quiet && u.onEnd) u.onEnd();
-      if (quiet || still || u.k.foe) return;
-      /* 余韻: 背景のクローバーが盤面からはじけて、空からも降ってくる */
-      const r = dropCv.getBoundingClientRect();
-      burstAt(r.left + r.width / 2, r.top + r.height / 2, 30 + u.lv * 10, 600);
-      shower(24 + u.lv * 12);
+      if (!quiet && !still && !u.k.foe) {
+        /* 余韻: 背景のクローバーが盤面からはじけて、空からも降ってくる */
+        const r = u.src.getBoundingClientRect();
+        burstAt(r.left + r.width / 2, r.top + r.height / 2, 30 + u.lv * 10, 600);
+        shower(24 + u.lv * 12);
+      }
+      if (!quiet && ultQ.length) ultFire(...ultQ.shift());
     }
     function ultTick(now) {
       const u = ult;
@@ -6196,7 +6587,7 @@
           while (u.rainAcc >= 1) {
             u.rainAcc--;
             u.ps.push({ rain: true, x: rand(-40, u.vw + 40), y: rand(-80, -30), vx: rand(-120, 120), vy: rand(500, 1000),
-              s: rand(18, 46), rot: Math.random() * 6.28, vrot: rand(-8, 8), spr: (Math.random() * u.k.spr.length) | 0, delay: 0, front: Math.random() < .5 });
+              s: rand(18, 46), rot: Math.random() * 6.28, vrot: rand(-8, 8), spr: (Math.random() * u.spr.length) | 0, delay: 0, front: Math.random() < .5 });
           }
         }
         u.ps = u.ps.filter((p) => !p.rain || p.y < u.vh + 60);
@@ -6213,7 +6604,7 @@
         if (px < -60 || px > u.vw + 60 || py < -60 || py > u.vh + 60) continue;
         x.save();
         x.translate(px, py); x.rotate(p.rot);
-        x.drawImage(u.k.spr[p.spr], -p.s / 2, -p.s / 2, p.s, p.s);
+        x.drawImage(u.spr[p.spr], -p.s / 2, -p.s / 2, p.s, p.s);
         x.restore();
       }
     }
@@ -6269,6 +6660,7 @@
           x.lineWidth = 34 * (1 - rt) + 2;
           x.beginPath(); x.arc(u.cx, u.cy, ultEase(rt) * R * .7, 0, Math.PI * 2); x.stroke();
         }
+        ultExtraBack(x, u, t, vw, vh, R);
         ultFlashy(x, u, t, vw, vh, R);
         ultParts(x, u, false);
       }
@@ -6307,10 +6699,14 @@
           /* 敵が大きく出てくる。技のあいだは怒った顔で、ゆれる */
           const sh = still ? 0 : Math.sin(t * 40) * size * .015;
           drawFoeArt(x, u.foe, sh, -size * .5, size / 100, 'angry', 1, !still && t > .44 && t < .52, performance.now());
-        } else if (mascotSprite) x.drawImage(mascotSprite, -size / 2, -size, size, size);
-        else { x.rotate(t * 3); x.drawImage(k.spr[0], -size * .4, -size * .4 - size * .5, size * .8, size * .8); }
+        } else if (u.art) u.art(x, size, t);
+        else if (mascotSprite) x.drawImage(mascotSprite, -size / 2, -size, size, size);
+        else { x.rotate(t * 3); x.drawImage(u.spr[0], -size * .4, -size * .4 - size * .5, size * .8, size * .8); }
         x.restore();
       }
+
+      /* 手前に飛ぶ粒は、技の名前より奥に描く(名前が読めるように) */
+      if (!still) { ultParts(x, u, true); ultExtraFront(x, u, t, vw, vh, R); }
 
       /* 技の名前。大きく出てからドンと縮んで止まる */
       const wide = vw > 720;
@@ -6330,7 +6726,7 @@
         x.save();
         x.translate(-fs * mw / 2 + fs * .95, -fs * .92);
         x.rotate(-.08);
-        ultText(x, k.foe ? `${u.foe.name}の技！` : u.kind === 'clear' ? 'やったね！' : 'ひっさつ！', fs * .36,
+        ultText(x, k.foe ? `${u.foe.name}の技！` : u.kind === 'clear' ? 'やったね！' : u.tag || 'ひっさつ！', fs * .36,
           { ...k, fill: k.foe ? ['#fff', '#ffd0c0', '#ff6a4a'] : ['#fff', '#fff6a0', '#ffd23a'] }, 0);
         x.restore();
         ultText(x, u.name, fs, k, still ? 0 : Math.max(1 - p, Math.max(0, 1 - Math.abs(t - .5) / .25) * .4));
@@ -6348,7 +6744,6 @@
       }
 
       if (!still) {
-        ultParts(x, u, true);
         /* 白い光(はじめと、名前がドンと出たとき) */
         const fl = Math.max(1 - t / .16, (1 - Math.abs(t - .47) / .1) * .55, 0);
         if (fl > 0) { x.setTransform(DPR, 0, 0, DPR, 0, 0); x.fillStyle = `rgba(255,255,255,${fl})`; x.fillRect(0, 0, vw, vh); }
@@ -6454,6 +6849,120 @@
           x.save(); x.translate(u.tx, u.ty); x.rotate(t * 6);
           x.fillStyle = `rgba(255,250,200,${1 - iq})`;
           for (let i = 0; i < 8; i++) { x.rotate(Math.PI / 4); x.beginPath(); x.moveTo(0, -8); x.lineTo((90 + u.lv * 25) * (1 - iq * .5), 0); x.lineTo(0, 8); x.closePath(); x.fill(); }
+          x.restore();
+        }
+      }
+    }
+    /* なかよしれんさの技などで足す、ド派手な演出。u.fx に名前が入っているものだけ描く。
+       stars 星がきらめく / meteor 顔の流れ星 / crack 敵のところに画面のひび / pillar 下から光の柱 / orbit 顔がまわる輪 / wave にじの波。
+       u.big があると、うしろに大きな数字(れんさの数) */
+    function ultExtraInit(u) {
+      const fx = u.fx, vw = u.vw, vh = u.vh;
+      if (fx.includes('stars')) u.stars = Array.from({ length: 46 }, () => ({ x: rand(0, vw), y: rand(0, vh), s: rand(10, 34), d: rand(.15, u.dur - .7), c: (Math.random() * 3) | 0, r: Math.random() * 6.28 }));
+      if (fx.includes('meteor')) u.mets = Array.from({ length: 16 }, () => ({ d: rand(.25, u.dur - .6), x: rand(.1, 1.4) * vw, y: rand(-160, -60), vx: -rand(500, 900), vy: rand(800, 1300), s: rand(50, 96), spr: (Math.random() * u.spr.length) | 0 }));
+      if (fx.includes('crack')) {
+        u.cracks = [];
+        for (let i = 0; i < 16; i++) {
+          let a = i / 16 * Math.PI * 2 + rand(-.15, .15), px = 0, py = 0;
+          const pts = [[0, 0]];
+          for (let j = 0; j < 9; j++) { a += rand(-.35, .35); const l = rand(30, 90); px += Math.cos(a) * l; py += Math.sin(a) * l; pts.push([px, py]); }
+          u.cracks.push(pts);
+        }
+      }
+    }
+    function ultExtraBack(x, u, t, vw, vh, R) {
+      const fx = u.fx, k = u.k;
+      if (u.big) {
+        const q = ultBack((t - .3) / .4), a = clamp((t - .3) / .2, 0, 1) * (1 - clamp((t - (u.dur - .5)) / .4, 0, 1));
+        if (a > 0) {
+          x.save(); x.globalAlpha = .24 * a; x.translate(vw * .72, vh * .46); x.rotate(-.18 + Math.sin(t * 3) * .04); x.scale(q, q);
+          x.font = `900 ${Math.round(Math.min(vh * .9, vw * .6))}px Nunito, 'Noto Sans JP', sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle';
+          x.fillStyle = k.band[2]; x.fillText(u.big, 0, 0);
+          x.lineWidth = 10; x.strokeStyle = '#fff'; x.strokeText(u.big, 0, 0);
+          x.restore();
+        }
+      }
+      if (!fx.length) return;
+      const open = ultEase((t - .15) / .35) * (1 - ultEase((t - (u.dur - .45)) / .35));
+      if (open <= 0) return;
+      if (fx.includes('wave')) {
+        x.lineCap = 'round';
+        for (let i = 0; i < 6; i++) {
+          x.strokeStyle = `hsla(${(i * 60 + t * 240) % 360}, 95%, 62%, ${.45 * open})`;
+          x.lineWidth = 22 - i * 2;
+          x.beginPath();
+          for (let px = -20; px <= vw + 20; px += 20) {
+            const py = vh * (.18 + i * .13) + Math.sin(px / 90 + t * 7 + i) * 40 * open;
+            if (px < 0) x.moveTo(px, py); else x.lineTo(px, py);
+          }
+          x.stroke();
+        }
+      }
+      if (fx.includes('pillar')) {
+        for (let i = 0; i < 8; i++) {
+          const q = ultEase(clamp((t - .18 - i * .05) / .35, 0, 1)) * open, w = 26 + (i % 3) * 16;
+          if (q <= 0) continue;
+          const px = vw * (i + .5) / 8 + Math.sin(t * 2 + i) * 18, h = vh * 1.1 * q;
+          const g = x.createLinearGradient(0, vh, 0, vh - h);
+          g.addColorStop(0, 'rgba(255,255,255,.75)'); g.addColorStop(.5, 'rgba(255,255,255,.25)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+          x.globalAlpha = .35 * q; x.fillStyle = k.band[i % 3]; x.fillRect(px - w, vh - h, w * 2, h);
+          x.globalAlpha = .9; x.fillStyle = g; x.fillRect(px - w / 2, vh - h, w, h);
+          x.globalAlpha = 1;
+        }
+      }
+      if (fx.includes('orbit')) {
+        const m = Math.min(vw, vh);
+        for (let ring = 0; ring < 3; ring++) {
+          const n = 7 + ring * 4, rr = m * (.17 + ring * .13) * open, sz = 54 - ring * 8, dir = ring % 2 ? -1 : 1;
+          for (let i = 0; i < n; i++) {
+            const a = i / n * Math.PI * 2 + t * (1.6 - ring * .3) * dir;
+            x.save(); x.translate(u.cx + Math.cos(a) * rr, u.cy + Math.sin(a) * rr * .8); x.rotate(a + t * 4 * dir);
+            x.drawImage(u.spr[(i + ring) % u.spr.length], -sz / 2, -sz / 2, sz, sz);
+            x.restore();
+          }
+        }
+      }
+    }
+    function ultExtraFront(x, u, t, vw, vh, R) {
+      const k = u.k;
+      if (u.stars) for (const s of u.stars) {
+        const q = (t - s.d) / .7;
+        if (q <= 0 || q >= 1) continue;
+        const sc = Math.sin(q * Math.PI);
+        x.save(); x.translate(s.x, s.y); x.rotate(s.r + q * 3); x.globalAlpha = sc;
+        x.fillStyle = ['#ffffff', k.fill[1], k.band[2]][s.c];
+        const r1 = s.s * sc, r2 = r1 * .38;
+        x.beginPath();
+        for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5, r = i % 2 ? r2 : r1; x.lineTo(Math.cos(a) * r, Math.sin(a) * r); }
+        x.closePath(); x.fill();
+        x.restore();
+      }
+      if (u.mets) for (const m of u.mets) {
+        const q = t - m.d;
+        if (q <= 0) continue;
+        const px = m.x + m.vx * q, py = m.y + m.vy * q;
+        if (py > vh + 120) continue;
+        const tl = .16, g = x.createLinearGradient(px, py, px - m.vx * tl, py - m.vy * tl);
+        g.addColorStop(0, 'rgba(255,255,255,.9)'); g.addColorStop(.3, k.ray ? k.ray[0] : 'rgba(255,220,120,.5)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+        x.strokeStyle = g; x.lineWidth = m.s * .55; x.lineCap = 'round';
+        x.beginPath(); x.moveTo(px, py); x.lineTo(px - m.vx * tl, py - m.vy * tl); x.stroke();
+        x.save(); x.translate(px, py); x.rotate(q * 6);
+        x.drawImage(u.spr[m.spr], -m.s / 2, -m.s / 2, m.s, m.s);
+        x.restore();
+      }
+      if (u.cracks) {
+        const q = clamp((t - .46) / .12, 0, 1), fade = 1 - clamp((t - 1.3) / .5, 0, 1);
+        if (q > 0 && fade > 0) {
+          x.save(); x.translate(u.tx, u.ty);
+          for (const pts of u.cracks) {
+            const n = Math.max(1, Math.round(pts.length * q));
+            for (const [lw, c] of [[7, `rgba(40,0,30,${.5 * fade})`], [2.5, `rgba(255,255,255,${fade})`]]) {
+              x.strokeStyle = c; x.lineWidth = lw; x.lineJoin = 'miter';
+              x.beginPath(); x.moveTo(0, 0);
+              for (let i = 1; i < n; i++) x.lineTo(pts[i][0], pts[i][1]);
+              x.stroke();
+            }
+          }
           x.restore();
         }
       }
@@ -6591,8 +7100,8 @@
       let side = false;
       if (!card.classList.contains('is-big')) card.classList.remove('is-side', 'is-low');
       else {
-        const W = innerWidth, H = innerHeight, low = H < 560;
-        side = W >= H * DW / DH + (low ? 452 + 140 : 324 + 200);
+        const W = innerWidth, H = innerHeight, low = H < 560, bw = H * DW / DH;
+        side = W >= bw * (low ? 1.4 : 1.62) + 14 + (low ? 452 + 100 : 324 + 200);   // 敵の盤面(0.4 倍か 0.62 倍)のぶんも入れる
         card.classList.toggle('is-low', low);
         card.classList.toggle('is-side', side);
       }
@@ -6630,7 +7139,7 @@
         if (dRun) { dropStatus.textContent = dB.id === dBoardSel ? '' : `「${nm}」は次のスタートから`; return; }
         /* 遊んでいないときは、すぐに盤面の大きさを変えて見せる */
         dropSetBoard(dBoardSel);
-        db = null; dOver = false; dEndWhy = '';
+        db = null; cpu = null; dOver = false; dEndWhy = '';
         dropStartBtn.textContent = 'スタート';
         dropStatus.textContent = `「${nm}」でスタートを押してね`;
         dropDraw();
@@ -6642,6 +7151,1063 @@
     foeDraw(performance.now());
 
     /* ================================================================
+       あたまを使うあそび4: なかよしれんさ(CPU 対戦)
+       ゆうゆう・まーぴー・てっち・ちーたんの顔の粒が2つ1組で落ちてくる。同じ顔が上下左右に4つ以上つながると消え、
+       消えたあとに落ちた粒がまたつながって消えると「れんさ」。
+       となりの盤面では敵(CPU)が同じ順番の粒で遊んでいて、れんさでおじゃま粒を送りあう。
+       相手の × の列がうまったら勝ち。れんさ3つ以上などで、いちばん多く消えた顔の子のひっさつわざが出る
+    ================================================================ */
+    const renCv = $('rensa'), renCx = renCv.getContext('2d');
+    const renCpuCv = $('rensaCpu'), renCpuCx = renCpuCv.getContext('2d');
+    const renNextCx = $('rensaNext').getContext('2d');
+    const renFoeCv = $('rensaFoe'), renFoeCx = renFoeCv.getContext('2d');
+    const renStatus = $('rensaStatus'), renStartBtn = $('rensaStart'), renPauseBtn = $('rensaPause');
+    /* 盤面は横6・縦12。その上に見えない1段(B[0])があり、組はそこから出てくる */
+    const REN_W = 6, REN_H = 12, REN_T = REN_H + 1, REN_C = 32;
+    const REN_G = 4;   // 粒の番号 0 ゆうゆう 1 まーぴー 2 てっち 3 ちーたん 4 おじゃま
+    const REN_NAMES = ['ゆうゆう', 'まーぴー', 'てっち', 'ちーたん'];
+    const REN_COLS = ['#5cbf3a', '#c0504a', '#4f8fd6', '#b56fd0', '#a3ad9a'];   // 粒のふちと、つながりの色
+    const REN_DIR = [[0, -1], [1, 0], [0, 1], [-1, 0]];   // 子の粒の向き 0上 1右 2下 3左
+    const REN_SPAWN = 2;    // 組が出てくる列(左から3列目)。ここのいちばん上がうまるとおしまい
+    const REN_LOCK = 500;   // 着地してから置かれるまでのミリ秒
+    /* 点数 = 10 × 消した数 × (れんさ + 色の数 + つながりの大きさ のボーナス)。70点ごとにおじゃま粒1つぶんのこうげき */
+    const REN_CHAIN = [0, 8, 16, 32, 64, 96, 128, 160, 192, 224, 256, 288, 320, 352, 384, 416, 448, 480, 512];
+    const REN_COLOR = [0, 3, 6, 12];
+    const renGroupBonus = (n) => (n <= 4 ? 0 : n >= 11 ? 10 : n - 3);
+    const REN_RATE = 70, REN_FALL_MAX = 30, REN_IN_MAX = 180;
+    /* むずかしさ。名前と数と最後の敵はつみき(DROP_DIFFS)とそろえる。「普通」がもとの「ふつう」。
+       slow: 落ちる時間の倍率 / amt: CPU が送ってくるおじゃまの倍率(0 はこうげきしない) / cpu: 1体目の CPU の強さ(0〜1) /
+       spChain: CPU がこのれんさ以上をしたら技(0 はピンチのときだけ、-1 は出さない) / last: 最後に出てくる敵(つみきの FOES の番号)。これを倒すとクリア
+       time: 敵1体ごとの制限時間(秒、0 はなし)。つみきと同じ数で、同じく最後の敵は +60秒、ぜんぶ CPU_TIME(1.5)倍。0になったら「じかんぎれ」でおしまい */
+    const RENSA_DIFFS = [
+      { id: 'bore',   name: '退屈',           slow: 3,   amt: 0,   cpu: 0,   spChain: -1, last: 5,  time: 0 },
+      { id: 'vezy',   name: 'めちゃ簡単',     slow: 2.2, amt: .4,  cpu: 0,   spChain: 0,  last: 5,  time: 300 },
+      { id: 'easy',   name: '簡単',           slow: 1.5, amt: .6,  cpu: 0,   spChain: 0,  last: 5,  time: 240 },
+      { id: 'normal', name: '普通',           slow: 1,   amt: 1,   cpu: .26, spChain: 4,  last: 5,  time: 180 },
+      { id: 'hard1',  name: '少し難しい',     slow: .85, amt: 1.1, cpu: .38, spChain: 4,  last: 6,  time: 160 },
+      { id: 'hard2',  name: 'ちゃんと難しい', slow: .65, amt: 1.2, cpu: .5,  spChain: 3,  last: 7,  time: 150 },
+      { id: 'hard3',  name: '超激ムズ',       slow: .5,  amt: 1.3, cpu: .62, spChain: 3,  last: 8,  time: 140 },
+      { id: 'hard4',  name: '極鬼ムズ',       slow: .4,  amt: 1.4, cpu: .74, spChain: 3,  last: 9,  time: 130 },
+      { id: 'god',    name: '神の領域',       slow: .3,  amt: 1.5, cpu: .86, spChain: 2,  last: 10, time: 120 },
+    ];
+    const REN_NORMAL = 3;
+    let renDiff = RENSA_DIFFS.findIndex((d) => d.id === store.get('hikaruRensaDiff', 'normal'));
+    if (renDiff < 0) renDiff = REN_NORMAL;
+    let renD = RENSA_DIFFS[renDiff];
+    const renBestKey = (i) => 'hikaruRensaBest_' + RENSA_DIFFS[i].id;
+    $('rensaBest').textContent = store.get(renBestKey(renDiff), 0);
+
+    /* ゆうゆうのひっさつわざ。消えた顔の子が出てきて、れんさの数で技が強くなる(3〜4、5〜6、7以上) */
+    const REN_MOVES = [
+      ['クローバーシュート', 'よつばトルネード', 'ゆうゆう・ミラクルフィーバー'],
+      ['メガネきらりんビーム', 'ほがらかスマイルウェーブ', 'まーぴー・グランドフィナーレ'],
+      ['てっちパンチ', 'なふだブーメラン', 'てっち流 おおいそがしラッシュ'],
+      ['ちーたんウインク', 'きんぱつシャイニング', 'ちーたん・スターダストパレード'],
+    ];
+    const REN_YOMI = { 'てっち流 おおいそがしラッシュ': 'てっちりゅう、おおいそがしラッシュ' };
+    const REN_VOICE = [null, { pitch: 1.3, rate: 1.05 }, { pitch: .8, rate: 1.1 }, { pitch: 1.7, rate: 1.1 }];
+    /* 技の強さごとの追加演出と、顔の子ごとのとっておき */
+    const REN_TIER_FX = [['stars', 'pillar'], ['stars', 'orbit', 'meteor', 'crack'], ['stars', 'orbit', 'meteor', 'crack', 'pillar', 'wave']];
+    const REN_SIG_FX = ['pillar', 'crack', 'meteor', 'wave'];
+    /* 顔の子ごとの色(必殺技の画面) */
+    [
+      { glow: 'rgba(150,235,80,.62)', dark: 'rgba(4,26,2,.96)', ray: ['rgba(160,245,90,.34)', 'rgba(255,225,90,.24)'], band: ['#1f6e08', '#5cc13a', '#f5c23b'], fill: ['#fffde0', '#ffd84a', '#5cc13a'], edge: '#163d06' },
+      { glow: 'rgba(255,120,110,.62)', dark: 'rgba(40,4,4,.96)', ray: ['rgba(255,120,110,.32)', 'rgba(255,220,120,.24)'], band: ['#7a0f0f', '#e0504a', '#ffc24a'], fill: ['#fff4f0', '#ffc8b8', '#ff5a3a'], edge: '#3d0505' },
+      { glow: 'rgba(110,180,255,.62)', dark: 'rgba(2,14,40,.96)', ray: ['rgba(110,180,255,.32)', 'rgba(200,240,255,.24)'], band: ['#0a3d91', '#4f8fd6', '#bff0ff'], fill: ['#ffffff', '#cfe6ff', '#4f8fd6'], edge: '#021a3d' },
+      { glow: 'rgba(205,140,255,.62)', dark: 'rgba(24,4,40,.96)', ray: ['rgba(205,140,255,.32)', 'rgba(255,215,120,.24)'], band: ['#4a0f7a', '#b56fd0', '#ffd65a'], fill: ['#ffffff', '#f3d6ff', '#c060ff'], edge: '#22043d' },
+    ].forEach((p, i) => { ULT_KINDS['ren' + i] = { name: '', ...p, spr: GREEN_SPR }; });
+    ULT_KINDS.renbig = { name: '', glow: 'rgba(255,255,255,.6)', dark: 'rgba(16,6,40,.96)', ray: null, band: ['#5b2bd9', '#ff4fa0', '#ffb520'],
+      fill: ['#ffffff', '#ffe65a', '#ff5fa2'], edge: '#2a0a5c', spr: RAINBOW_SPR };
+    ULT_KINDS.rencounter = { name: '', glow: 'rgba(160,240,255,.62)', dark: 'rgba(0,20,30,.96)', ray: ['rgba(160,240,255,.3)', 'rgba(255,255,255,.2)'],
+      band: ['#05505e', '#2fc0d8', '#e6fbff'], fill: ['#ffffff', '#d8f8ff', '#2fc0d8'], edge: '#022a33', spr: GREEN_SPR };
+
+    /* 1人ぶんの盤面と、落ちている組、れんさの途中のようす。cpu: 敵の盤面か */
+    function renSide(cpu) {
+      return { cpu, B: Array.from({ length: REN_T }, () => Array(REN_W).fill(null)), P: null, qi: 0,
+        phase: 'move', phT: 0, fallV: 0, acc: 0, pops: [], chain: 0, carry: 0, inc: 0, forced: 0, garbDone: false,
+        shake: 0, text: [], dead: false, plan: null, turn: null };
+    }
+    let renMe = null, renCpu = null, renSeq = [];
+    let renScore = 0, renLevel = 1, renMax = 0;
+    let renRun = false, renPaused = false, renOver = false, renWhy = '', renLast = 0, renRaf = 0, renPlayT = 0;
+    let renFx = [], renFoe = null;
+    let renHk = { hurt: 0, throw: 0, joy: 0 };   // ゆうゆうの動き(しびれる、投げる、よろこぶ)
+    let renDeb = { fog: 0, hide: 0, blind: 0, fast: 0 };   // 敵の技のじゃまの残り秒数
+    const renOpp = (s) => (s === renMe ? renCpu : renMe);
+    /* 組の順番は2人とも同じ */
+    function renPair(i) {
+      while (renSeq.length <= i) renSeq.push([(Math.random() * REN_G) | 0, (Math.random() * REN_G) | 0]);
+      return renSeq[i];
+    }
+
+    /* 粒の絵。顔を丸く切りぬいて、ふちを種類の色にする。ゆうゆうはマスコットの絵、まーぴー・てっち・ちーたんはつみきと同じ立体の胸像 */
+    let renSpr = null, renSprFull = false;
+    function renMakeSprites() {
+      const S = 128, out = [];
+      for (let k = 0; k <= REN_G; k++) {
+        const c = document.createElement('canvas');
+        c.width = c.height = S;
+        const x = c.getContext('2d'), r = S / 2 - 2;
+        x.fillStyle = REN_COLS[k];
+        x.beginPath(); x.arc(S / 2, S / 2, r, 0, Math.PI * 2); x.fill();
+        x.save();
+        x.beginPath(); x.arc(S / 2, S / 2, r - 8, 0, Math.PI * 2); x.clip();
+        x.fillStyle = ['#f1fae8', '#fbeee9', '#eaf2fb', '#f8eefb', '#e4e8e1'][k];
+        x.fillRect(0, 0, S, S);
+        let drawn = false;
+        if (k === 0 && mascotSprite) { x.drawImage(mascotSprite, 47, 30, 156, 156, 4, 6, S - 8, S - 8); drawn = true; }
+        if (k >= 1 && k <= 3) {
+          const B = 256, img = bust(k - 1, 0, 0, 0, B);
+          if (img) { x.drawImage(img, B * .18, B * .07, B * .64, B * .64, 2, 4, S - 4, S - 4); drawn = true; }
+        }
+        if (k === REN_G) {   // おじゃま: ねむそうな灰色の粒
+          x.strokeStyle = '#6d7568'; x.lineWidth = 5; x.lineCap = 'round';
+          for (const ex of [-18, 18]) { x.beginPath(); x.moveTo(S / 2 + ex - 9, S / 2 - 4); x.lineTo(S / 2 + ex + 9, S / 2 - 4); x.stroke(); }
+          x.beginPath(); x.arc(S / 2, S / 2 + 16, 7, 0, Math.PI); x.stroke();
+          drawn = true;
+        }
+        if (!drawn) {   // 絵がまだないとき(WebGL が使えないなど)は名前の1文字
+          x.fillStyle = REN_COLS[k]; x.font = "900 56px 'Noto Sans JP', sans-serif";
+          x.textAlign = 'center'; x.textBaseline = 'middle';
+          x.fillText(REN_NAMES[k][0], S / 2, S / 2 + 2);
+        }
+        x.restore();
+        x.fillStyle = 'rgba(255,255,255,.45)';
+        x.beginPath(); x.ellipse(S * .34, S * .22, S * .16, S * .07, -.5, 0, Math.PI * 2); x.fill();
+        out.push(c);
+      }
+      renSpr = out;
+      renSprFull = !!mascotSprite;
+    }
+    function renSprites() {
+      if (!renSpr || (!renSprFull && mascotSprite)) renMakeSprites();
+      return renSpr;
+    }
+    function renBall(x, k, px, py, s, flash) {
+      x.drawImage(renSprites()[k], px, py, s, s);
+      if (flash > 0) {
+        x.save(); x.globalAlpha = flash; x.fillStyle = '#fff';
+        x.beginPath(); x.arc(px + s / 2, py + s / 2, Math.max(0, s / 2 - 1), 0, Math.PI * 2); x.fill();
+        x.restore();
+      }
+    }
+
+    /* ---------- 盤面のルール(2人とも同じ) ---------- */
+    const renFree = (B, x, y) => x >= 0 && x < REN_W && y < REN_T && (y < 0 || !B[y][x]);
+    const renChild = (p) => [p.x + REN_DIR[p.d][0], p.y + REN_DIR[p.d][1]];
+    const renFits = (B, x, y, d) => renFree(B, x, y) && renFree(B, x + REN_DIR[d][0], y + REN_DIR[d][1]);
+    function renMove(s, dx, dy) {
+      const p = s.P;
+      if (!renFits(s.B, p.x + dx, p.y + dy, p.d)) return false;
+      p.x += dx; p.y += dy;
+      if (dy) p.resets = 0;
+      return true;
+    }
+    const renGrounded = (s) => !renFits(s.B, s.P.x, s.P.y + 1, s.P.d);
+    function renNudge(s) { if (renGrounded(s)) { s.P.lockT = 0; s.P.resets++; } }
+    /* dir: 1 右回り、-1 左回り。かべや粒にぶつかるときは軸を反対へずらす。
+       左右どちらもふさがった1列のすき間では、上下を入れかえる */
+    function renTurnP(B, p, dir) {
+      const tryD = (d) => {
+        const [cx, cy] = REN_DIR[d];
+        for (const [kx, ky] of [[0, 0], [-cx, -cy]]) {
+          if (renFits(B, p.x + kx, p.y + ky, d)) { p.x += kx; p.y += ky; p.d = d; return true; }
+        }
+        return false;
+      };
+      const nd = (p.d + dir + 4) % 4;
+      return tryD(nd) || (nd % 2 === 1 && tryD((p.d + 2) % 4));
+    }
+    function renTurn(s, dir) {
+      if (!renTurnP(s.B, s.P, dir)) return;
+      renNudge(s);
+      if (!s.cpu) note(7, 0, .07, 'square', .1);
+    }
+    function renSpeed(s) {
+      return Math.max(45, 800 * Math.pow(.86, renLevel - 1)) * renD.slow / (!s.cpu && renDeb.fast > 0 ? 3 : 1);
+    }
+    function renSpawn(s) {
+      const [a, b] = renPair(s.qi++);
+      s.P = { x: REN_SPAWN, y: 1, d: 0, k0: a, k1: b, lockT: 0, resets: 0 };
+      s.phase = 'move'; s.chain = 0; s.garbDone = false; s.acc = 0;
+      s.turn = { pop: [0, 0, 0, 0], maxG: 0, four: false, pc: false, cancel: 0 };
+      if (s.cpu) renAiPlan(s);
+    }
+    /* 粒をすき間なく下へつめる。動いた粒は fy(上にずれて見える段数)をつけて、なめらかに落とす */
+    function renGravity(s) {
+      for (let x = 0; x < REN_W; x++) {
+        let w = REN_T - 1;
+        for (let y = REN_T - 1; y >= 0; y--) {
+          const c = s.B[y][x];
+          if (!c) continue;
+          if (w !== y) { s.B[w][x] = c; s.B[y][x] = null; c.fy += w - y; }
+          w--;
+        }
+      }
+    }
+    function renStartFall(s) { s.phase = 'fall'; s.fallV = 6; }
+    /* 組を置く。置いたら組ははなれて、それぞれ下まで落ちる */
+    function renLock(s) {
+      const p = s.P, [cx, cy] = renChild(p);
+      if (p.y >= 0) s.B[p.y][p.x] = { k: p.k0, fy: 0 };
+      if (cy >= 0) s.B[cy][cx] = { k: p.k1, fy: 0 };
+      s.P = null; s.plan = null;
+      if (!s.cpu) note(-5, 0, .08, 'sine', .25);
+      renGravity(s);
+      renStartFall(s);
+    }
+    /* 数だけの盤面(-1 空き、0〜3 顔、4 おじゃま)。CPU の読みと、消えるかたまりさがしに使う */
+    const renInts = (B) => B.map((r) => r.map((c) => (c ? c.k : -1)));
+    /* 同じ顔が4つ以上つながったかたまりをさがす(見えない段は数えない) */
+    function renGroups(K) {
+      const seen = Array.from({ length: REN_T }, () => Array(REN_W).fill(false)), out = [];
+      for (let y = 1; y < REN_T; y++) for (let x = 0; x < REN_W; x++) {
+        const k = K[y][x];
+        if (k < 0 || k === REN_G || seen[y][x]) continue;
+        const cells = [], st = [[x, y]];
+        seen[y][x] = true;
+        while (st.length) {
+          const [px, py] = st.pop();
+          cells.push([px, py]);
+          for (const [dx, dy] of REN_DIR) {
+            const nx = px + dx, ny = py + dy;
+            if (nx < 0 || nx >= REN_W || ny < 1 || ny >= REN_T || seen[ny][nx]) continue;
+            if (K[ny][nx] === k) { seen[ny][nx] = true; st.push([nx, ny]); }
+          }
+        }
+        if (cells.length >= 4) out.push({ k, cells });
+      }
+      return out;
+    }
+    function renPts(gs, chain) {
+      const n = gs.reduce((t, g) => t + g.cells.length, 0);
+      const kinds = new Set(gs.map((g) => g.k)).size;
+      const bonus = REN_CHAIN[Math.min(chain - 1, REN_CHAIN.length - 1)] + REN_COLOR[kinds - 1] + gs.reduce((t, g) => t + renGroupBonus(g.cells.length), 0);
+      return 10 * n * Math.max(1, bonus);
+    }
+    function renText(s, txt, col, y) { s.text.push({ txt, col, y, t: 0, life: 1.2 }); }
+    /* 落ちきったら、消えるかたまりを調べる */
+    function renCheck(s) {
+      const gs = renGroups(renInts(s.B));
+      if (!gs.length) { renTurnEnd(s); return; }
+      s.chain++;
+      const pts = renPts(gs, s.chain);
+      s.pops = gs.flatMap((g) => g.cells);
+      s.phase = 'pop'; s.phT = 0;
+      for (const g of gs) { s.turn.pop[g.k] += g.cells.length; s.turn.maxG = Math.max(s.turn.maxG, g.cells.length); }
+      if (new Set(gs.map((g) => g.k)).size >= 4) s.turn.four = true;
+      /* いちばん多く消えた顔の子が、相手へ飛んでいく */
+      const top = gs.slice().sort((a, b) => b.cells.length - a.cells.length)[0];
+      const avgY = s.pops.reduce((t, c) => t + c[1], 0) / s.pops.length;
+      if (s.chain >= 2) renText(s, `${s.chain}れんさ！`, ['#d9468a', '#e0782a', '#9b4fd0', '#c99a00'][Math.min(s.chain - 2, 3)], avgY - 1);
+      if (!s.cpu) {
+        renScore += pts;
+        renMax = Math.max(renMax, s.chain);
+        [0, 4, 7, 12].forEach((m, i) => note(m + Math.min(s.chain - 1, 10) * 2, i * .05, .22, 'triangle', .3));
+      } else [0, 7].forEach((m, i) => note(m - 12 + Math.min(s.chain - 1, 10) * 2, i * .05, .18, 'triangle', .14));
+      if (s.chain >= 3) s.shake = Math.min(.6, .15 * s.chain);
+      renAttack(s, pts, top.k, s.chain >= 4);
+      renHud();
+    }
+    /* こうげき: まず自分にとどく前のおじゃまを打ち消し、残りを相手へ送る */
+    function renAttack(s, pts, k, big) {
+      s.carry += s.cpu ? pts * renD.amt : pts;
+      let g = Math.floor(s.carry / REN_RATE);
+      s.carry -= g * REN_RATE;
+      if (!g) return;
+      const cancel = Math.min(g, s.inc);
+      s.inc -= cancel; g -= cancel; s.turn.cancel += cancel;
+      if (cancel && !s.cpu) renStatus.textContent = `おじゃま ${cancel}こ ふせいだ！`;
+      if (g <= 0) return;
+      const o = renOpp(s);
+      o.inc = Math.min(REN_IN_MAX, o.inc + g);
+      if (!s.cpu) {
+        renHk.throw = .35;
+        renFx.push({ k: 'shot', dmg: g, kind: k, big, t: 0, life: REN_SHOT });
+      } else {
+        renFoe.atk = .7;
+        renFx.push({ k: 'shotB', dmg: g, t: 0, life: REN_SHOT });
+        renStatus.textContent = `${renFoe.name}のこうげき！ おじゃまが ${o.inc}こ やってくる。れんさで打ち消せるよ`;
+        note(-8, 0, .25, 'sawtooth', .15); note(-14, .12, .35, 'sawtooth', .15);
+      }
+    }
+    /* 消える光が終わったら、粒を消して(となりのおじゃまもいっしょに)、上の粒を落とす */
+    function renPopDone(s) {
+      const cv = s.cpu ? renCpuCv : renCv, rect = cv.getBoundingClientRect(), sz = rect.width / REN_W;
+      for (const [x, y] of s.pops) {
+        s.B[y][x] = null;
+        for (const [dx, dy] of REN_DIR) {
+          const nx = x + dx, ny = y + dy;
+          if (nx >= 0 && nx < REN_W && ny >= 1 && ny < REN_T && s.B[ny][nx] && s.B[ny][nx].k === REN_G) s.B[ny][nx] = null;
+        }
+        if (!still) burstAt(rect.left + (x + .5) * sz, rect.top + (y - .5) * sz, s.cpu ? 1 : 3, 180);
+      }
+      s.pops = [];
+      if (s.B.every((row, y) => y === 0 || row.every((c) => !c))) {   // ぜんけし: おじゃま 30こぶんのこうげき
+        renText(s, 'ぜんけし！', '#c99a00', 5);
+        s.turn.pc = true;
+        renAttack(s, REN_RATE * 30, 0, true);
+        if (!s.cpu) fanfare();
+      }
+      renGravity(s);
+      renStartFall(s);
+    }
+    /* れんさが終わった。敵の技のおじゃま(forced)はかならず、ふつうのおじゃまはなにも消えなかったときだけ降ってくる */
+    function renTurnEnd(s) {
+      if (s.forced > 0 && !s.garbDone) { s.garbDone = true; renGarbage(s, true); return; }
+      if (!s.chain && s.inc > 0 && !s.garbDone) { s.garbDone = true; renGarbage(s, false); return; }
+      for (let x = 0; x < REN_W; x++) s.B[0][x] = null;   // 見えない段に残った粒は消える
+      if (s.B[1][REN_SPAWN]) {
+        s.dead = true; s.P = null;
+        if (s.cpu) renFoeDown(); else renEnd('top');
+        return;
+      }
+      if (s.cpu) renFoeCheck(s); else renSpecial(s);
+      renSpawn(s);
+    }
+    /* おじゃまを降らせる。1回に30こ(5段)まで。6こごとに1段そろえて、あまりはばらばらの列に */
+    function renGarbage(s, forced) {
+      let n;
+      if (forced) { n = Math.min(s.forced, REN_FALL_MAX); s.forced -= n; }
+      else { n = Math.min(s.inc, REN_FALL_MAX); s.inc -= n; }
+      const per = Array(REN_W).fill(Math.floor(n / REN_W));
+      const cols = [...Array(REN_W).keys()];
+      for (let i = REN_W - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [cols[i], cols[j]] = [cols[j], cols[i]]; }
+      cols.slice(0, n % REN_W).forEach((c) => per[c]++);
+      for (let x = 0; x < REN_W; x++) {
+        let top = 0;
+        while (top < REN_T && !s.B[top][x]) top++;
+        for (let i = 0; i < per[x]; i++) {
+          const y = top - 1 - i;
+          if (y < 0) break;
+          s.B[y][x] = { k: REN_G, fy: top + 1 };
+        }
+      }
+      s.shake = Math.max(s.shake, .3);
+      if (!s.cpu) {
+        renHk.hurt = .6;
+        thunderSound(); buzz(80);
+        renStatus.textContent = `おじゃまが ${n}こ ふってきた！`;
+      } else { renFoe.hurt = .45; note(-2, 0, .12, 'square', .2); }
+      renStartFall(s);
+    }
+
+    /* ---------- CPU の読み ----------
+       置ける場所(向き4つ × 列6つ)をぜんぶ試し、置いたあとのれんさを最後まで計算する。
+       形(高さ・でこぼこ・同じ顔のつながり)と「れんさの種」で点数をつけ、
+       強い CPU ほど種を大きく育ててから、目標のれんさ数で一気に消す。
+       (1手だけ読む作りでは1れんさばかりになったので、強い CPU は次の組まで読む) */
+    function renAiParams(stage, last) {
+      const sk = clamp(renD.cpu + stage * .07 + (last ? .08 : 0), 0, 1);
+      return { sk, think: 1300 - 1150 * sk, act: 200 - 160 * sk, drop: 90 - 70 * sk, noise: 70 * (1 - sk), err: .3 * (1 - sk) * (1 - sk),
+        pot: sk > .15 ? sk : 0, patience: sk, target: 2 + Math.round(sk * 6), deep: sk >= .4 };
+    }
+    /* 出てきた場所から、回してから横へ動かして、その場所まで行けるか。行けるなら動かし方を返す */
+    function renReach(B, x, d) {
+      const p = { x: REN_SPAWN, y: 1, d: 0 }, acts = [];
+      for (const t of d === 3 ? [-1] : Array(d).fill(1)) {
+        if (!renTurnP(B, p, t)) return null;
+        acts.push(t > 0 ? 'rotate' : 'ccw');
+      }
+      if (p.d !== d) return null;
+      while (p.x !== x) {
+        const dx = Math.sign(x - p.x);
+        if (!renFits(B, p.x + dx, p.y, p.d)) return null;
+        p.x += dx;
+        acts.push(dx < 0 ? 'left' : 'right');
+      }
+      return acts;
+    }
+    function renSimGravity(K) {
+      for (let x = 0; x < REN_W; x++) {
+        let w = REN_T - 1;
+        for (let y = REN_T - 1; y >= 0; y--) {
+          if (K[y][x] < 0) continue;
+          if (w !== y) { K[w][x] = K[y][x]; K[y][x] = -1; }
+          w--;
+        }
+      }
+    }
+    function renSimChain(K) {
+      let chain = 0, pts = 0;
+      for (;;) {
+        const gs = renGroups(K);
+        if (!gs.length) break;
+        chain++;
+        pts += renPts(gs, chain);
+        for (const g of gs) for (const [x, y] of g.cells) {
+          K[y][x] = -1;
+          for (const [dx, dy] of REN_DIR) {
+            const nx = x + dx, ny = y + dy;
+            if (nx >= 0 && nx < REN_W && ny >= 1 && ny < REN_T && K[ny][nx] === REN_G) K[ny][nx] = -1;
+          }
+        }
+        renSimGravity(K);
+      }
+      return { chain, pts };
+    }
+    function renSimPlace(K0, x, d, a, b) {
+      const K = K0.map((r) => r.slice()), cx = x + REN_DIR[d][0];
+      const put = (col, k) => {
+        let y = 0;
+        while (y < REN_T && K[y][col] < 0) y++;
+        if (y === 0) return false;
+        K[y - 1][col] = k;
+        return true;
+      };
+      const ok = d === 2 ? put(x, b) && put(x, a) : d === 0 ? put(x, a) && put(x, b) : put(x, a) && put(cx, b);
+      return ok ? K : null;
+    }
+    const renColH = (K, x) => { let y = 1; while (y < REN_T && K[y][x] < 0) y++; return REN_T - y; };
+    /* 組を置ける場所ぜんぶについて、置いてれんさを最後まで計算した盤面。reach に本物の盤面を渡すと、行けない場所ははぶく */
+    function renAiPlaces(K, a, b, reach) {
+      const out = [];
+      for (let d = 0; d < 4; d++) for (let x = 0; x < REN_W; x++) {
+        const cx = x + REN_DIR[d][0];
+        if (cx < 0 || cx >= REN_W || (a === b && d >= 2)) continue;
+        let acts = null;
+        if (reach && !(acts = renReach(reach, x, d))) continue;
+        const K2 = renSimPlace(K, x, d, a, b);
+        if (!K2) continue;
+        const r = renSimChain(K2);
+        for (let c = 0; c < REN_W; c++) K2[0][c] = -1;
+        if (K2[1][REN_SPAWN] >= 0) continue;
+        out.push({ K: K2, r, acts });
+      }
+      return out;
+    }
+    /* れんさを打つ点数。目標のれんさ数に届いたか、あぶないとき(どこかが10段、おじゃまが6こ以上)は 300 点以上。
+       がまん強い CPU ほど、小さいれんさを打つのをいやがる */
+    function renAiFire(r, K, ai, inc) {
+      if (!r.chain) return 0;
+      let maxH = 0;
+      for (let c = 0; c < REN_W; c++) maxH = Math.max(maxH, renColH(K, c));
+      const want = r.chain >= ai.target || maxH >= 10 || inc >= 6 || ai.patience < .15;
+      return want ? 300 + r.pts / 4 : r.pts / 40 - 150 * ai.patience;
+    }
+    /* 盤面の形の点数: 低いほど・でこぼこが少ないほど・同じ顔がつながっているほどよい。
+       pot: 「どこかの列に同じ顔を2つ落としたら何れんさになるか」(れんさの種)も数える */
+    function renAiBase(K, ai, pot) {
+      const H = [];
+      for (let c = 0; c < REN_W; c++) H.push(renColH(K, c));
+      let v = -H[REN_SPAWN] * 6 - (H[REN_SPAWN] >= 9 ? 400 : 0);
+      for (let c = 0; c < REN_W; c++) {
+        v -= H[c] * 1.5;
+        if (H[c] > 8) v -= (H[c] - 8) * (H[c] - 8) * 25;
+        if (c < REN_W - 1) v -= Math.abs(H[c] - H[c + 1]) * 3;
+      }
+      let conn = 0;
+      for (let y = 1; y < REN_T; y++) for (let c = 0; c < REN_W; c++) {
+        const k = K[y][c];
+        if (k < 0 || k === REN_G) continue;
+        if (c + 1 < REN_W && K[y][c + 1] === k) conn++;
+        if (y + 1 < REN_T && K[y + 1][c] === k) conn++;
+      }
+      v += conn * 8;
+      if (pot && ai.pot) {
+        let best = 0;
+        for (let c = 0; c < REN_W; c++) {
+          if (H[c] > 9) continue;
+          for (let k = 0; k < REN_G; k++) {
+            const T = K.map((row) => row.slice()), y = REN_T - H[c];
+            T[y - 1][c] = k; T[y - 2][c] = k;
+            const q = renSimChain(T);
+            if (q.chain > best) best = q.chain;
+          }
+        }
+        v += best * best * 14 * ai.pot;
+      }
+      return v;
+    }
+    /* 今の組の置き場所を決める。強い CPU(deep)は次の組まで読む。そのときれんさの種を数えるのは、
+       次の組の置き場所のうち形のよい3つだけ(ぜんぶ数えるとスマホで重いので) */
+    function renAiPlan(s) {
+      const ai = renFoe.ai, K = renInts(s.B), inc = s.inc + s.forced, [na, nb] = renPair(s.qi);
+      const all = renAiPlaces(K, s.P.k0, s.P.k1, s.B).map((p) => {
+        const f1 = renAiFire(p.r, p.K, ai, inc);
+        let v;
+        if (ai.deep && f1 < 300) {
+          const kids = renAiPlaces(p.K, na, nb, null).map((q) => ({ q, v: renAiFire(q.r, q.K, ai, inc) + renAiBase(q.K, ai, false) }));
+          kids.sort((m, n) => n.v - m.v);
+          let b2 = -1e6;
+          for (const c of kids.slice(0, 3)) b2 = Math.max(b2, renAiFire(c.q.r, c.q.K, ai, inc) + renAiBase(c.q.K, ai, true));
+          v = f1 + b2;
+        } else v = f1 + renAiBase(p.K, ai, true);
+        return { v: v + Math.random() * ai.noise, acts: p.acts };
+      });
+      all.sort((p, q) => q.v - p.v);
+      let pick = all[0];
+      if (pick && Math.random() < ai.err) pick = all[(Math.random() * Math.min(all.length, 6)) | 0];
+      s.plan = { acts: (pick ? pick.acts : []).concat('drop'), i: 0, wait: ai.think * rand(.7, 1.3) };
+    }
+    /* 考えた動かし方を1つずつ。最後は下へはやく落とす */
+    function renAiStep(s, dt) {
+      const pl = s.plan, ai = renFoe.ai;
+      if (!pl || !s.P) return;
+      pl.wait -= dt;
+      if (pl.wait > 0) return;
+      const a = pl.acts[pl.i];
+      if (a === 'drop') {
+        pl.wait = ai.drop;
+        if (renMove(s, 0, 1)) s.acc = 0; else renLock(s);
+        return;
+      }
+      if (a === 'left' || a === 'right') { if (renMove(s, a === 'left' ? -1 : 1, 0)) renNudge(s); }
+      else renTurn(s, a === 'rotate' ? 1 : -1);
+      pl.i++;
+      pl.wait = ai.act;
+    }
+
+    /* 1人ぶんを進める: 動かす → 落ちる → 消える */
+    function renStep(s, dt) {
+      if (s.dead) return;
+      const sec = dt / 1000;
+      if (s.phase === 'move') {
+        if (s.cpu) renAiStep(s, dt);
+        if (!s.P) return;
+        const sp = renSpeed(s);
+        s.acc += dt;
+        while (s.acc >= sp) {
+          s.acc -= sp;
+          if (!renMove(s, 0, 1)) { s.acc = 0; break; }
+        }
+        if (renGrounded(s)) {
+          s.P.lockT += dt;
+          if (s.P.lockT >= REN_LOCK || s.P.resets >= 8) renLock(s);
+        } else s.P.lockT = 0;
+      } else if (s.phase === 'fall') {
+        s.fallV = Math.min(40, s.fallV + 80 * sec);
+        let busy = false;
+        for (const row of s.B) for (const c of row) {
+          if (c && c.fy > 0) { c.fy = Math.max(0, c.fy - s.fallV * sec); if (c.fy > 0) busy = true; }
+        }
+        if (!busy) renCheck(s);
+      } else if (s.phase === 'pop') {
+        s.phT += sec;
+        if (s.phT >= .55) renPopDone(s);
+      }
+    }
+
+    /* ---------- ひっさつわざ ---------- */
+    const renFoePos = () => { const r = renFoeCv.getBoundingClientRect(); return [r.left + r.width * 262 / 320, r.top + r.height * 58 / 110]; };
+    /* カットインの絵: ゆうゆうはマスコット、ほかの子は立体の胸像 */
+    function renUltArt(who) {
+      return (x, size, t) => {
+        const img = who ? bust(who - 1, 0, still ? 0 : Math.sin(t * 3) * .35, still ? 0 : Math.sin(t * 2) * .06, Math.min(720, Math.round(size * DPR)), 0) : null;
+        if (img) x.drawImage(img, -size / 2, -size * 1.05, size, size);
+        else if (!who && mascotSprite) x.drawImage(mascotSprite, -size / 2, -size, size, size);
+        else x.drawImage(renSprites()[who], -size * .4, -size * .9, size * .8, size * .8);
+      };
+    }
+    /* れんさが終わったとき。れんさ3つ以上・ぜんけし・8こ以上つなぎ・4人いっしょ・おじゃまを12こ以上打ち消し で技が出る */
+    function renSpecial(s) {
+      const t = s.turn, ch = s.chain;
+      if (!t || !renRun) return;
+      const tier = ch >= 7 ? 2 : ch >= 5 ? 1 : ch >= 3 ? 0 : -1;
+      const big = t.maxG >= 8, four = t.four, pc = t.pc, ctr = t.cancel >= 12;
+      if (tier < 0 && !big && !four && !pc && !ctr) return;
+      const who = t.pop.indexOf(Math.max(...t.pop));
+      let kind, name;
+      if (pc) { kind = 'pc'; name = 'ぜんけしビッグバン'; }
+      else if (tier >= 0) { kind = 'ren' + who; name = REN_MOVES[who][tier]; }
+      else if (big) { kind = 'renbig'; name = 'なかよし大集合'; }
+      else if (four) { kind = 'renbig'; name = 'なかよしカルテット'; }
+      else { kind = 'rencounter'; name = 'はねかえしバリア'; }
+      const sub = [ch >= 2 ? `${ch}れんさ！` : '', pc ? 'ぜんけし！' : '', big ? `${t.maxG}こつなぎ！` : '', four ? '4人そろった！' : '',
+        ctr ? `おじゃま ${t.cancel}こ はねかえし！` : ''].filter(Boolean).join(' + ');
+      const lv = clamp(tier + 1 + (pc ? 2 : 0) + (big ? 1 : 0) + (four ? 1 : 0), 1, 4);
+      const fx = [...new Set([...REN_TIER_FX[Math.max(0, tier)], ...(tier >= 0 ? [REN_SIG_FX[who]] : ['stars', 'orbit'])])];
+      const sp = renSprites(), spr = [sp[who], sp[who], sp[who], sp[0], sp[1], sp[2], sp[3]];
+      ultFire(kind, sub, lv, { name, yomi: REN_YOMI[name], src: renCv, tgt: renFoePos, status: renStatus, spr, art: renUltArt(who),
+        tag: `${REN_NAMES[who]}の ひっさつ！`, voice: REN_VOICE[who], fx, big: ch >= 3 ? String(ch) : '' });
+    }
+    /* 敵の技を、れんさ用の中身にする。garb: おじゃまがかならず N 段 / drops: おじゃま粒 N こ / warn: とどく前のおじゃま N 段 /
+       fog きり / hide NEXT かくし / blind 粒が見えない / fast 3倍速 / shuffle NEXT をまぜる / shake ゆれ */
+    function renFxDesc(fx) {
+      const t = [];
+      if (fx.garb) t.push(`おじゃま${fx.garb}だん`);
+      if (fx.drops) t.push('おじゃま粒の雨');
+      if (fx.warn) t.push(`おじゃま${fx.warn * REN_W}こ`);
+      if (fx.fog) t.push('きり');
+      if (fx.hide) t.push('NEXT かくし');
+      if (fx.blind) t.push('粒が見えない');
+      if (fx.fast) t.push('3倍速');
+      if (fx.shuffle) t.push('NEXT がぐちゃぐちゃ');
+      return t.join(' ＋ ') + '！';
+    }
+    function renFoeFx(fx) {
+      if (!renRun || !renMe) return;
+      const s = renMe;
+      if (fx.shake) s.shake = Math.max(s.shake, .6);
+      if (fx.warn) s.inc = Math.min(REN_IN_MAX, s.inc + fx.warn * REN_W);
+      if (fx.garb) s.forced += fx.garb * REN_W;
+      if (fx.drops) s.forced += fx.drops;
+      for (const k of ['fog', 'hide', 'blind', 'fast']) if (fx[k]) renDeb[k] = Math.max(renDeb[k], fx[k]);
+      if (fx.shuffle) for (let i = s.qi; i < s.qi + 3; i++) { const p = renPair(i); p[0] = (Math.random() * REN_G) | 0; p[1] = (Math.random() * REN_G) | 0; }
+    }
+    function renFoeSpecial(f) {
+      f.spT = renPlayT;
+      const mv = f.def.move[f.mv++ % f.def.move.length], desc = renFxDesc(mv.fx);
+      f.atk = 1; renHk.hurt = .6;
+      ultFire('foe', desc, f.last ? 3 : 2, { foe: f, name: mv.name, yomi: mv.yomi, onEnd: () => renFoeFx(mv.fx), src: renCpuCv, status: renStatus });
+      renStatus.textContent = `${f.name}の技「${mv.name}」！ ${desc}`;
+    }
+    /* CPU のれんさが終わったとき: 大きいれんさをしたか、ピンチ(× の列が8段)になったら技 */
+    function renFoeCheck(s) {
+      const f = renFoe;
+      if (!f || f.dying || !renRun || renD.spChain < 0) return;
+      const need = f.last ? renD.spChain - 1 : renD.spChain;
+      let go = renD.spChain && s.chain >= need && renPlayT - f.spT > 12000;
+      if (!f.pinch && renColH(renInts(s.B), REN_SPAWN) >= 8) { f.pinch = true; go = true; }
+      if (go) renFoeSpecial(f);
+    }
+
+    /* ---------- 敵(CPU)。つみきの雲たちが順番に出てくる ---------- */
+    function renFoeMake(stage) {
+      const def = FOES[stage], last = stage >= renD.last;
+      const limit = renD.time ? (renD.time + (last ? 60 : 0)) * CPU_TIME : 0;
+      return { stage, def, last, name: def.name, ai: renAiParams(stage, last), mv: 0, spT: -1e9, pinch: false, limit, left: limit,
+        hurt: 0, atk: 0, gone: 0, dying: false, enter: 1 };
+    }
+    const REN_SHOT = .45;
+    /* CPU の × の列がうまった: 敵をやっつけた */
+    function renFoeDown() {
+      const f = renFoe;
+      if (f.dying) return;
+      f.dying = true;
+      f.gone = 0;
+      renHk.joy = 1.6;
+      renLevel++;
+      renScore += 1000 * renLevel;
+      renStatus.textContent = f.last ? `${f.name}をやっつけた！` : `${f.name}をやっつけた！ レベル ${renLevel}`;
+      [0, 4, 7, 12, 16, 19, 24].forEach((m, i) => note(m + 7, i * .06, .3, 'triangle', .3));
+      renHud();
+      if (!f.last) ultFire('finish', `${f.name}をやっつけた！`, 2, { src: renCpuCv, tgt: renFoePos, status: renStatus, fx: ['stars', 'crack'] });
+    }
+    /* 次の敵。2人とも新しい盤面から */
+    function renRound(stage) {
+      renFoe = renFoeMake(stage);
+      renMe = renSide(false); renCpu = renSide(true); renSeq = [];
+      renDeb = { fog: 0, hide: 0, blind: 0, fast: 0 };
+      renSpawn(renMe); renSpawn(renCpu);
+      $('rensaCpuName').textContent = renFoe.name;
+      if (stage) renStatus.textContent = `${renFoe.name}があらわれた！`;
+    }
+    function renFoeStep(dt) {
+      const f = renFoe, s = dt / 1000;
+      f.hurt = Math.max(0, f.hurt - s); f.atk = Math.max(0, f.atk - s);
+      renHk.hurt = Math.max(0, renHk.hurt - s); renHk.throw = Math.max(0, renHk.throw - s); renHk.joy = Math.max(0, renHk.joy - s);
+      if (f.dying) {
+        f.gone += s;
+        if (f.gone > 1.4) { if (f.last) renEnd('clear'); else renRound(f.stage + 1); }
+        return;
+      }
+      if (f.enter > 0) { f.enter = Math.max(0, f.enter - s * 1.5); return; }
+      /* 制限時間。のこり10秒から1秒ごとにピッと鳴らす(つみきと同じ) */
+      if (f.limit) {
+        const before = Math.ceil(f.left);
+        f.left -= s;
+        if (f.left <= 10 && f.left > 0 && Math.ceil(f.left) !== before) note(19, 0, .08, 'square', .14);
+        if (f.left <= 0) { f.left = 0; renEnd('time'); }
+      }
+    }
+
+    function renHud() {
+      $('rensaScore').textContent = renScore;
+      $('rensaMax').textContent = renMax;
+      $('rensaLevel').textContent = renLevel;
+    }
+    /* おしまい。reason: top つみあがった / time じかんぎれ / clear 最後の敵をやっつけた */
+    function renEnd(reason) {
+      ultEnd(true);
+      renRun = false; renOver = true; renWhy = reason;
+      if (renMe) renMe.P = null;
+      cancelAnimationFrame(renRaf);
+      const i = RENSA_DIFFS.indexOf(renD);
+      let msg = `${reason === 'time' ? 'じかんぎれ' : 'おしまい'}！ ${renD.name}で ${renScore}点(${renFoe ? renFoe.name : ''}まで、最大 ${renMax}れんさ)`;
+      if (reason === 'clear') {
+        msg = `クリア！ ${renD.name}を ${fmtTime(renPlayT / 1000)} で、${renScore}点(最大 ${renMax}れんさ)`;
+        const cl = store.get('hikaruRensaClears', {}), prev = cl[renD.id];
+        cl[renD.id] = { time: Math.min(prev ? prev.time : Infinity, Math.round(renPlayT / 1000)), score: Math.max(prev ? prev.score : 0, renScore) };
+        store.set('hikaruRensaClears', cl);
+        renDiffBtns();
+        renHk.joy = 30;
+        ultFire('clear', `${renD.name} ${renScore}点`, 4, { src: renCv, tgt: renFoePos, status: renStatus });
+        fanfare();
+      } else {
+        note(-5, 0, .3, 'sawtooth', .18); note(-10, .2, .5, 'sawtooth', .18);
+        buzz(150);
+      }
+      if (renScore > store.get(renBestKey(i), 0)) {
+        store.set(renBestKey(i), renScore); msg += '(ベスト更新！)';
+        if (i === renDiff) $('rensaBest').textContent = renScore;
+      }
+      renStartBtn.textContent = 'もう一回';
+      renPauseBtn.disabled = true;
+      renStatus.textContent = msg;
+      renDrawAll(performance.now());
+    }
+    function renStart() {
+      ultEnd(true);
+      renD = RENSA_DIFFS[renDiff];
+      renScore = 0; renLevel = 1; renMax = 0; renPlayT = 0;
+      renFx = []; renWhy = '';
+      renHk = { hurt: 0, throw: 0, joy: 0 };
+      renRound(0);
+      renRun = true; renPaused = false; renOver = false;
+      renHud();
+      renStatus.textContent = '';
+      renStartBtn.textContent = 'やりなおす';
+      renPauseBtn.disabled = false;
+      renPauseBtn.textContent = '一時停止';
+      renCv.focus({ preventScroll: true });
+      cancelAnimationFrame(renRaf);
+      renLast = performance.now();
+      renRaf = requestAnimationFrame(renTick);
+    }
+    function renPause(on) {
+      if (!renRun) return;
+      renPaused = on;
+      renPauseBtn.textContent = on ? 'つづける' : '一時停止';
+      renStatus.textContent = on ? '一時停止中' : '';
+      if (!on) { renLast = performance.now(); renCv.focus({ preventScroll: true }); }
+      renDrawAll(performance.now());
+    }
+    function renTick(now) {
+      if (!renRun) return;
+      renRaf = requestAnimationFrame(renTick);
+      const dt = Math.min(now - renLast, 250), s = dt / 1000;
+      renLast = now;
+      if (renPaused || ult) return;   // 必殺技のあいだは2人とも止まる
+      renPlayT += dt;
+      for (const k in renDeb) renDeb[k] = Math.max(0, renDeb[k] - s);
+      const f = renFoe;
+      if (!f.dying && f.enter <= 0) {
+        renStep(renMe, dt);
+        if (renRun && renFoe === f && !f.dying) renStep(renCpu, dt);
+      }
+      if (!renRun) return;
+      renFoeStep(dt);
+      for (const side of [renMe, renCpu]) {
+        for (const t of side.text) t.t += s;
+        side.text = side.text.filter((t) => t.t < t.life);
+        side.shake = Math.max(0, side.shake - s);
+      }
+      for (const d of renFx) {
+        d.t += s;
+        if (d.hit || d.t < d.life) continue;
+        d.hit = true;
+        if (d.k === 'shot') { renFoe.hurt = .45; renFx.push({ k: 'dmg', txt: `-${d.dmg}`, t: 0, life: .9 }); note(-2, 0, .12, 'square', .2); }
+        if (d.k === 'shotB') renHk.hurt = .6;
+      }
+      renFx = renFx.filter((d) => d.t < d.life);
+      renDrawAll(now);
+    }
+
+    /* ---------- 描く ---------- */
+    function renDrawAll(now) {
+      renDrawSide(renMe, renCv, renCx, false);
+      renDrawSide(renCpu, renCpuCv, renCpuCx, true);
+      renDrawNext();
+      renFoeDraw(now);
+    }
+    function renDrawSide(s, cv, x, isCpu) {
+      const dpr = Math.min(devicePixelRatio || 1, 2) * (isCpu ? .75 : 1), W = REN_W * REN_C, H = REN_H * REN_C;
+      if (cv.width !== Math.round(W * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+      x.setTransform(dpr, 0, 0, dpr, 0, 0);
+      x.clearRect(0, 0, W, H);
+      if (s && s.shake > 0 && !still) x.translate((Math.random() - .5) * s.shake * 12, (Math.random() - .5) * s.shake * 8);
+      /* 左から3列目のいちばん上の × */
+      x.strokeStyle = 'rgba(217,57,43,.35)'; x.lineWidth = 3; x.lineCap = 'round';
+      const mx = REN_SPAWN * REN_C + REN_C / 2, my = REN_C / 2;
+      x.beginPath(); x.moveTo(mx - 8, my - 8); x.lineTo(mx + 8, my + 8); x.moveTo(mx + 8, my - 8); x.lineTo(mx - 8, my + 8); x.stroke();
+      const live = !isCpu && renRun && !renOver;
+      if (s) {
+        /* オーロラカーテンなど: 置いた粒が見えない(ときどき、うっすら光る) */
+        const blind = live && renDeb.blind > 0;
+        const popOn = s.phase === 'pop' ? new Set(s.pops.map(([px, py]) => py * REN_W + px)) : null;
+        const py = (y, c) => (y - 1 - c.fy) * REN_C;
+        if (blind) x.globalAlpha = .05 + .25 * Math.max(0, Math.sin(performance.now() / 260)) ** 8;
+        /* 止まっている同じ顔どうしは、太い線でつなぐ */
+        x.lineCap = 'butt'; x.lineWidth = REN_C * .42;
+        for (let y = 1; y < REN_T; y++) for (let c = 0; c < REN_W; c++) {
+          const a = s.B[y][c];
+          if (!a || a.fy || a.k === REN_G) continue;
+          for (const [dx, dy] of [[1, 0], [0, 1]]) {
+            const b = y + dy < REN_T && c + dx < REN_W ? s.B[y + dy][c + dx] : null;
+            if (!b || b.fy || b.k !== a.k) continue;
+            x.strokeStyle = REN_COLS[a.k];
+            x.beginPath(); x.moveTo(c * REN_C + REN_C / 2, (y - 1) * REN_C + REN_C / 2); x.lineTo((c + dx) * REN_C + REN_C / 2, (y + dy - 1) * REN_C + REN_C / 2); x.stroke();
+          }
+        }
+        for (let y = 0; y < REN_T; y++) for (let c = 0; c < REN_W; c++) {
+          const a = s.B[y][c];
+          if (!a) continue;
+          let sz = REN_C, fl = 0;
+          if (popOn && popOn.has(y * REN_W + c)) {   // 消える粒: 白く点めつしながら、ふくらんでしぼむ
+            const p = s.phT / .55;
+            fl = still ? .5 : (Math.floor(s.phT * 16) % 2 ? .7 : .1);
+            sz = REN_C * (p < .6 ? 1 + p * .25 : 1.15 * (1 - (p - .6) / .4));
+          }
+          if (sz > 3) renBall(x, s.dead ? REN_G : a.k, c * REN_C + (REN_C - sz) / 2, py(y, a) + (REN_C - sz) / 2, sz, fl);
+        }
+        x.globalAlpha = 1;
+        /* 落ちている組。1段のあいだもなめらかに下がって見えるようにする */
+        if (s.P && renRun) {
+          const off = !renGrounded(s) ? Math.min(1, s.acc / renSpeed(s)) : 0;
+          const [cx, cy] = renChild(s.P);
+          renBall(x, s.P.k0, s.P.x * REN_C, (s.P.y - 1 + off) * REN_C, REN_C, 0);
+          renBall(x, s.P.k1, cx * REN_C, (cy - 1 + off) * REN_C, REN_C, 0);
+        }
+      }
+      /* 敵の技: きりが上のほうをおおう / 3倍速の風 */
+      if (live && renDeb.fog > 0) {
+        const a = Math.min(1, renDeb.fog / .6), t = performance.now() / 1000;
+        const g = x.createLinearGradient(0, 0, 0, H * .62);
+        g.addColorStop(0, `rgba(236,240,246,${.97 * a})`); g.addColorStop(.75, `rgba(230,236,244,${.9 * a})`); g.addColorStop(1, 'rgba(230,236,244,0)');
+        x.fillStyle = g; x.fillRect(0, 0, W, H * .62);
+        x.fillStyle = `rgba(255,255,255,${.75 * a})`;
+        for (let i = 0; i < 6; i++) {
+          const fx = ((i * 53 + t * (12 + i * 3)) % (W + 80)) - 40, fy = H * (.1 + (i % 4) * .12);
+          x.beginPath(); x.arc(fx, fy, 24 + (i % 3) * 8, 0, Math.PI * 2); x.fill();
+        }
+      }
+      if (live && renDeb.fast > 0 && !still) {
+        const t = performance.now() / 1000;
+        x.strokeStyle = 'rgba(80,140,200,.35)'; x.lineWidth = 2;
+        for (let i = 0; i < 5; i++) {
+          const yy = (i * 67 + t * 420) % H, xx = (i * 37) % (W - 30);
+          x.beginPath(); x.moveTo(xx, yy); x.lineTo(xx, yy + 26); x.stroke();
+        }
+      }
+      /* とどく前のおじゃま: 盤面の上に、大きい粒(6こ)と小さい粒(1こ) */
+      const inc = s ? s.inc + s.forced : 0;
+      if (inc && !renOver && !s.dead) {
+        const big = Math.floor(inc / 6), small = inc % 6;
+        x.fillStyle = 'rgba(255,255,255,.7)'; x.fillRect(0, 0, W, 22);
+        let tx = 4;
+        for (let i = 0; i < Math.min(big, 5); i++) { renBall(x, REN_G, tx, 2, 18, 0); tx += 20; }
+        for (let i = 0; i < small && tx < W - 40; i++) { renBall(x, REN_G, tx, 6, 11, 0); tx += 13; }
+        x.fillStyle = '#d9392b'; x.font = "900 13px 'Noto Sans JP', sans-serif"; x.textAlign = 'right'; x.textBaseline = 'middle';
+        x.fillText(`×${inc}`, W - 4, 12);
+      }
+      /* れんさ、ぜんけしの文字 */
+      x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round';
+      if (s) for (const f of s.text) {
+        const p = f.t / f.life, ty = clamp(f.y - 1, 1.5, REN_H - 1.5) * REN_C + REN_C / 2 - p * 24;
+        x.globalAlpha = 1 - p * p;
+        x.font = `900 ${f.txt.length > 5 ? 22 : 26}px 'Noto Sans JP', sans-serif`;
+        x.lineWidth = 6; x.strokeStyle = '#fff'; x.strokeText(f.txt, W / 2, ty);
+        x.fillStyle = f.col; x.fillText(f.txt, W / 2, ty);
+      }
+      x.globalAlpha = 1;
+      x.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const f = renFoe;
+      let msg;
+      if (isCpu) msg = !s ? 'CPU' : s.dead ? 'やっつけた！' : renRun && f && f.enter > 0 ? 'よーい' : renOver && renWhy !== 'clear' ? 'かち！' : '';
+      else msg = !renRun && !renOver ? 'スタートを押してね' : renPaused ? '一時停止中' : renOver ? (renWhy === 'clear' ? 'クリア！' : renWhy === 'time' ? 'じかんぎれ' : 'おしまい') : f && f.enter > 0 && !f.dying ? 'よーい…スタート！' : '';
+      if (msg) {
+        x.fillStyle = 'rgba(255,255,255,.8)'; x.fillRect(0, H / 2 - 28, W, 56);
+        x.fillStyle = isCpu && s && s.dead ? '#d9392b' : '#2f5a1f';
+        x.font = `${isCpu ? 900 : 700} ${isCpu ? 22 : 15}px 'Noto Sans JP', sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle';
+        x.fillText(msg, W / 2, H / 2);
+      }
+    }
+    /* NEXT: つぎの組と、そのつぎの組(子の粒が上)。NEXT かくしのあいだは「？」 */
+    function renDrawNext() {
+      const dpr = Math.min(devicePixelRatio || 1, 2), n = renNextCx;
+      dropSideCanvas(n, 64, 128, dpr);
+      if (!renMe || !(renRun || renOver)) return;
+      if (renRun && renDeb.hide > 0) { dropQ(n, 64, 128); return; }
+      [0, 1].forEach((j) => {
+        const [a, b] = renPair(renMe.qi + j), s = j ? 20 : 26, cx = j ? 40 : 22, top = j ? 70 : 8;
+        renBall(n, b, cx - s / 2, top, s, 0);
+        renBall(n, a, cx - s / 2, top + s, s, 0);
+      });
+    }
+    /* バトル画面: 左にゆうゆう、まんなかに敵の名前と のこり、右に敵 */
+    function renFoeDraw(now) {
+      const FWr = 320, FHr = 110;
+      const cw = renFoeCv.clientWidth, dpr = Math.min(3, Math.min(devicePixelRatio || 1, 2) * Math.max(1, cw ? cw / FWr : 1));
+      const pw = Math.round(FWr * dpr), ph = Math.round(FHr * dpr);
+      if (renFoeCv.width !== pw || renFoeCv.height !== ph) { renFoeCv.width = pw; renFoeCv.height = ph; }
+      const x = renFoeCx;
+      x.setTransform(pw / FWr, 0, 0, ph / FHr, 0, 0);
+      x.clearRect(0, 0, FWr, FHr);
+      x.fillStyle = 'rgba(120,180,90,.28)'; x.fillRect(0, FHr - 10, FWr, 10);
+      const FX = 262, FY = 58, HX = 42;
+      /* ゆうゆう */
+      if (mascotSprite) {
+        const h = renHk, size = 76;
+        let px = HX, py = FHr - 6, rot = 0;
+        if (renOver && renWhy !== 'clear') { px -= 24; rot = 1.35; }
+        else {
+          if (!still) py += Math.sin(now / 400) * 2;
+          if (h.joy > 0 && !still) py -= Math.abs(Math.sin(h.joy * 8)) * 14;
+          if (h.throw > 0) rot = .3 * Math.sin((1 - h.throw / .35) * Math.PI);
+          if (h.hurt > 0 && !still) px += Math.sin(now / 20) * 4;
+        }
+        x.save(); x.translate(px, py); x.rotate(rot);
+        x.drawImage(mascotSprite, -size / 2, -size, size, size);
+        x.restore();
+      }
+      const f = renFoe;
+      x.textBaseline = 'middle';
+      if (!f) {
+        foeCloud(x, FX, FY, .9, FOES[0].col, 'sleep', false, 1, false);
+        x.textAlign = 'center'; x.fillStyle = '#55704a'; x.font = "700 12px 'Noto Sans JP', sans-serif";
+        x.fillText('スタートでバトル開始', 150, 20);
+        return;
+      }
+      const g = f.dying ? Math.max(0, f.gone - .2) : 0;
+      let cx = FX + f.enter * 100, sc = .9, alpha = 1;
+      if (f.hurt && !still) cx += Math.sin(now / 22) * 5 * (f.hurt / .45);
+      if (g) { sc *= 1 + g * .5; alpha = Math.max(0, 1 - g / .7); }
+      const cy = FY + (still ? 0 : Math.sin(now / 500) * 3);
+      const room = renCpu && !renCpu.dead ? clamp(1 - renColH(renInts(renCpu.B), REN_SPAWN) / REN_H, 0, 1) : 0;
+      const angry = f.atk > 0 || room < .35;
+      const mood = f.hurt > 0 || g ? 'hurt' : renOver ? 'normal' : angry ? 'angry' : 'normal';
+      const big3d = f.def.look === 'mapi' || f.def.look === 'tecchi';
+      drawFoeArt(x, f.def, cx, big3d ? cy + 4 : cy, big3d ? sc * .74 : sc, mood, alpha, f.hurt > .3 && !still, now);
+      /* 敵のこうげき: ゆうゆうにかみなり */
+      if (f.atk > 0 && !renOver) {
+        const x0 = cx - 26, y0 = cy + 10, x1 = HX + 8, y1 = FHr - 50, n = 7;
+        const bl = Math.hypot(x1 - x0, y1 - y0) || 1, nx = -(y1 - y0) / bl, ny = (x1 - x0) / bl;
+        x.lineJoin = 'round'; x.lineCap = 'round';
+        for (const [w, c] of [[7, '#f5c23b'], [2.5, '#fffbe0']]) {
+          x.strokeStyle = c; x.lineWidth = w;
+          x.beginPath(); x.moveTo(x0, y0);
+          for (let i = 1; i < n; i++) { const p = i / n, j = (i % 2 ? 1 : -1) * 9; x.lineTo(x0 + (x1 - x0) * p + nx * j, y0 + (y1 - y0) * p + ny * j); }
+          x.lineTo(x1, y1); x.stroke();
+        }
+      }
+      /* 消えた顔の子が、ゆうゆうのところから敵へ山なりに飛ぶ。敵からはおじゃま粒が飛んでくる */
+      for (const d of renFx) {
+        if (d.k !== 'shot' && d.k !== 'shotB') continue;
+        let p = Math.min(1, d.t / d.life);
+        const arc = Math.sin(p * Math.PI);
+        if (d.k === 'shotB') p = 1 - p;
+        const sx = HX + 20 + (FX - 30 - HX - 20) * p, sy = 50 + (FY - 50) * p - 34 * arc, s = d.big ? 30 : 22;
+        x.save(); x.translate(sx, sy); x.rotate(p * 8);
+        renBall(x, d.k === 'shot' ? d.kind : REN_G, -s / 2, -s / 2, s, 0);
+        x.restore();
+      }
+      x.textAlign = 'center';
+      for (const d of renFx) {
+        if (d.k !== 'dmg') continue;
+        const p = d.t / d.life;
+        x.globalAlpha = 1 - p;
+        x.font = "900 18px 'Noto Sans JP', sans-serif";
+        x.lineWidth = 4; x.strokeStyle = '#fff'; x.strokeText(`おじゃま${d.txt.slice(1)}`, FX - 40, FY - 24 - p * 18);
+        x.fillStyle = '#d9392b'; x.fillText(`おじゃま${d.txt.slice(1)}`, FX - 40, FY - 24 - p * 18);
+      }
+      x.globalAlpha = 1;
+      /* 名前・のこり(CPU の × の列があと何段あいているか) */
+      const bx = 88, bw = 112;
+      x.textAlign = 'left'; x.fillStyle = '#2f5a1f'; x.font = "700 12px 'Noto Sans JP', sans-serif";
+      x.fillText(f.dying ? 'やっつけた！' : f.name, bx, 12);
+      x.fillStyle = '#e6eee0'; x.fillRect(bx, 20, bw, 8);
+      x.fillStyle = room > .5 ? '#4caf2a' : room > .25 ? '#f5b82b' : '#d9392b';
+      x.fillRect(bx, 20, bw * room, 8);
+      x.font = "500 10px 'Noto Sans JP', sans-serif"; x.fillStyle = f.last ? '#d9392b' : '#55704a';
+      x.fillText(f.last ? 'BOSS' : `${f.stage + 1}/${renD.last + 1}体目`, bx, 37);
+      x.textAlign = 'right'; x.fillStyle = '#55704a';
+      x.fillText(`のこり ${Math.round(room * 100)}%`, bx + bw, 37);
+      /* 制限時間。敵の頭の上に出し、のこり30秒から赤く点めつ(つみきと同じ) */
+      if (f.limit && !f.dying) {
+        const lo = f.left <= 30, blink = lo && !still && Math.floor(now / 250) % 2;
+        x.textAlign = 'center';
+        x.font = `900 ${lo ? 16 : 13}px Nunito, 'Noto Sans JP', sans-serif`;
+        x.lineWidth = 3; x.strokeStyle = '#fff'; x.lineJoin = 'round';
+        const txt = fmtTime(Math.ceil(f.left));
+        x.strokeText(txt, FX, 11); x.fillStyle = lo ? (blink ? '#ff7a6a' : '#d9392b') : '#2f5a1f'; x.fillText(txt, FX, 11);
+      }
+      x.textAlign = 'left';
+      if (renCpu && renCpu.inc && !renCpu.dead) { x.fillStyle = '#3f7fc4'; x.font = "700 11px 'Noto Sans JP', sans-serif"; x.fillText(`CPUへ おじゃま ×${renCpu.inc}`, bx, 54); }
+      else if (room && room < .3) { x.fillStyle = '#d9392b'; x.font = "900 11px 'Noto Sans JP', sans-serif"; x.fillText('ピンチ！', bx, 54); }
+      const mine = renMe ? renMe.inc + renMe.forced : 0;
+      if (mine && !renOver) {
+        x.fillStyle = '#d9392b'; x.font = "700 11px 'Noto Sans JP', sans-serif";
+        x.fillText(`おじゃま ×${mine}`, bx, 72);
+      }
+    }
+
+    /* 操作: キーボード(盤面にフォーカスがあるとき)と画面のボタン */
+    function renAct(a) {
+      const s = renMe;
+      if (!renRun || renPaused || ult || !s || s.phase !== 'move' || !s.P || renFoe.dying || renFoe.enter > 0) return;
+      if (a === 'left' || a === 'right') { if (renMove(s, a === 'left' ? -1 : 1, 0)) renNudge(s); }
+      else if (a === 'rotate') renTurn(s, 1);
+      else if (a === 'ccw') renTurn(s, -1);
+      else if (a === 'soft') {
+        if (renMove(s, 0, 1)) { renScore++; s.acc = 0; renHud(); }
+        else renLock(s);   // 着地しているときは、すぐ置く
+      }
+      renDrawSide(renMe, renCv, renCx, false);
+    }
+    const REN_KEYS = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'rotate', x: 'rotate', z: 'ccw', Control: 'ccw', ArrowDown: 'soft' };
+    renCv.addEventListener('keydown', (e) => {
+      const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+      /* 必殺技のあいだは、キーを押すと早送り(押しっぱなしのくり返しは無視) */
+      if (ult) { if (REN_KEYS[k] || k === 'Enter' || k === 'p' || k === 'Escape' || k === ' ') e.preventDefault(); if (!e.repeat) ultSkip(); return; }
+      if (k === 'p' || k === 'Escape') { if (renRun) { e.preventDefault(); renPause(!renPaused); } return; }
+      if (!renRun && (k === 'Enter' || (k === ' ' && !renOver))) { e.preventDefault(); renStart(); return; }
+      const a = REN_KEYS[k];
+      if (!a) return;
+      e.preventDefault();
+      if ((a === 'rotate' || a === 'ccw') && e.repeat) return;
+      if (renPaused) renPause(false);
+      renAct(a);
+    });
+    let renHoldT = 0;
+    $('rensaPad').addEventListener('pointerdown', (e) => {
+      const b = e.target.closest('[data-act]');
+      if (!b) return;
+      e.preventDefault();
+      const a = b.dataset.act;
+      renAct(a);
+      clearTimeout(renHoldT);
+      if (a === 'left' || a === 'right' || a === 'soft') {
+        const rep = () => { renAct(a); renHoldT = setTimeout(rep, a === 'soft' ? 50 : 90); };
+        renHoldT = setTimeout(rep, 220);
+      }
+    });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach((t) => $('rensaPad').addEventListener(t, () => clearTimeout(renHoldT)));
+    renStartBtn.addEventListener('click', renStart);
+    renPauseBtn.addEventListener('click', () => renPause(!renPaused));
+    /* むずかしさのボタン。クリアしたものには ★。遊んでいる途中で変えたときは次のスタートから */
+    function renDiffBtns() {
+      const cl = store.get('hikaruRensaClears', {});
+      $('rensaDiff').querySelectorAll('.seg').forEach((b, i) => {
+        const d = RENSA_DIFFS[i], c = cl[d.id];
+        b.textContent = d.name + (c ? ' ★' : '');
+        b.title = c ? `クリア済み(いちばん速いクリア ${fmtTime(c.time)}、最高 ${c.score}点)` : '';
+      });
+    }
+    (function () {
+      const box = $('rensaDiff');
+      const label = document.createElement('span');
+      label.textContent = 'むずかしさ';
+      box.append(label);
+      RENSA_DIFFS.forEach((d, i) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'seg';
+        b.addEventListener('click', () => {
+          renDiff = i;
+          store.set('hikaruRensaDiff', d.id);
+          box.querySelectorAll('.seg').forEach((x, j) => x.setAttribute('aria-pressed', String(j === i)));
+          $('rensaBest').textContent = store.get(renBestKey(i), 0);
+          renStatus.textContent = renRun && renD !== d ? `「${d.name}」は次のスタートから` : renRun ? '' : `「${d.name}」でスタートを押してね`;
+        });
+        b.setAttribute('aria-pressed', String(i === renDiff));
+        box.append(b);
+      });
+      renDiffBtns();
+    })();
+    document.addEventListener('visibilitychange', () => { if (document.hidden && renRun && !renPaused) renPause(true); });
+    renDrawAll(performance.now());
+
+    /* ================================================================
        あそびの一覧: 選んだあそびだけを下に出し、ほかはかくしてページを短くする
     ================================================================ */
     const picks = [...document.querySelectorAll('.pick')];
@@ -6650,8 +8216,9 @@
     function gameShow(name) {
       /* つみきを遊んでいる途中で別のあそびに切りかえたら、一時停止しておく */
       if (pickedGame === 'drop' && name !== 'drop' && dRun && !dPaused) dropPause(true);
+      if (pickedGame === 'rensa' && name !== 'rensa' && renRun && !renPaused) renPause(true);
       pickedGame = name;
-      setCalmLeaves(name === 'drop');
+      setCalmLeaves(name === 'drop' || name === 'rensa');
       picks.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.game === name)));
       gameCards.forEach((c) => { c.hidden = c.dataset.game !== name; if (c.hidden && c.classList.contains('is-full')) cardFull(c, false); });
       if (name !== 'drop') { dFull = false; dropBigView(false); }
@@ -6724,6 +8291,11 @@
         kick: 'x..x..x.x..x..x.', snare: '....x.......x...', hat: '.x.x.x.x.x.x.x.x',
         bass: 'R.RR.R.RO.R.R.O.', arp: '0.1.2.3.2.1.0.1.', arpType: 'square',
         rhythm: ['x.x.xx.xx...x.x.', 'xx..x.x.x.x.x...'], lead: 'square', leadVol: .09 },
+      /* なかよしれんさ: ぽんぽん跳ねるにぎやかな曲。E 長調 I-IV-ii-V、少しはねる。れんさ中は全部の楽器 */
+      rensa: { bpm: 138, key: 64, minor: false, prog: [0, 3, 1, 4], sev: true, pad: true, swing: .56,
+        kick: 'x..x..x...x..x..', snare: '....x.......x...', hat: 'x.x.x.x.x.x.x.x.',
+        bass: 'R.O.R..OR.O.R.5.', arp: '0.1.2.1.3.1.2.1.', arpType: 'bell',
+        rhythm: ['x.x.x..xx...x.x.', 'x..x.x.xx.x.x...'], lead: 'square', leadVol: .08 },
       /* ゆうゆうのへや: 明るくのんびり、少しはねるポップ。F 長調 I-vi-IV-V、ベルの分散和音 */
       room: { bpm: 112, key: 65, minor: false, prog: [0, 5, 3, 4], sev: false, pad: true, swing: .58,
         kick: 'x.....x.x.......', snare: '....x.......x...', hat: 'x.x.x.x.x.x.x.x.',
@@ -6924,6 +8496,12 @@
         /* 制限時間のこり30秒は、曲を速く高くする */
         const hurry = dFoe && dFoe.limit && dFoe.left <= 30 && !dFoe.dying;
         return { name: 'drop', inten: dCombo >= 2 || dB2B || hurry ? 4 : 3, tempo: Math.min(1.45, 1 + (dLevel - 1) * .05) + (hurry ? .15 : 0), up: hurry ? 2 : 0, duck: ult ? .45 : 1 };
+      }
+      if (pickedGame === 'rensa' && renRun) {
+        if (renPaused) return null;
+        /* 制限時間のこり30秒は、曲を速く高くする(つみきと同じ) */
+        const hurry = renFoe && renFoe.limit && renFoe.left <= 30 && !renFoe.dying;
+        return { name: 'rensa', inten: (renMe && renMe.chain >= 2) || renHk.joy > 0 || hurry ? 4 : 3, tempo: Math.min(1.3, 1 + (renLevel - 1) * .04) + (hurry ? .15 : 0), up: hurry ? 2 : 0, duck: ult ? .45 : 1 };
       }
       if (pickedGame === 'memo') return { name: 'memo', inten: memoOn ? 2 : 1, duck: memoBusy ? .3 : 1 };   // お手本が鳴っているあいだは小さく
       if (pickedGame === 'slide') return { name: 'slide', inten: 3 };
