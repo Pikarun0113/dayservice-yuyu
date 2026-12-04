@@ -406,6 +406,62 @@
       cursor: pointer;
     }
     .card_close:focus-visible { outline: 3px solid #f5a623; outline-offset: 3px; }
+    /* 大画面ボタン。「一覧へもどる」の左どなり */
+    .card_full {
+      position: absolute; top: 16px; right: 136px;
+      padding: 7px 14px;
+      border: 2px solid var(--green); border-radius: 999px;
+      background: #fff; color: var(--deep);
+      font: 700 .78rem/1 'Noto Sans JP', sans-serif;
+      cursor: pointer;
+    }
+    .card_full:focus-visible { outline: 3px solid #f5a623; outline-offset: 3px; }
+    .game_stage .game_card:has(.card_full) h3 { padding-right: 210px; }
+
+    /* ---------- 大画面(おとあて・スライド・四つ葉さかせ) ----------
+       カードを画面いっぱいに広げ、説明文をかくして、あそぶところを大きくする */
+    #g_drop.is-big .card_full { display: none; }
+    .game_card.is-full {
+      position: fixed; inset: 0; z-index: 60; margin: 0; max-width: none; border-radius: 0;
+      justify-content: center; align-items: center; gap: 14px;
+      padding: max(56px, calc(env(safe-area-inset-top) + 48px)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+      background: linear-gradient(#dff0fa, #eef7e6); overflow: auto; overscroll-behavior: contain;
+    }
+    .game_card.is-full > :is(h3, p:not(.memo_status, .game_best), .card_close) { display: none; }
+    .game_card.is-full .card_full { position: fixed; top: max(12px, env(safe-area-inset-top)); right: max(12px, env(safe-area-inset-right)); left: auto; z-index: 2; padding: 10px 18px; font-size: .9rem; }
+    .game_card.is-full > * { flex-shrink: 0; }   /* 高さが足りないときは縮めずにスクロール */
+    .game_card.is-full .seg_row { justify-content: center; }
+    /* 大画面では上の「音」ボタンがかくれるので、「もどる」の左に音のボタンを出す */
+    .card_sound { display: none; }
+    .game_card.is-full .card_sound {
+      display: inline-block; position: fixed; z-index: 2;
+      top: max(12px, env(safe-area-inset-top)); right: calc(max(12px, env(safe-area-inset-right)) + 96px);
+      padding: 10px 18px;
+      border: 2px solid #cfe3c4; border-radius: 999px;
+      background: #fff; color: var(--deep);
+      font: 700 .9rem/1 'Noto Sans JP', sans-serif;
+      cursor: pointer;
+    }
+    :is(.game_card.is-full .card_sound, #g_drop .drop_exit[data-sound])[aria-pressed="true"] { border-color: var(--green); background: var(--green); color: #fff; }
+    .card_sound:focus-visible { outline: 3px solid #f5a623; outline-offset: 3px; }
+    .game_card.is-full .game_best { text-align: center; }
+    /* おとあて: ななめの正方形なので、対角線(1.41倍)が画面に入る大きさ */
+    #g_memo.is-full .memo_clover { width: min(58vw, calc((100vh - 280px) / 1.41)); height: auto; aspect-ratio: 1; min-width: 190px; margin: calc(min(58vw, calc((100vh - 280px) / 1.41)) * .22) 0; }
+    #g_memo.is-full .memo_clover::after { width: 9%; height: 9%; margin: -4.5%; }
+    #g_memo.is-full .memo_leaf span { font-size: 2rem; }
+    #g_memo.is-full .memo_status { font-size: 1.2rem !important; }
+    /* スライド・四つ葉さかせ: 正方形の盤面を、上下のボタンをよけた高さいっぱいに */
+    #g_slide.is-full .slide { width: min(92vw, calc(100vh - 250px)); min-width: 240px; }
+    #g_slide.is-full .tile b { font-size: 1.2rem; left: 8px; top: 6px; }
+    #g_bloom.is-full .bloom { width: min(92vw, calc(100vh - 220px)); min-width: 240px; gap: clamp(6px, 1.4vmin, 12px); }
+    :is(#g_slide, #g_bloom, #g_memo).is-full .memo_status { font-size: 1.1rem !important; margin: 0; }
+    /* 背が低い横長(スマホの横持ち): 盤面を左に高さいっぱい、ボタンや文字は右の列へ */
+    @media (orientation: landscape) and (max-height: 560px) {
+      .game_card.is-full { flex-flow: column wrap; align-content: center; column-gap: 28px; padding-top: max(16px, env(safe-area-inset-top)); }
+      #g_slide.is-full .slide, #g_bloom.is-full .bloom { order: -1; width: calc(100vh - 32px); min-width: 0; margin: 0; }
+      #g_memo.is-full .memo { flex-flow: column wrap; align-content: center; justify-content: center; column-gap: 40px; height: calc(100vh - 32px); }
+      #g_memo.is-full .memo_clover { width: calc((100vh - 40px) / 1.41); min-width: 0; margin: calc((100vh - 40px) * .145) 0; }
+    }
     .game_stage .game_card h3 { padding-right: 96px; }
     .game_grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; text-align: left; }
     .game_card {
@@ -681,9 +737,9 @@
     /* ---------- つみき 20×50 の大画面 ----------
        つみきのカードを画面いっぱいに広げる。親のパネルのぼかしがあると position: fixed が
        パネルの中に閉じこめられるので、大画面のあいだだけ外す */
-    html.drop-big, html.drop-big body { overflow: hidden; }
-    html.drop-big .hikaru_page { z-index: 65; }   /* 上のバーと下のナビ(z 20)より前へ。必殺技の画面(z 70)よりは後ろ */
-    html.drop-big .panel { backdrop-filter: none; -webkit-backdrop-filter: none; transform: none; filter: none; animation: none; }
+    html:is(.drop-big, .game-full), html:is(.drop-big, .game-full) body { overflow: hidden; }
+    html:is(.drop-big, .game-full) .hikaru_page { z-index: 65; }   /* 上のバーと下のナビ(z 20)より前へ。必殺技の画面(z 70)よりは後ろ */
+    html:is(.drop-big, .game-full) .panel { backdrop-filter: none; -webkit-backdrop-filter: none; transform: none; filter: none; animation: none; }
     #g_drop.is-big {
       position: fixed; inset: 0; z-index: 60; margin: 0; max-width: none; border-radius: 0;
       display: flex; flex-direction: column; gap: 4px;
@@ -770,7 +826,8 @@
       .drop_pad .seg { min-width: 38px; }
       .picker { scroll-margin-top: 112px; }
       .card_close { position: static; align-self: flex-end; margin-bottom: -6px; }
-      .game_stage .game_card h3 { padding-right: 0; }
+      .game_stage .game_card h3, .game_stage .game_card:has(.card_full) h3 { padding-right: 0; }
+      .card_full { top: 22px; left: 16px; right: auto; }
       .badge_grid { grid-template-columns: repeat(2, 1fr); }
       .game_hud div { padding: 5px 10px; font-size: .7rem; }
       .game_hud b { font-size: 1.1rem; }
@@ -876,6 +933,8 @@
         </div>
         <div class="game_card" id="g_memo" data-game="memo" role="region" aria-labelledby="h_memo" tabindex="-1" hidden>
           <button type="button" class="card_close" data-close>一覧へもどる</button>
+          <button type="button" class="card_full" data-full aria-pressed="false">大画面</button>
+          <button type="button" class="card_sound" data-sound aria-pressed="false">音 OFF</button>
           <h3 id="h_memo">おとあてクローバー</h3>
           <p>光った葉っぱの順番をおぼえて、同じ順に押そう。せいかいするたびに1つ長くなり、順番は毎回ちがいます。キーボードの 1〜4 でも押せます。</p>
           <div class="memo" id="memo">
@@ -900,6 +959,8 @@
         </div>
         <div class="game_card" id="g_slide" data-game="slide" role="region" aria-labelledby="h_slide" tabindex="-1" hidden>
           <button type="button" class="card_close" data-close>一覧へもどる</button>
+          <button type="button" class="card_full" data-full aria-pressed="false">大画面</button>
+          <button type="button" class="card_sound" data-sound aria-pressed="false">音 OFF</button>
           <h3 id="h_slide">ゆうゆうスライドパズル</h3>
           <p>バラバラになった絵を、空いたマスにタイルをすべらせて元に戻そう。同じ列ならまとめて動かせます。矢印キーでも動かせます。</p>
           <div class="seg_row">
@@ -918,6 +979,8 @@
         </div>
         <div class="game_card" id="g_bloom" data-game="bloom" role="region" aria-labelledby="h_bloom" tabindex="-1" hidden>
           <button type="button" class="card_close" data-close>一覧へもどる</button>
+          <button type="button" class="card_full" data-full aria-pressed="false">大画面</button>
+          <button type="button" class="card_sound" data-sound aria-pressed="false">音 OFF</button>
           <h3 id="h_bloom">四つ葉さかせ</h3>
           <p>マスを押すと、そのマスと上下左右のマスが「つぼみ」と「四つ葉」で入れかわります。ぜんぶ咲かせたらクリア。最少手数を目指そう。</p>
           <div class="bloom" id="bloom"></div>
@@ -930,12 +993,13 @@
         </div>
         <div class="game_card" id="g_drop" data-game="drop" role="region" aria-labelledby="h_drop" tabindex="-1" hidden>
           <button type="button" class="card_close" data-close>一覧へもどる</button>
+          <button type="button" class="card_full" data-full aria-pressed="false">大画面</button>
           <h3 id="h_drop">クローバーつみき</h3>
           <p>ブロックを動かしたり回したりして、横一列をうめると消えます。7種類のブロックが1つずつまざって順に出てきて、NEXT で6つ先まで見えます。HOLD には1つしまっておけます。列を消すと、ゆうゆうがおじゃま雲にクローバーを投げてこうげき。</p>
           <p>こうげきの強さは、1列 0、2列 1、3列 2、4列いっぺんの「クローバー」4。T のブロックを回してすき間にはめこむ「Tスピン」は、1列 2、2列 4、3列 6。クローバーと Tスピンを続けると「れんぞく」で +1、列を続けて消す「れんさ」は2回目から数えて最大 +5、盤面を空にする「ぜんけし」は +4。4列いっぺんに消すか、4れんさ以上(そのあとは2れんさごと)で、ひっさつわざが出ます。雲はときどき下から灰色の列を送ってきますが、とどく前に列を消せば打ち消せます。雲をやっつけるたびにレベルが上がって、落ちるのが速くなります。むずかしさは9だんかい。「退屈」は速くならず、雲もこうげきしません。</p>
           <p>最後の敵(ボス)をやっつけるとクリア。「普通」まではくろくもキングがボスで、「少し難しい」から1体ずつ強い敵がふえ、「極鬼ムズ」のボスはまーぴー、「神の領域」のボスはてっち。敵はときどき画面いっぱいの技を出してきます(きり、NEXTかくし、つみきが見えなくなる、3倍速など)。敵1体ごとに制限時間があり、0になると「じかんぎれ」。ぜんけし、4列消し、Tスピン、れんさ、とどめの一撃では、ゆうゆうのひっさつわざが出ます。クリアしたむずかしさには ★ がつきます。</p>
           <p>← → 移動、↑ か X 右回り、Z か Ctrl 左回り、C か Shift ホールド、↓ ゆっくり落とす、スペース 一気に落とす、P 一時停止。スマホは下のボタンで動かせます。</p>
-          <p>盤面は「10×20」と、横20・縦50の「20×50」から選べます。20×50 は画面いっぱいの大画面で遊び、下の「もどる」で一時停止してカードにもどります。20×50 は列が長いぶん、落ちる速さと敵1体ごとの制限時間を盤面に合わせて調整してあり、ベストとクリアの記録も 10×20 とは別です。</p>
+          <p>盤面は「10×20」と、横20・縦50の「20×50」から選べます。20×50 は画面いっぱいの大画面で遊び、下の「もどる」で一時停止してカードにもどります。10×20 も、上の「大画面」ボタンで画面いっぱいにできます。20×50 は列が長いぶん、落ちる速さと敵1体ごとの制限時間を盤面に合わせて調整してあり、ベストとクリアの記録も 10×20 とは別です。</p>
           <div class="seg_row drop_size" id="dropSize" role="group" aria-label="盤面の大きさ"><span>ばんめん</span><button type="button" class="seg" data-board="std">10×20</button><button type="button" class="seg" data-board="big">20×50 大画面</button></div>
           <div class="seg_row drop_diff" id="dropDiff" role="group" aria-label="むずかしさ"></div>
           <canvas class="drop_foe" id="dropFoe" width="320" height="112" aria-hidden="true"></canvas>
@@ -965,6 +1029,7 @@
             <button type="button" class="game_btn" id="dropStart">スタート</button>
             <button type="button" class="game_btn is-sub" id="dropPause" disabled>一時停止</button>
             <button type="button" class="game_btn is-sub drop_exit" id="dropExit">もどる</button>
+            <button type="button" class="game_btn is-sub drop_exit" data-sound aria-pressed="false">音 OFF</button>
           </div>
           </div>
         </div>
@@ -2202,6 +2267,8 @@
       const rb = $('raceSound');
       rb.textContent = b.textContent;
       rb.setAttribute('aria-pressed', String(soundOn));
+      /* 大画面のカードにある音のボタンも同じ表示に */
+      document.querySelectorAll('[data-sound]').forEach((sb) => { sb.textContent = b.textContent; sb.setAttribute('aria-pressed', String(soundOn)); });
     }
     function updatePadNote() {
       let n = 0;
@@ -5557,7 +5624,7 @@
       dropStartBtn.textContent = 'やりなおす';
       dropPauseBtn.disabled = false;
       dropPauseBtn.textContent = '一時停止';
-      dropBigView(dB.id === 'big');
+      dropBigView(dB.id === 'big' || dFull);
       dropCv.focus({ preventScroll: true });
       cancelAnimationFrame(dRaf);
       dLast = performance.now();
@@ -5568,7 +5635,7 @@
       dPaused = on;
       dropPauseBtn.textContent = on ? 'つづける' : '一時停止';
       dropStatus.textContent = on ? '一時停止中' : '';
-      if (!on) { if (dB.id === 'big') dropBigView(true); dLast = performance.now(); dropCv.focus({ preventScroll: true }); }
+      if (!on) { if (dB.id === 'big' || dFull) dropBigView(true); dLast = performance.now(); dropCv.focus({ preventScroll: true }); }
       dropDraw();
     }
     function dropTick(now) {
@@ -6516,7 +6583,7 @@
       DW = dB.w; DH = dB.h; DT = DH + HID;
     }
     /* 大画面: つみきのカードを画面いっぱいにする */
-    /* 大画面の並べ方: 盤面の幅(縦の 0.4 倍)+右の操作+左の敵の絵が横に入れば3列(is-side)。
+    /* 大画面の並べ方: 盤面の幅(20×50 は縦の 0.4 倍、10×20 は 0.5 倍)+右の操作+左の敵の絵が横に入れば3列(is-side)。
        ふつうは右に HOLD・NEXT とその下の操作(幅236)、すき間と余白で 324px、敵の絵に 200px ほしい。
        背が低いと操作が NEXT の下に入らないので NEXT の右にもう1列(is-low)。そのときは 452px と、敵の絵 140px */
     function dropBigLayout() {
@@ -6525,7 +6592,7 @@
       if (!card.classList.contains('is-big')) card.classList.remove('is-side', 'is-low');
       else {
         const W = innerWidth, H = innerHeight, low = H < 560;
-        side = W >= H * .4 + (low ? 452 + 140 : 324 + 200);
+        side = W >= H * DW / DH + (low ? 452 + 140 : 324 + 200);
         card.classList.toggle('is-low', low);
         card.classList.toggle('is-side', side);
       }
@@ -6542,8 +6609,11 @@
       dropDraw();
       if (!on) card.scrollIntoView({ block: 'start' });
     }
+    /* dFull: 10×20 でも大画面で遊ぶ(カードの「大画面」ボタン)。20×50 はいつも大画面 */
+    let dFull = false;
     $('dropExit').addEventListener('click', () => {
       if (dRun && !dPaused) dropPause(true);
+      dFull = false;
       dropBigView(false);
     });
     (function () {
@@ -6583,7 +6653,8 @@
       pickedGame = name;
       setCalmLeaves(name === 'drop');
       picks.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.game === name)));
-      gameCards.forEach((c) => { c.hidden = c.dataset.game !== name; });
+      gameCards.forEach((c) => { c.hidden = c.dataset.game !== name; if (c.hidden && c.classList.contains('is-full')) cardFull(c, false); });
+      if (name !== 'drop') { dFull = false; dropBigView(false); }
       $('pickerHint').hidden = !!name;
       if (!name) return;
       const card = $('g_' + name);
@@ -6591,6 +6662,24 @@
       card.scrollIntoView({ block: 'start', behavior: still ? 'auto' : 'smooth' });
     }
     picks.forEach((b) => b.addEventListener('click', () => gameShow(pickedGame === b.dataset.game ? null : b.dataset.game)));
+    /* 大画面: カードを画面いっぱいにする。つみきは自分の大画面(盤面・敵・操作の並べかえ)を使う */
+    function cardFull(card, on) {
+      card.classList.toggle('is-full', on);
+      document.documentElement.classList.toggle('game-full', on);
+      const b = card.querySelector('[data-full]');
+      b.textContent = on ? 'もどる' : '大画面';
+      b.setAttribute('aria-pressed', String(on));
+      if (!on) card.scrollIntoView({ block: 'start' });
+    }
+    document.querySelectorAll('[data-sound]').forEach((b) => b.addEventListener('click', () => soundBtn.click()));
+    gameCards.forEach((c) => {
+      const b = c.querySelector('[data-full]');
+      if (!b) return;
+      b.addEventListener('click', () => {
+        if (c.id === 'g_drop') { dFull = true; dropBigView(true); dropCv.focus({ preventScroll: true }); return; }
+        cardFull(c, !c.classList.contains('is-full'));
+      });
+    });
     gameCards.forEach((c) => c.querySelector('[data-close]').addEventListener('click', () => {
       const back = picks.find((b) => b.dataset.game === pickedGame);
       gameShow(null);
