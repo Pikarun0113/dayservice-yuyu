@@ -91,6 +91,9 @@
       padding: 112px 20px 150px;
       text-align: center;
     }
+    /* いまの相馬市の天気(気象庁)。へやの空とふりものに映している */
+    .wx_note { display: block; width: fit-content; margin: 8px auto -36px; padding: 5px 14px; border-radius: 999px; background: rgba(255,255,255,.72); color: var(--deep); font-size: .78rem; font-weight: 700; line-height: 1.4; }
+    .wx_note small { font-weight: 500; opacity: .75; }
     .room_en {
       margin-bottom: 12px;
       color: var(--deep);
@@ -1066,6 +1069,7 @@
       <span aria-hidden="true"><span class="ch" style="--i:0">🍀</span> <span class="ch" style="--i:1">ゆ</span><span class="ch" style="--i:2">う</span><span class="ch" style="--i:3">ゆ</span><span class="ch" style="--i:4">う</span><span class="ch" style="--i:5">の</span><span class="ch" style="--i:6">へ</span><span class="ch" style="--i:7">や</span></span>
     </h1>
     <p class="hikaru_subtitle">クリックして、ゆうゆうと遊ぼう！<br>引っぱって離すと、びよーんと戻るよ。</p>
+    <p class="wx_note" id="wxNote" hidden></p>
 
     <div id="hikaruStage" role="button" tabindex="0" aria-label="ゆうゆうをクリックして遊ぶ（Enterキーでも操作できます）">
       <div id="hikaruSpring">
@@ -1561,7 +1565,7 @@
     ================================================================ */
     const sky = $('sky');
     const SKY_SCALE = 0.5;               // 半分の解像度で描いて引き伸ばす(軽さ優先)
-    let gl = null, uRes, uTime, uMouse, uHyper, skyDirty = true;
+    let gl = null, uRes, uTime, uMouse, uHyper, uCloud, uDark, uSun, uFlash, uSnow, skyDirty = true;
     const VERT = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
     const FRAG = `
       #ifdef GL_FRAGMENT_PRECISION_HIGH
@@ -1570,6 +1574,7 @@
       precision mediump float;
       #endif
       uniform vec2 uRes; uniform float uTime; uniform vec2 uMouse; uniform float uHyper;
+      uniform float uCloud; uniform float uDark; uniform float uSun; uniform float uFlash; uniform float uSnow;   /* 天気: くもりの量、暗さ、太陽の見え方、かみなりの光 */
       float hash(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
       float noise(vec2 p){
         vec2 i=floor(p), f=fract(p); vec2 u=f*f*(3.-2.*f);
@@ -1587,24 +1592,29 @@
         vec2 sun=vec2(asp*.84+(uMouse.x-.5)*.10, .86+(uMouse.y-.5)*.06);
         float d=length(p-sun);
         float ang=atan(p.y-sun.y, p.x-sun.x);
-        col+=vec3(1.,.86,.45)*(.6*exp(-d*10.)+.16*exp(-d*2.8));
-        col+=vec3(1.,.92,.6)*.07*smoothstep(0.,1.,sin(ang*12.+uTime*.25))*exp(-d*1.6);
+        col=mix(col, vec3(.60,.65,.71), uDark*.8);
+        col+=vec3(1.,.86,.45)*(.6*exp(-d*10.)+.16*exp(-d*2.8))*uSun;
+        col+=vec3(1.,.92,.6)*.07*smoothstep(0.,1.,sin(ang*12.+uTime*.25))*exp(-d*1.6)*uSun;
         /* 雲: ノイズを2段に重ねて流す */
         vec2 q=p*vec2(1.5,3.)+vec2(uTime*.025,0.)+(uMouse-.5)*.12;
         float c=fbm(q+.6*fbm(q*.7+vec2(uTime*.012,0.)));
-        float cloud=smoothstep(.40,.64,c)*smoothstep(.18,.55,uv.y);
-        col=mix(col, vec3(1.), cloud*.9);
-        col-=vec3(.07,.06,.03)*smoothstep(.58,.82,c)*smoothstep(.18,.55,uv.y);
+        float cm=smoothstep(.18-uCloud*.18,.55-uCloud*.42,uv.y);
+        float cloud=smoothstep(.40-uCloud*.30,.64-uCloud*.22,c)*cm;
+        col=mix(col, mix(vec3(1.), vec3(.58,.62,.69), uDark), cloud*.9);
+        col-=vec3(.07,.06,.03)*(1.+uDark*2.)*smoothstep(.58-uCloud*.2,.82-uCloud*.2,c)*cm;
         /* 丘 */
         float h1=.17+.035*sin(p.x*2.7+1.)+.018*sin(p.x*7.3+.5);
         float h2=.09+.03*sin(p.x*2.1+3.)+.012*sin(p.x*11.+uTime*.2);
         float e=1.5/uRes.y;
         col=mix(col, vec3(.58,.82,.38), smoothstep(h1+e,h1-e,uv.y));
         col=mix(col, vec3(.42,.70,.25), smoothstep(h2+e,h2-e,uv.y));
+        col=mix(col, vec3(.92,.95,.98), uSnow*.75*smoothstep(h1+e,h1-e,uv.y));   /* 雪: 丘が白くなる */
         /* ハイパーモード: 虹色 */
         vec3 rb=rainbow(fract(uv.x*.6+uv.y*.4-uTime*.2));
         col=mix(col, col*.45+rb*.65, uHyper*.6);
         col*=1.-.18*length(uv-.5);
+        col*=1.-.22*uDark;
+        col+=vec3(.75,.82,1.)*uFlash*.6;
         gl_FragColor=vec4(col,1.);
       }`;
     try {
@@ -1630,6 +1640,11 @@
         uTime = gl.getUniformLocation(prog, 'uTime');
         uMouse = gl.getUniformLocation(prog, 'uMouse');
         uHyper = gl.getUniformLocation(prog, 'uHyper');
+        uCloud = gl.getUniformLocation(prog, 'uCloud');
+        uDark = gl.getUniformLocation(prog, 'uDark');
+        uSun = gl.getUniformLocation(prog, 'uSun');
+        uFlash = gl.getUniformLocation(prog, 'uFlash');
+        uSnow = gl.getUniformLocation(prog, 'uSnow');
       }
     } catch (e) { gl = null; }
     if (!gl) sky.style.display = 'none';
@@ -13471,6 +13486,142 @@
     renderTech();
 
     /* ================================================================
+       天気: 相馬市のいまの天気(気象庁)を、空とふりものに映す
+       予報(福島県の浜通り)で今日の天気の種類を、アメダス(相馬)でいまの雨・日ざし・気温を見て決める。
+       10分ごとに読みなおす。読めないときは、ふだんの晴れの空のまま。
+       URL に ?wx=clear / partly / cloudy / rain / snow / thunder をつけると、その天気で見られる
+    ================================================================ */
+    const WX_SPOT = { name: '相馬市', area: '070030', amedas: '36151', lat: 37.8, lon: 140.92 };
+    const WX_NAME = { clear: '晴れ', partly: '晴れ時々くもり', cloudy: 'くもり', rain: '雨', snow: '雪', thunder: '雷雨' };
+    /* 目標(wx)に向かって、見た目(wxNow)がゆっくり近づく */
+    const wx = { kind: 'clear', cloud: 0, dark: 0, sun: 1, rain: 0, snow: 0, thunder: false };
+    const wxNow = { cloud: 0, dark: 0, sun: 1, rain: 0, snow: 0, flash: 0 };
+    let wxDrops = [], wxFlashIn = 6, wxFlash2 = 0, wxHave = false;
+    const wxNote = $('wxNote');
+    /* 太陽の高さ(度)。日ざしの観測が「ない」のが夜なのか曇りなのかを分ける */
+    function wxSunElev(date) {
+      const rad = Math.PI / 180, n = date.getTime() / 86400000 + 2440587.5 - 2451545;
+      const L = (280.46 + 0.9856474 * n) % 360, g = ((357.528 + 0.9856003 * n) % 360) * rad;
+      const lam = (L + 1.915 * Math.sin(g) + 0.02 * Math.sin(2 * g)) * rad, eps = 23.439 * rad;
+      const dec = Math.asin(Math.sin(eps) * Math.sin(lam)), ra = Math.atan2(Math.cos(eps) * Math.sin(lam), Math.cos(lam));
+      const lst = (((18.697374558 + 24.06570982441908 * n) % 24) * 15 + WX_SPOT.lon) * rad, ha = lst - ra, la = WX_SPOT.lat * rad;
+      return Math.asin(Math.sin(la) * Math.sin(dec) + Math.cos(la) * Math.cos(dec) * Math.cos(ha)) / rad;
+    }
+    /* code: 予報の天気コード(100番台は晴れ、200くもり、300雨、400雪) / text: 予報の文 / obs: アメダスのいまの値 */
+    function wxDecide(code, text, obs) {
+      const cls = Math.floor(code / 100), up = wxSunElev(new Date()) > 8;
+      let kind, amt = .5;
+      const precip = obs && obs.p10 != null ? obs.p10 * 6 : obs && obs.p1h != null ? obs.p1h : 0;
+      if (obs && precip > 0) {
+        kind = (obs.temp != null ? obs.temp <= 1.5 : cls === 4) ? 'snow' : 'rain';
+        amt = clamp(.3 + precip / 10, .3, 1);
+      } else if (obs && up && (obs.sun10m != null || obs.sun1h != null)) {
+        const f = obs.sun10m != null ? obs.sun10m / 10 : obs.sun1h;
+        kind = f > .7 ? 'clear' : f > .25 ? 'partly' : 'cloudy';
+      } else if (cls === 1) kind = 'clear';
+      else if (obs) kind = 'cloudy';   // 夜や日の出入りの前後で、雨がふっていないときは予報の晴れ以外をくもりに
+      else kind = cls === 3 ? 'rain' : cls === 4 ? 'snow' : cls === 2 ? 'cloudy' : 'clear';
+      const th = /雷/.test(text || '') && (kind === 'rain' || (kind === 'cloudy' && cls >= 3));
+      return { kind, amt, thunder: th };
+    }
+    function wxSet(kind, amt, thunder, temp, test) {
+      const T = {
+        clear:  { cloud: 0,   dark: 0,   sun: 1 },
+        partly: { cloud: .35, dark: .08, sun: .75 },
+        cloudy: { cloud: .8,  dark: .38, sun: .12 },
+        rain:   { cloud: 1,   dark: .6,  sun: 0 },
+        snow:   { cloud: 1,   dark: .36, sun: 0 },
+      }[kind];
+      wx.kind = kind; wx.cloud = T.cloud; wx.dark = T.dark + (kind === 'rain' ? amt * .12 : 0) + (thunder ? .14 : 0); wx.sun = T.sun;
+      wx.rain = kind === 'rain' ? amt : 0; wx.snow = kind === 'snow' ? amt : 0; wx.thunder = !!thunder;
+      if (still || !wxHave) { Object.assign(wxNow, { cloud: wx.cloud, dark: wx.dark, sun: wx.sun, rain: wx.rain, snow: wx.snow }); }
+      wxHave = true; skyDirty = true;
+      const nm = thunder ? WX_NAME.thunder : WX_NAME[kind];
+      wxNote.hidden = false;
+      wxNote.textContent = '';
+      wxNote.append(`いまの${WX_SPOT.name}は ${nm}${temp != null ? `・${Math.round(temp)}℃` : ''} `);
+      const sm = document.createElement('small'); sm.textContent = test ? '(テスト表示)' : '(出典: 気象庁)';
+      wxNote.append(sm);
+    }
+    async function wxFetch() {
+      const J = (u) => fetch(u, { cache: 'no-store' }).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); });
+      let code = 100, text = '', obs = null, any = false;
+      try {
+        const fc = await J('https://www.jma.go.jp/bosai/forecast/data/forecast/070000.json');
+        const a = fc[0].timeSeries[0].areas.find((x) => x.area.code === WX_SPOT.area);
+        code = +a.weatherCodes[0]; text = a.weathers[0] || ''; any = true;
+      } catch (e) {}
+      try {
+        const lt = (await (await fetch('https://www.jma.go.jp/bosai/amedas/data/latest_time.txt', { cache: 'no-store' })).text()).trim();
+        const day = lt.slice(0, 10).replace(/-/g, ''), hh = +lt.slice(11, 13);
+        let js = null;
+        for (const h of [hh - (hh % 3), hh - (hh % 3) - 3]) {
+          if (h < 0) continue;
+          try { js = await J(`https://www.jma.go.jp/bosai/amedas/data/point/${WX_SPOT.amedas}/${day}_${String(h).padStart(2, '0')}.json`); break; } catch (e) {}
+        }
+        if (js) {
+          const keys = Object.keys(js).sort(), r = js[keys[keys.length - 1]];
+          const g = (k) => (r[k] && typeof r[k][0] === 'number' ? r[k][0] : null);
+          obs = { temp: g('temp'), p10: g('precipitation10m'), p1h: g('precipitation1h'), sun10m: g('sun10m'), sun1h: g('sun1h') };
+          any = true;
+        }
+      } catch (e) {}
+      if (!any) return;
+      const d = wxDecide(code, text, obs);
+      wxSet(d.kind, d.amt, d.thunder, obs ? obs.temp : null, false);
+    }
+    const wxTest = new URLSearchParams(location.search).get('wx');
+    if (wxTest && WX_NAME[wxTest]) wxSet(wxTest === 'thunder' ? 'rain' : wxTest, .7, wxTest === 'thunder', null, true);
+    else { wxFetch(); setInterval(wxFetch, 600000); }
+
+    function wxStep(dt) {
+      const k = Math.min(1, dt * (still ? 20 : .7));
+      let moving = false;
+      for (const n of ['cloud', 'dark', 'sun', 'rain', 'snow']) {
+        const d = wx[n] - wxNow[n];
+        if (Math.abs(d) > .002) { wxNow[n] += d * k; moving = true; }
+      }
+      /* かみなり: 光って、すこしおくれて音(音ON のとき)。動きをへらす設定のときは光らせない */
+      if (wx.thunder && !still) {
+        wxFlashIn -= dt;
+        if (wxFlashIn <= 0) {
+          wxFlashIn = 7 + Math.random() * 9; wxNow.flash = 1; wxFlash2 = .14;
+          if (soundOn) setTimeout(thunderSound, 500 + Math.random() * 1100);
+        }
+        if (wxFlash2 > 0) { wxFlash2 -= dt; if (wxFlash2 <= 0) wxNow.flash = .8; }
+      }
+      if (wxNow.flash > 0) { wxNow.flash = Math.max(0, wxNow.flash - dt * 3.2); moving = true; }
+      if (moving) skyDirty = true;
+      if (still) return;
+      /* 雨つぶ・雪つぶ */
+      const nR = Math.round(wxNow.rain * W / 5), nS = Math.round(wxNow.snow * W / 8);
+      while (wxDrops.length < nR + nS) {
+        const snow = wxDrops.filter((q) => q.s).length < nS && (wxDrops.length >= nR || Math.random() < .5);
+        wxDrops.push(snow ? { s: 1, x: Math.random() * W, y: Math.random() * H, v: 40 + Math.random() * 60, r: 1.4 + Math.random() * 2.6, ph: Math.random() * 6.28 }
+          : { s: 0, x: Math.random() * W, y: Math.random() * H, v: 900 + Math.random() * 450, l: 14 + Math.random() * 14 });
+      }
+      let nr = 0, ns = 0;
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      ctx.lineCap = 'round';
+      for (let i = wxDrops.length - 1; i >= 0; i--) {
+        const q = wxDrops[i];
+        if (q.s ? ++ns > nS : ++nr > nR) { wxDrops.splice(i, 1); continue; }
+        if (q.s) {
+          q.y += q.v * dt; q.x += Math.sin(q.ph + q.y * .012) * 22 * dt;
+          if (q.y > H + 6) { q.y = -6; q.x = Math.random() * W; }
+          ctx.globalAlpha = .85; ctx.fillStyle = '#fff';
+          ctx.beginPath(); ctx.arc(q.x, q.y, q.r, 0, 6.2832); ctx.fill();
+        } else {
+          q.y += q.v * dt; q.x -= q.v * .16 * dt;
+          if (q.y > H + 30) { q.y = -30; q.x = Math.random() * (W + 200); }
+          ctx.globalAlpha = .65; ctx.strokeStyle = '#b4d2ee'; ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.moveTo(q.x, q.y); ctx.lineTo(q.x + q.l * .16, q.y - q.l); ctx.stroke();
+        }
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    /* ================================================================
        メインループ
     ================================================================ */
     function onResize() { W = innerWidth; H = innerHeight; sizeSky(); sizeFx(); }
@@ -13497,6 +13648,7 @@
       tiltStep();
       step(dt);
       draw();
+      wxStep(dt);
 
       if (gl && (!still || skyDirty)) {
         if (ptr.x > -9000) { mx += (ptr.x / W - mx) * .04; my += ((1 - ptr.y / H) - my) * .04; }
@@ -13504,6 +13656,7 @@
         gl.uniform1f(uTime, tSky);
         gl.uniform2f(uMouse, mx, my);
         gl.uniform1f(uHyper, hyper);
+        gl.uniform1f(uCloud, wxNow.cloud); gl.uniform1f(uDark, wxNow.dark); gl.uniform1f(uSun, wxNow.sun); gl.uniform1f(uFlash, wxNow.flash); gl.uniform1f(uSnow, wxNow.snow);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
         skyDirty = false;
       }
