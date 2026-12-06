@@ -1227,7 +1227,7 @@
           <p>ブロックを動かしたり回したりして、横一列をうめると消えます。7種類のブロックが1つずつまざって順に出てきて、NEXT で6つ先まで見えます。HOLD には1つしまっておけます。CPU 対戦で、右の盤面では敵(CPU)が同じルールでつみきをしています。列を消すと、ゆうゆうがクローバーを投げて、敵の盤面に灰色の列を送ります。</p>
           <p>こうげきの強さは、1列 0、2列 1、3列 2、4列いっぺんの「クローバー」4。T のブロックを回してすき間にはめこむ「Tスピン」は、1列 2、2列 4、3列 6。クローバーと Tスピンを続けると「れんぞく」で +1、列を続けて消す「れんさ」は2回目から数えて最大 +5、盤面を空にする「ぜんけし」は +4。4列いっぺんに消すか、4れんさ以上(そのあとは2れんさごと)で、ひっさつわざが出ます。敵も列を消すと灰色の列を送ってきますが、とどく前に列を消せば打ち消せます。敵の盤面がいちばん上までうまるとやっつけたことになり、そのたびにレベルが上がって、落ちるのが速くなります。むずかしさは9だんかい。「退屈」は速くならず、敵もこうげきしません。「退屈」「めちゃ簡単」「簡単」は、1列消しでも敵に1列送れます。</p>
           <p>最後の敵(ボス)をやっつけるとクリア。「普通」まではくろくもキングがボスで、「少し難しい」からは、なかまが「めちゃ激おこってるめちゃ怖い」すがたで敵になって出てきます。ボスは、少し難しいがちーたん、ちゃんと難しいがまりこさん、超激ムズがおじいさん、極鬼ムズがまーぴー、神の領域がてっち。あとの敵ほど、考えるのも手を動かすのも速くなります。敵はときどき画面いっぱいの技を出してきます(きり、NEXTかくし、つみきが見えなくなる、3倍速など)。敵1体ごとに制限時間があり、0になると「じかんぎれ」。ぜんけし、4列消し、Tスピン、れんさ、とどめの一撃では、ゆうゆうのひっさつわざが出ます。クリアしたむずかしさには ★ がつきます。</p>
-          <p>ブロックの1マスが、ときどき(30個に1個くらい)金色の四つ葉になります。四つ葉のある列を消すと「よつばルーレット」が回り、全消し、灰色のところだけ全部消し、敵をこおらせる(10秒)、大ダメージ、追加2列消し、敵を一撃でたおす、のどれかが当たります。四つ葉が出るのはゆうゆうの盤面だけです。盤面のいちばん高いところが 80% 以上までつみあがったピンチのときは、出てくるブロックぜんぶに四つ葉がつきます(80% 未満にもどると30個に1個にもどります)。</p>
+          <p>ブロックの1マスが、ときどき(30個に1個くらい)金色の四つ葉になります。四つ葉のある列を消すと「よつばルーレット」が回り、全消し、灰色のところだけ全部消し、敵をこおらせる(10秒)、大ダメージ、追加2列消し、敵を一撃でたおす、のどれかが当たります。四つ葉が出るのはゆうゆうの盤面だけです。盤面のいちばん高いところが 80% 以上までつみあがったピンチのときは、出てくるブロックぜんぶに四つ葉がつきます(80% 未満にもどると30個に1個にもどります)。さらに、赤い「丸に斜線」のマス(ストックブロック。15個に1個くらい)がある列を消すと、ストックが1つふえます(いくつでもためられます)。ピンチのあいだは、敵がこうげきしてくる(灰色の列を送る、技を出す)たびにストックを1つ使って、そのこうげきをふせぎます。ストックがなければふせげません。</p>
           <p>4列消し以上、3れんさ以上、Tスピン、みっちりのときは、まーぴー・てっち・ちーたん・まりこさん・おじいさんが追撃する「なかよしアタック」が出ます(1人につき +2)。3れんさで1人、5れんさで3人、7れんさ以上で全員です。敵のこうげきを受けてすぐ(「退屈」は3秒いない、「神の領域」は0.5秒いない)に列を消して打ち消すと「ジャストガード」になって、打ち消した列の2倍を敵に返します。ジャストガードできる間は、左はしの赤い帯が金色に光ります。</p>
           <p>← → 移動、↑ か X 右回り、Z か Ctrl 左回り、C か Shift ホールド、↓ ゆっくり落とす、スペース 一気に落とす、P 一時停止。スマホは下のボタンで動かせます。</p>
           <p>盤面は「10×20」と、横20・縦50の「20×50」から選べます。20×50 は画面いっぱいの大画面で遊び、下の「もどる」で一時停止してカードにもどります。10×20 も、上の「大画面」ボタンで画面いっぱいにできます。20×50 は列が長いぶん、落ちる速さと敵1体ごとの制限時間を盤面に合わせて調整してあり、ベストとクリアの記録も 10×20 とは別です。</p>
@@ -1245,6 +1245,7 @@
             <div>SCORE<b id="dropScore">0</b></div>
             <div>LINES<b id="dropLines">0</b></div>
             <div>LEVEL<b id="dropLevel">1</b></div>
+            <div>STOCK<b id="dropStock">0</b></div>
           </div>
           <div class="drop_pad" id="dropPad">
             <button type="button" class="seg" tabindex="-1" data-act="hold" aria-label="ホールド">H</button>
@@ -2216,10 +2217,10 @@
       "くろくもキングをたおした！ クリア！": "2d1ad6cd6a",
       "くろくもキングをたおした！ 速さがあがるよ": "ffe998e834",
       "くろくもキングの盤面が高くなった！ 技を出してくるぞ": "6879bef5bf",
-      "激おこちーたんがあらわれた！": "4d4112cbd9",
-      "激おこちーたんをたおした！ クリア！": "bf200fd1f3",
-      "激おこちーたんをたおした！ 速さがあがるよ": "f7e9f36bbc",
-      "激おこちーたんの盤面が高くなった！ 技を出してくるぞ": "0ee4f6e256",
+      "激おこちーたんがあらわれた！": "acdfef9504",
+      "激おこちーたんをたおした！ クリア！": "b5e2cf6454",
+      "激おこちーたんをたおした！ 速さがあがるよ": "22141fb0d5",
+      "激おこちーたんの盤面が高くなった！ 技を出してくるぞ": "54f91df8c2",
       "激おこまりこさんがあらわれた！": "53c81747d8",
       "激おこまりこさんをたおした！ クリア！": "6c059743c7",
       "激おこまりこさんをたおした！ 速さがあがるよ": "9794f558d3",
@@ -2237,7 +2238,7 @@
       "激おこてっちをたおした！ 速さがあがるよ": "162aa2e203",
       "激おこてっちの盤面が高くなった！ 技を出してくるぞ": "225585eab5"
     };
-    const YUYU_FIGHT = ["5dcb31697c", "32119ac758", "ac1e1211d7", "b45022fb6b", "27cd7198ee", "cb727d0047", "f74dedd89f", "88f854900c", "b55bca23dc", "f29fcd619f", "d87543e348", "378837f4c6", "cac072e547", "19b7e57419", "672a82c6f8", "c914b610be", "8d42701643", "438cba3323", "02bd594b1c", "e64cddca81", "afe3f0857a", "fbd4bff103", "a8275e149a", "eedc862de4", "1a1fd6071a", "1e7e2cdbf2", "e6f739c929", "5b84496143", "2a1e3a098e", "7c85a29c76", "7d60a7adee", "70965238f9", "2d1ad6cd6a", "ffe998e834", "6879bef5bf", "4d4112cbd9", "bf200fd1f3", "f7e9f36bbc", "0ee4f6e256", "53c81747d8", "6c059743c7", "9794f558d3", "ead5d1fa50", "bfbf4fdc3c", "d7d4a8f576", "f801d16352", "61fd0b2ef2", "eac24ebb14", "52d3ef3076", "1f83af7ace", "2102636137", "2f8d7ce118", "1170e5ffed", "162aa2e203", "225585eab5"];
+    const YUYU_FIGHT = ["5dcb31697c", "32119ac758", "ac1e1211d7", "b45022fb6b", "27cd7198ee", "cb727d0047", "f74dedd89f", "88f854900c", "b55bca23dc", "f29fcd619f", "d87543e348", "378837f4c6", "cac072e547", "19b7e57419", "672a82c6f8", "c914b610be", "8d42701643", "438cba3323", "02bd594b1c", "e64cddca81", "afe3f0857a", "fbd4bff103", "a8275e149a", "eedc862de4", "1a1fd6071a", "1e7e2cdbf2", "e6f739c929", "5b84496143", "2a1e3a098e", "7c85a29c76", "7d60a7adee", "70965238f9", "2d1ad6cd6a", "ffe998e834", "6879bef5bf", "acdfef9504", "b5e2cf6454", "22141fb0d5", "54f91df8c2", "53c81747d8", "6c059743c7", "9794f558d3", "ead5d1fa50", "bfbf4fdc3c", "d7d4a8f576", "f801d16352", "61fd0b2ef2", "eac24ebb14", "52d3ef3076", "1f83af7ace", "2102636137", "2f8d7ce118", "1170e5ffed", "162aa2e203", "225585eab5"];
     let yuyuClip = null, yuyuPre = false;
     function yuyuPreload() {
       if (yuyuPre) return;
@@ -2276,7 +2277,9 @@
     function speakTTS(t, v) {
       if (!('speechSynthesis' in window)) return;
       speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(t);
+      /* 声の合成では「ちーたん」の「ちー」がみじかく切れて「ちたん」に聞こえるので、「ちいー」と書いて長くのばす
+         (画面の文字はそのまま。録音のクリップは、作るときに読みを「、ちーたん」にしてある) */
+      const u = new SpeechSynthesisUtterance(t.replace(/ちーたん/g, 'ちいーたん'));
       const vc = v && v.g ? voiceBy(v.g, v.n) : jaVoice;
       u.lang = 'ja-JP'; if (vc) u.voice = vc;
       u.pitch = v ? v.pitch : 1.4; u.rate = v ? v.rate : 1.1; u.volume = .9;
@@ -6130,7 +6133,7 @@
       if (speak) say(txt);
     }
     function liveClear() { dLive.forEach((l) => clearTimeout(l.tm)); dLive = []; liveDraw(); }
-    let db = null, dp = null, dQueue = [], dBag = [], dBagN = 0, dHold = -1, dHoldClov = false, dHoldUsed = false;
+    let db = null, dp = null, dQueue = [], dBag = [], dBagN = 0, dHold = -1, dHoldClov = false, dHoldMys = false, dHoldUsed = false;
     let dScore = 0, dLines = 0, dLevel = 1;
     let dRun = false, dPaused = false, dOver = false, dAcc = 0, dLast = 0, dRaf = 0;
     let dCombo = -1, dB2B = false, dIncoming = 0, dGarb = [], dGarbT = [], dJust = 0, dFoe = null, dFx = [], dShake = 0;
@@ -6169,6 +6172,21 @@
       let y = 0;
       while (y < DT && !db[y].some(Boolean)) y++;
       return DT - y;   // いちばん高いブロックの高さ(いちばん下の段 = 1)。見える段は DH 段
+    }
+    const dropDanger = () => !!db && dropStackH() >= DH * CLOV_DANGER;
+    let dDanger = false;
+    /* ストック: 「ストックブロック」(丸に斜線。四つ葉の2倍、15個に1個)のマスがある列を消すと +1。
+       ピンチ(80% 以上)のとき、敵がこうげき(灰色の列を送る・技)するたびに 1 つ使って、そのこうげきをふせぐ */
+    const MYS_RATE = CLOV_RATE * 2;   // 四つ葉(ふだんは 1/30)の2倍。四つ葉はピンチのとき全ブロックにつくので、体感はもっと差が出る
+    let dStock = 0;
+    function stockHud() { const e = $('dropStock'); if (e) e.textContent = dStock; }
+    function stockGuard(what) {
+      if (!dropDanger() || dStock <= 0) return false;
+      dStock--; stockHud();
+      live(`ストックで ${what} をふせいだ！ (のこり${dStock})`, 'ok');
+      dropText('ストックでガード！', '#7a4fd0');
+      [7, 14, 19, 26].forEach((m, i) => note(m, i * .05, .2, 'triangle', .3));
+      return true;
     }
     const CLOV_OUT = [
       { id: 'all', name: '全消し！', yomi: 'ぜんけし', desc: '盤面がぜんぶ消えた！' },
@@ -6255,10 +6273,16 @@
       return HID - br;
     }
     /* k を渡すとホールドから出す。渡さなければ NEXT の先頭 */
-    function dropSpawn(k, clov) {
+    function dropSpawn(k, clov, mys) {
       if (k == null) { k = dQueue.shift(); dropRefill(); }
       let m = DROP_SHAPES[k];
-      if (clov === undefined) clov = dropStackH() >= DH * CLOV_DANGER || Math.random() < CLOV_RATE;
+      const dg = dropDanger();
+      if (dg !== dDanger) {
+        dDanger = dg;
+        if (dRun) live(dg ? `ピンチ！ 四つ葉がぜんぶのブロックにつくよ。${dStock ? `敵のこうげきはストック(${dStock})でふせげる` : 'ストックがないので、敵のこうげきはふせげない'}` : 'ピンチをぬけた！ 四つ葉は30個に1個にもどったよ', dg ? 'ok' : '');
+      }
+      if (clov === undefined) clov = dg || Math.random() < CLOV_RATE;
+      if (mys === undefined) mys = Math.random() < MYS_RATE;
       if (clov) {   // 四つ葉のマスを1つ。形をコピーして、そのマスだけ 2 にする(回しても 2 のまま)
         m = m.map((row) => row.slice());
         const cells = [];
@@ -6266,7 +6290,13 @@
         const [cr, cc] = cells[(Math.random() * cells.length) | 0];
         m[cr][cc] = 2;
       }
-      dp = { k, m, clov: !!clov, x: ((DW - m.length) / 2) | 0, y: dropSpawnY(m, k), r: 0, low: 0, lockT: 0, resets: 0, last: '', kick: 0 };
+      if (mys) {   // はてなブロックのマスを1つ(四つ葉のマスとはべつのマス)。そのマスだけ 3
+        m = m.map((row) => row.slice());
+        const cells = [];
+        m.forEach((row, r) => row.forEach((v, c) => { if (v === 1) cells.push([r, c]); }));
+        if (cells.length) { const [mr, mc] = cells[(Math.random() * cells.length) | 0]; m[mr][mc] = 3; } else mys = false;
+      }
+      dp = { k, m, clov: !!clov, mys: !!mys, x: ((DW - m.length) / 2) | 0, y: dropSpawnY(m, k), r: 0, low: 0, lockT: 0, resets: 0, last: '', kick: 0 };
       if (dropHit(dp.m, dp.x, dp.y)) { dropEnd(); return; }   // 出てくる場所がふさがっていたらおしまい
       if (!dropHit(dp.m, dp.x, dp.y + 1)) dp.y++;              // 出たらすぐ1段下りる
       dp.low = dp.y;
@@ -6309,9 +6339,9 @@
     function dropHoldAct() {
       if (dHoldUsed) return;
       dHoldUsed = true;
-      const k = dp.k, h = dHold, hc = dHoldClov;
-      dHold = k; dHoldClov = dp.clov;
-      dropSpawn(h >= 0 ? h : undefined, h >= 0 ? hc : undefined);
+      const k = dp.k, h = dHold, hc = dHoldClov, hm = dHoldMys;
+      dHold = k; dHoldClov = dp.clov; dHoldMys = dp.mys;
+      dropSpawn(h >= 0 ? h : undefined, h >= 0 ? hc : undefined, h >= 0 ? hm : undefined);
       note(12, 0, .06, 'sine', .2); note(16, .05, .08, 'sine', .2);
     }
     /* Tスピン: 最後の操作が回転で、Tの中心のななめ4か所のうち3か所以上がうまっている。
@@ -6333,15 +6363,15 @@
       for (let r = 0; r < dp.m.length; r++) for (let c = 0; c < dp.m.length; c++) {
         if (!dp.m[r][c]) continue;
         if (dp.y + r < 0) continue;
-        db[dp.y + r][dp.x + c] = dp.k + 1 + (dp.m[r][c] === 2 ? 100 : 0);   // 100 を足したマスが四つ葉
+        db[dp.y + r][dp.x + c] = dp.k + 1 + (dp.m[r][c] === 2 ? 100 : dp.m[r][c] === 3 ? 200 : 0);   // 100 を足したマスが四つ葉、200 を足したマスがはてなブロック
         if (dp.y + r >= HID) above = false;
       }
       if (above) { dropEnd(); return; }   // 見える盤面より上だけで固まったらおしまい
       const full = [];
       for (let y = 0; y < DT; y++) if (db[y].every((v) => v)) full.push(y);
       const n = full.length, lvl = dLevel;
-      let clovHit = 0;   // 消える列にある四つ葉のマスの数
-      for (const y of full) for (const v of db[y]) if (v >= 100) clovHit++;
+      let clovHit = 0, mysHit = 0;   // 消える列にある四つ葉・はてなブロックのマスの数
+      for (const y of full) for (const v of db[y]) { if (v >= 200) mysHit++; else if (v >= 100) clovHit++; }
       const hard = n >= 4 || (spin > 0 && n > 0);   // 「れんぞく」になる消し方
       const b2b = hard && dB2B;
       /* 点数 */
@@ -6452,6 +6482,13 @@
       /* 演出は、一瞬(ヒットストップ)とめてから出す。四つ葉の列を消したときは、そのあとにルーレットが回る */
       const fires = [];
       if (ultReq) fires.push(() => ultFire(ultReq.kind, ultReq.sub, ultReq.lv, ultReq.opt));
+      if (mysHit) {
+        const add = mysHit;   // ストックに上限はない
+        dStock += add; stockHud();
+        dropText(`ストック +${add}`, '#d6264a');
+        live(`ストックブロックを消した！ ストックが${dStock}になった。ピンチのとき敵のこうげきを${dStock}回ふせげる`, 'ok');
+        [12, 19, 24].forEach((m, i) => note(m, i * .06, .2, 'sine', .3));
+      }
       for (let i = 0; i < clovHit; i++) fires.push(cloverRoulette);
       dropFx(n, spin, fires);
       dFinish = false;
@@ -6696,7 +6733,7 @@
         if (f.left <= 0) { f.left = 0; dropEnd('time'); return; }
       }
       if (f.freeze > 0) { f.freeze = Math.max(0, f.freeze - s); return; }   // こおっているあいだは、敵は何もしない(制限時間は進む)
-      if (f.spPend) { f.spPend = false; foeSpecial(f); return; }
+      if (f.spPend) { f.spPend = false; if (!stockGuard('技')) foeSpecial(f); return; }
       cpuStep(dt);
     }
 
@@ -6867,7 +6904,7 @@
         atk -= cancel; c.inc -= cancel;
         while (cancel > 0 && c.garb.length) { const d = Math.min(cancel, c.garb[0]); c.garb[0] -= d; cancel -= d; if (!c.garb[0]) c.garb.shift(); }
         atk = Math.max(0, atk + dD.rows);
-        if (atk > 0 && dD.every) cpuAttack(atk, cpuWhy(n, c.combo, pc), told);
+        if (atk > 0 && dD.every && !stockGuard(`灰色${atk}列のこうげき`)) cpuAttack(atk, cpuWhy(n, c.combo, pc), told);
       } else {
         c.combo = -1;
         if (c.inc) { cpuGarbage(c); if (c.dead) return; }
@@ -7029,9 +7066,9 @@
       db = Array.from({ length: DT }, () => Array(DW).fill(0));
       dD = DROP_DIFFS[dDiff];
       dScore = 0; dLines = 0; dLevel = dD.start; dAcc = 0;
-      dCombo = -1; dB2B = false; garbClear(); dFx = []; dShake = 0;
+      dCombo = -1; dB2B = false; garbClear(); dFx = []; dShake = 0; dDanger = false;
       dDeb = { fog: 0, hide: 0, blind: 0, fast: 0 }; dFinish = false; dPlayT = 0; dEndWhy = '';
-      dQueue = []; dBag = []; dBagN = (Math.random() * 8) | 0; dHold = -1; dHoldClov = false; dHoldUsed = false; dStop = 0; dPend = null; dJust = 0;
+      dQueue = []; dBag = []; dBagN = (Math.random() * 8) | 0; dHold = -1; dHoldClov = false; dHoldMys = false; dHoldUsed = false; dStock = 0; stockHud(); dStop = 0; dPend = null; dJust = 0;
       dHk = { hurt: 0, throw: 0, joy: 0 };
       dFoe = foeMake(0);
       cpu = cpuNew();
@@ -7128,6 +7165,20 @@
       x.strokeStyle = 'rgba(235,170,0,.95)'; x.lineWidth = 2;
       x.strokeRect(px + 1.5, py + 1.5, s - 3, s - 3);
     }
+    /* ストックブロックのマス: 白いタイルに赤い「丸に斜線」(禁止マーク)。ストックが1つふえる */
+    function mysCell(x, px, py, s, t) {
+      dropBlock(x, px, py, s, '#f6f1ff');
+      x.save();
+      const cx = px + s / 2, cy = py + s / 2, r = s * .31, lw = Math.max(2, s * .11), d = r * Math.SQRT1_2;
+      x.strokeStyle = '#d6264a'; x.lineWidth = lw; x.lineCap = 'butt';
+      x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.stroke();
+      x.beginPath(); x.moveTo(cx + d, cy - d); x.lineTo(cx - d, cy + d); x.stroke();   // 右上から左下へ
+      x.globalAlpha = .15 + .25 * Math.abs(Math.sin(t * 4 + py * .05));
+      x.fillStyle = '#fff'; x.fillRect(px + 1, py + 1, s - 2, s - 2);
+      x.restore();
+      x.strokeStyle = 'rgba(214,38,74,.95)'; x.lineWidth = 2;
+      x.strokeRect(px + 1.5, py + 1.5, s - 3, s - 3);
+    }
     /* NEXT・HOLD かくし: 灰色にして「？」 */
     function dropQ(x, w, h) {
       x.fillStyle = 'rgba(141,143,196,.35)'; x.fillRect(0, 0, w, h);
@@ -7185,7 +7236,8 @@
         for (let y = HID; y < DT; y++) for (let c = 0; c < DW; c++) {
           const v = db[y][c];
           if (!v) continue;
-          if (v >= 100) clovCell(x, c * DC, (y - HID) * DC, DC, tNow);
+          if (v >= 200) mysCell(x, c * DC, (y - HID) * DC, DC, tNow);
+          else if (v >= 100) clovCell(x, c * DC, (y - HID) * DC, DC, tNow);
           else dropBlock(x, c * DC, (y - HID) * DC, DC, DROP_COLORS[v - 1]);
         }
         x.globalAlpha = 1;
@@ -7200,7 +7252,8 @@
           x.globalAlpha = 1;
           for (let r = 0; r < dp.m.length; r++) for (let c = 0; c < dp.m.length; c++) {
             if (!dp.m[r][c] || dp.y + r < HID) continue;
-            if (dp.m[r][c] === 2) clovCell(x, (dp.x + c) * DC, (dp.y + r - HID) * DC, DC, tNow);
+            if (dp.m[r][c] === 3) mysCell(x, (dp.x + c) * DC, (dp.y + r - HID) * DC, DC, tNow);
+            else if (dp.m[r][c] === 2) clovCell(x, (dp.x + c) * DC, (dp.y + r - HID) * DC, DC, tNow);
             else dropBlock(x, (dp.x + c) * DC, (dp.y + r - HID) * DC, DC, DROP_COLORS[dp.k]);
           }
         }
