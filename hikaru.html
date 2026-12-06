@@ -804,6 +804,15 @@
     :is(.drop_cpuside, .rensa_cpuside) span { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-family: 'Noto Sans JP', sans-serif; letter-spacing: 0; }
     /* 「めちゃ激おこってるめちゃ怖い○○」のような長い名前は、盤面の幅でおりかえす */
     :is(.drop_cpuside, .rensa_cpuside) span[data-long] { width: 0; min-width: 100%; white-space: normal; overflow-wrap: anywhere; line-height: 1.2; font-size: .62rem; }
+    /* 実況: 敵がしたことを新しい順に3行まで出す。9秒でうすくなって消える */
+    .drop_live { width: 100%; max-width: 340px; min-height: 4.9em; margin: 4px auto 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 3px; }
+    .live_line { padding: 3px 9px; border-left: 4px solid #8a9a7d; border-radius: 4px 9px 9px 4px; background: rgba(255,255,255,.82); color: #34462c; font-size: .8rem; font-weight: 700; line-height: 1.35; text-align: left; animation: liveIn .25s ease-out; }
+    .live_line.is-old { opacity: .55; }
+    .live_line.is-atk { border-color: #d9482f; color: #a8281a; }
+    .live_line.is-sp { border-color: #b02a8a; background: #fff0f8; color: #8d1f6d; }
+    .live_line.is-ok { border-color: #3c9a1e; color: #246b10; }
+    @keyframes liveIn { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
+    #g_drop.is-side .drop_live { min-height: 6.2em; }
     .drop_ctrl { display: contents; }   /* ふだんは箱がないのと同じ。大画面の横長では右の列にまとめる */
     /* ---------- なかよしれんさ ----------
        ふだんは上から 敵 → 盤面と NEXT → 点数と操作。大画面の横長では、左に盤面、右に敵と操作 */
@@ -1242,6 +1251,7 @@
             <button type="button" class="seg" tabindex="-1" data-act="soft" aria-label="ゆっくり落とす">↓</button>
             <button type="button" class="seg" tabindex="-1" data-act="hard" aria-label="一気に落とす">⤓</button>
           </div>
+          <div class="drop_live" id="dropLive" aria-hidden="true"></div>
           <p class="memo_status" id="dropStatus" role="status" aria-live="polite">スタートを押してね</p>
           <p class="game_best" style="text-align:center">BEST <span id="dropBest">0</span></p>
           <div class="btn_row">
@@ -2093,18 +2103,27 @@
     /* ================================================================
        Web Speech API: ゆうゆうがしゃべる(音ONのときだけ)
     ================================================================ */
-    let jaVoice = null;
-    function pickVoice() { jaVoice = speechSynthesis.getVoices().find((v) => /^ja/i.test(v.lang)) || null; }
+    let jaVoice = null, jaVoices = [];
+    /* 声の選びかた。機械っぽさが少ない順に、Natural / Online(Edge など)、Google、Microsoft Haruka、そのほか。
+       男の声(g: 'm')は名前でさがす。見つからなければ女の声の高さを下げて使う */
+    const VOICE_M = /Ichiro|Keita|Daichi|Naoki|Otoya|Hattori|Kenji|Takumi|Male/i;
+    const voiceRank = (v) => (/Natural|Online/i.test(v.name) ? 0 : /Google/i.test(v.name) ? 1 : /Haruka|Kyoko/i.test(v.name) ? 2 : 3);
+    function voiceBy(g, n) {
+      const pool = jaVoices.filter((v) => (g === 'm') === VOICE_M.test(v.name)).sort((a, b) => voiceRank(a) - voiceRank(b));
+      return pool.length ? pool[(n || 0) % pool.length] : (jaVoices[0] || null);
+    }
+    function pickVoice() { jaVoices = speechSynthesis.getVoices().filter((v) => /^ja/i.test(v.lang)); jaVoice = voiceBy('f', 0); }
     if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.addEventListener('voiceschanged', pickVoice); }
-    /* v: { pitch, rate } 声の高さと速さ。なければゆうゆうの声 */
+    /* v: { pitch, rate, g, n } 声の高さと速さ。g は 'm' で男の声、n は同じ種類の声の何番目か。なければゆうゆうの声 */
     function say(text, v) {
       if (!soundOn || !('speechSynthesis' in window)) return;
       const t = text.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, '').trim();
       if (!t) return;
       speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(t);
-      u.lang = 'ja-JP'; if (jaVoice) u.voice = jaVoice;
-      u.pitch = v ? v.pitch : 1.9; u.rate = v ? v.rate : 1.15; u.volume = .9;
+      const vc = v && v.g ? voiceBy(v.g, v.n) : jaVoice;
+      u.lang = 'ja-JP'; if (vc) u.voice = vc;
+      u.pitch = v ? v.pitch : 1.4; u.rate = v ? v.rate : 1.1; u.volume = .9;
       speechSynthesis.speak(u);
     }
 
@@ -5895,26 +5914,35 @@
     /* 敵。look は絵の種類、move はド派手に出す技(fx: garb いきなり灰色の列 / warn とどく前の灰色の列 /
        fog きり(秒) / hide NEXT・HOLD かくし(秒) / blind つみきが見えない(秒) / fast 3倍速(秒) /
        drops ブロックのつぶ / shuffle NEXT をまぜる / shake 盤面ゆれ) */
+    /* なかまの声。年れいと性別にあわせて、声の種類(g と n)、高さ、速さを決めている。
+       n は同じ種類の声の何番目か(この PC の Microsoft の声だと、女は 0 Haruka、1 Ayumi、2 Sayaka。男は Ichiro だけ) */
+    const CHAR_VOICE = {
+      chi: { g: 'f', n: 2, pitch: 1.35, rate: 1.1 },      // ちーたん 20さい 女
+      mari: { g: 'f', n: 1, pitch: .95, rate: .8 },       // まりこさん 80さい 女
+      mapi: { g: 'f', n: 0, pitch: 1, rate: .95 },        // まーぴー 50さい 女
+      tecchi: { g: 'm', n: 0, pitch: 1, rate: 1.05 },     // てっち 50さい 男
+      jii: { g: 'm', n: 0, pitch: .85, rate: .78 },       // おじいさん 80さい 男
+    };
     const FOES = [
-      { name: 'もくもく', col: '#c3ced8', look: 'cloud', lv: 0,
+      { name: 'もくもく', col: '#c3ced8', look: 'cloud', lv: 0, cv: { pitch: 1.5, rate: 1 },
         move: [{ name: 'もくもくスモーク', fx: { fog: 6 }, desc: 'きりで上のほうが見えない！' }] },
-      { name: 'ビリビリ', col: '#8d8fc4', look: 'cloud', lv: 2,
+      { name: 'ビリビリ', col: '#8d8fc4', look: 'cloud', lv: 2, cv: { g: 'm', pitch: 1.3, rate: 1.2 },
         move: [{ name: 'ビリビリしびれ光線', fx: { hide: 8 }, desc: 'NEXT と HOLD が見えない！' }] },
       /* くろくもキングから下はどれかのむずかしさのラスボス(少し難しい〜神の領域は、めちゃ激おこの仲間)。voice があると技の名前を声で叫ぶ(yomi は読み方) */
-      { name: 'くろくもキング', col: '#5a5a70', look: 'king', lv: 5, voice: { pitch: .4, rate: .85 },
+      { name: 'くろくもキング', col: '#5a5a70', look: 'king', lv: 5, voice: { g: 'm', pitch: .6, rate: .9 },
         move: [{ name: 'キングサンダーストーム', fx: { garb: 2, fog: 5, shake: 1 }, desc: '灰色の列2列 ＋ きり！' }] },
       /* 仲間がめちゃ激おこで敵になって出てくる。short は敵の名前の札(せまい所)に出す名前 */
-      { name: 'めちゃ激おこってるめちゃ怖いちーたん', short: '激おこちーたん', col: '#e8d2a0', look: 'chi', lv: 6, voice: { pitch: 1.5, rate: 1.05 },
+      { name: 'めちゃ激おこってるめちゃ怖いちーたん', short: '激おこちーたん', col: '#e8d2a0', look: 'chi', lv: 6, voice: CHAR_VOICE.chi,
         move: [{ name: 'おてだまラッシュ', fx: { drops: 8, hide: 5, warn: 2 }, desc: 'つぶ ＋ NEXT かくし ＋ 灰色2列！' }] },
-      { name: 'めちゃ激おこってるめちゃ怖いまりこさん', short: '激おこまりこさん', col: '#cfd0d4', look: 'mari', lv: 7, voice: { pitch: 1.15, rate: .9 },
+      { name: 'めちゃ激おこってるめちゃ怖いまりこさん', short: '激おこまりこさん', col: '#cfd0d4', look: 'mari', lv: 7, voice: CHAR_VOICE.mari,
         move: [{ name: 'おもちつきドンドン', fx: { garb: 2, fast: 6, shake: 1 }, desc: '灰色の列2列 ＋ 速い！' }] },
-      { name: 'めちゃ激おこってるめちゃ怖いおじいさん', short: '激おこおじいさん', col: '#8b8b8d', look: 'jii', lv: 8, voice: { pitch: .5, rate: .85 },
+      { name: 'めちゃ激おこってるめちゃ怖いおじいさん', short: '激おこおじいさん', col: '#8b8b8d', look: 'jii', lv: 8, voice: CHAR_VOICE.jii,
         move: [{ name: 'おじいさんの十八番', yomi: 'おじいさんの、おはこ', fx: { fog: 5, garb: 2, shake: 1 }, desc: '熱唱で きり ＋ 灰色の列2列！' },
           { name: 'こぶしビブラート', fx: { shuffle: 1, hide: 5, warn: 2 }, desc: 'NEXT がゆれてぐちゃぐちゃ ＋ 灰色2列！' }] },
-      { name: 'めちゃ激おこってるめちゃ怖いまーぴー', short: '激おこまーぴー', col: '#8a2a2a', look: 'mapi', lv: 10, voice: { pitch: 1.3, rate: 1.05 },
+      { name: 'めちゃ激おこってるめちゃ怖いまーぴー', short: '激おこまーぴー', col: '#8a2a2a', look: 'mapi', lv: 10, voice: CHAR_VOICE.mapi,
         move: [{ name: 'まーぴーメガネビーム', fx: { blind: 5, warn: 3 }, desc: 'つみきが見えない ＋ 灰色の列3列！' },
           { name: 'にっこりスマイル・ジ・エンド', fx: { garb: 2, fog: 6, fast: 6, shake: 1 }, desc: '灰色2列 ＋ きり ＋ 速い！' }] },
-      { name: 'めちゃ激おこってるめちゃ怖いてっち', short: '激おこてっち', col: '#7fb3e0', look: 'tecchi', lv: 11, voice: { pitch: .8, rate: 1.1 },
+      { name: 'めちゃ激おこってるめちゃ怖いてっち', short: '激おこてっち', col: '#7fb3e0', look: 'tecchi', lv: 11, voice: CHAR_VOICE.tecchi,
         move: [{ name: 'てっち流 ちゃぶ台がえし', yomi: 'てっちりゅう、ちゃぶだいがえし', fx: { garb: 3, shake: 1 }, desc: '灰色の列がいきなり3列！' },
           { name: 'おせっかいラッシュ', fx: { drops: 8, hide: 6, fast: 5 }, desc: 'つぶ ＋ NEXT かくし ＋ 速い！' }] },
     ];
@@ -5923,6 +5951,29 @@
     const foeTag = (el, name) => { el.textContent = name; if (name.length > 9) el.dataset.long = '1'; else delete el.dataset.long; };
     const foeLv = (stage) => FOES[Math.min(stage, FOES.length - 1)].lv;
     const foeLvStep = (stage) => Math.max(1, (FOES[stage + 1] ? FOES[stage + 1].lv : foeLv(stage) + 1) - foeLv(stage));
+    const foeNm = (f) => f.def.short || f.name;
+    const foeVoice = (f) => f.def.voice || f.def.cv || null;
+    /* 実況: 敵がしたことを言葉で出す(speak が true で、音 ON のときは声でも言う) */
+    const dropLiveEl = $('dropLive');
+    let dLive = [];
+    function liveDraw() {
+      dropLiveEl.textContent = '';
+      dLive.forEach((l, i) => {
+        const d = document.createElement('div');
+        d.className = 'live_line' + (l.kind ? ' is-' + l.kind : '') + (i < dLive.length - 1 ? ' is-old' : '');
+        d.textContent = l.txt;
+        dropLiveEl.appendChild(d);
+      });
+    }
+    function live(txt, kind, speak) {
+      const l = { txt, kind };
+      l.tm = setTimeout(() => { dLive = dLive.filter((x) => x !== l); liveDraw(); }, 9000);
+      dLive.push(l);
+      while (dLive.length > 3) clearTimeout(dLive.shift().tm);
+      liveDraw();
+      if (speak) say(txt);
+    }
+    function liveClear() { dLive.forEach((l) => clearTimeout(l.tm)); dLive = []; liveDraw(); }
     let db = null, dp = null, dQueue = [], dBag = [], dBagN = 0, dHold = -1, dHoldClov = false, dHoldUsed = false;
     let dScore = 0, dLines = 0, dLevel = 1;
     let dRun = false, dPaused = false, dOver = false, dAcc = 0, dLast = 0, dRaf = 0;
@@ -5933,18 +5984,18 @@
     let dFinish = false, dPlayT = 0, dEndWhy = '';     // とどめの一撃か / 遊んだ時間(ミリ秒) / おしまいの理由
     /* むずかしさ。「普通」がもとの設定。
        start: はじめのレベル / grow: レベルが1上がるごとに落ちる速さが何レベル分上がるか /
-       slow: 落ちる時間の倍率(大きいほどゆっくり) / lock: 着地してから固まるまでのミリ秒 /
+       fall: はじめのレベルで1段落ちるミリ秒 / lock: 着地してから固まるまでのミリ秒 /
        hp: 雲の HP の倍率 / every: 雲のこうげき間かくの倍率(0 はこうげきしない) / rows: 一度に送ってくる列の追加 */
     const DROP_DIFFS = [
-      { id: 'bore',   name: '退屈',         start: 1,  grow: 0,  slow: 3,   lock: 1500, hp: .5,  every: 0,   rows: 0,  last: 2,  time: 0,   sp: -1 },
-      { id: 'vezy',   name: 'めちゃ簡単',   start: 1,  grow: .3, slow: 2.2, lock: 1000, hp: .6,  every: 2.5, rows: -1, last: 2,  time: 300, sp: 0 },
-      { id: 'easy',   name: '簡単',         start: 1,  grow: .6, slow: 1.5, lock: 750,  hp: .8,  every: 1.5, rows: 0,  last: 2,  time: 240, sp: 0 },
-      { id: 'normal', name: '普通',         start: 1,  grow: 1,  slow: 1,   lock: 500,  hp: 1,   every: 1,   rows: 0,  last: 2,  time: 180, sp: 4 },
-      { id: 'hard1',  name: '少し難しい',   start: 3,  grow: 1,  slow: 1,   lock: 500,  hp: 1.1, every: .9,  rows: 0,  last: 3,  time: 160, sp: 3 },
-      { id: 'hard2',  name: 'ちゃんと難しい', start: 5, grow: 1,  slow: 1,   lock: 450,  hp: 1.2, every: .85, rows: 0,  last: 4,  time: 150, sp: 3 },
-      { id: 'hard3',  name: '超激ムズ',     start: 8,  grow: 1,  slow: 1,   lock: 400,  hp: 1.3, every: .8,  rows: 1,  last: 5,  time: 140, sp: 2 },
-      { id: 'hard4',  name: '極鬼ムズ',     start: 12, grow: 1,  slow: 1,   lock: 350,  hp: 1.4, every: .7,  rows: 1,  last: 6, time: 130, sp: 2 },
-      { id: 'god',    name: '神の領域',     start: 20, grow: 1,  slow: 1,   lock: 250,  hp: 1.5, every: .6,  rows: 1,  last: 7, time: 120, sp: 2 },
+      { id: 'bore',   name: '退屈',         start: 1,  grow: 0,  fall: 6000,   lock: 1500, hp: .5,  every: 0,   rows: 0,  last: 2,  time: 0,   sp: -1 },
+      { id: 'vezy',   name: 'めちゃ簡単',   start: 1,  grow: .3, fall: 3708, lock: 1000, hp: .6,  every: 2.5, rows: -1, last: 2,  time: 300, sp: 0 },
+      { id: 'easy',   name: '簡単',         start: 1,  grow: .6, fall: 2292, lock: 750,  hp: .8,  every: 1.5, rows: 0,  last: 2,  time: 240, sp: 0 },
+      { id: 'normal', name: '普通',         start: 1,  grow: 1,  fall: 1416,   lock: 500,  hp: 1,   every: 1,   rows: 0,  last: 2,  time: 180, sp: 4 },
+      { id: 'hard1',  name: '少し難しい',   start: 3,  grow: 1,  fall: 875,   lock: 500,  hp: 1.1, every: .9,  rows: 0,  last: 3,  time: 160, sp: 3 },
+      { id: 'hard2',  name: 'ちゃんと難しい', start: 5, grow: 1,  fall: 541,   lock: 450,  hp: 1.2, every: .85, rows: 0,  last: 4,  time: 150, sp: 3 },
+      { id: 'hard3',  name: '超激ムズ',     start: 8,  grow: 1,  fall: 334,   lock: 400,  hp: 1.3, every: .8,  rows: 1,  last: 5,  time: 140, sp: 2 },
+      { id: 'hard4',  name: '極鬼ムズ',     start: 12, grow: 1,  fall: 206,   lock: 350,  hp: 1.4, every: .7,  rows: 1,  last: 6, time: 130, sp: 2 },
+      { id: 'god',    name: '神の領域',     start: 20, grow: 1,  fall: 128,   lock: 250,  hp: 1.5, every: .6,  rows: 1,  last: 7, time: 120, sp: 2 },
     ];
     /* last: 最後に出てくる敵(FOES の番号)。下のむずかしさの敵はぜんぶ出てくる。これを倒すとクリア
        time: 敵1体ごとの制限時間(秒、0 はなし)。最後の敵は +60秒。0になったら「じかんぎれ」でおしまい
@@ -5977,11 +6028,13 @@
     let dropBest = store.get(dropBestKey(dDiff), 0);
     $('dropBest').textContent = dropBest;
 
-    /* 落ちる速さ(1段にかかるミリ秒)。普通はレベル1で1秒、レベル10で約0.06秒、いちばん速くて16ミリ秒 */
-    const dropSpeed = () => {
-      const lv = dD.start + (dLevel - dD.start) * dD.grow;
-      return Math.max(16 * dB.fall, 1000 * Math.pow(.8 - (lv - 1) * .007, lv - 1) * dD.slow * dB.fall / (dDeb.fast > 0 ? 3 : 1));
-    };
+    /* 落ちる速さ(1段にかかるミリ秒)。DROP_DIFFS の fall が、1体目の敵のときの速さ(10×20)。
+       退屈(6秒)から神の領域(128ミリ秒)まで、むずかしさごとにほぼ等比でならべてある。
+       敵を倒してレベルが1上がるごとに、時間が DROP_Q 倍になる(grow が小さい難易度は上がり方がゆるい)。
+       いちばん速くても 16ミリ秒 */
+    const DROP_Q = .93, DROP_FLOOR = 16;
+    const dropSpeed = () => Math.max(DROP_FLOOR * dB.fall,
+      dD.fall * Math.pow(DROP_Q, (dLevel - dD.start) * dD.grow) * dB.fall / (dDeb.fast > 0 ? 3 : 1));
     /* 敵は CPU として自分の盤面でつみきをする。倒すたびに強くなる(考える速さ、手の速さ、まちがえやすさ)。
        制限時間は CPU 対戦になって1体の勝負が長くなったので、もとの 1.5 倍 */
     const CPU_TIME = 1.5;
@@ -6357,6 +6410,7 @@
     /* 雲のこうげきがとどく: 下から灰色の列(1マスだけあな)を押し上げる */
     function dropGarbage() {
       const sets = dGarb;
+      live(`灰色の列が${sets.reduce((a, b) => a + b, 0)}列とどいた！`, 'atk');
       garbClear();
       for (const n of sets) {
         const hole = (Math.random() * DW) | 0;
@@ -6425,6 +6479,7 @@
       f.atk = 1; dHk.hurt = .6; f.spT = dPlayT;
       ultFire('foe', mv.desc, f.last ? 3 : 2, { foe: f, name: mv.name, yomi: mv.yomi, onEnd: () => foeFx(mv.fx) });
       dropStatus.textContent = `${f.name}の技「${mv.name}」！ ${mv.desc}`;
+      live(`${foeNm(f)}が「${mv.name}」！ ${mv.desc}`, 'sp');
     }
     /* ゆうゆうがクローバーを投げる。CPU の盤面へ灰色の列を送り、当たったときの動きは SHOT_SEC 後に出す。
        dD.hp は CPU のしぶとさ(大きいほど送る列が少なくなる) */
@@ -6448,6 +6503,7 @@
       dLevel += foeLvStep(f.stage);
       dScore += 1000 * dLevel;
       dropStatus.textContent = f.last ? `${f.name}をやっつけた！` : `${f.name}をやっつけた！ レベル ${dLevel}`;
+      live(f.last ? `${foeNm(f)}をたおした！ クリア！` : `${foeNm(f)}をたおした！ 速さがあがるよ`, 'ok', true);
       const r = foeCv.getBoundingClientRect();
       setTimeout(() => burstAt(r.left + r.width * FOE_X / FW, r.top + r.height * FOE_Y / FH, 24, 380), SHOT_SEC * 1000);
       [0, 4, 7, 12, 16, 19, 24].forEach((m, i) => note(m + 7, SHOT_SEC + i * .06, .3, 'triangle', .3));
@@ -6464,7 +6520,7 @@
         f.gone += s;
         if (f.gone > 1.2) {
           if (f.last) dropEnd('clear');
-          else { dFoe = foeMake(f.stage + 1); cpu = cpuNew(); }
+          else { dFoe = foeMake(f.stage + 1); cpu = cpuNew(); live(`${foeNm(dFoe)}があらわれた！`, '', true); }
         }
         return;
       }
@@ -6526,6 +6582,7 @@
       let n = 0;
       for (let yy = DT - 1; yy >= 0; yy--) if (B[yy].every((v) => v)) { B.splice(yy, 1); n++; }
       for (let i = 0; i < n; i++) B.unshift(Array(DW).fill(0));
+      cpuEval.lastN = n; cpuEval.lastPC = n > 0 && B.every((row) => row.every((v) => !v));   // 予告(cpuPredict)で使う
       const H = cpuHeights(B), maxH = Math.max(...H);
       let holes = 0, bump = 0;
       for (let xx = 0; xx < DW; xx++) for (let yy = DT - H[xx] + 1; yy < DT; yy++) if (!B[yy][xx]) holes++;
@@ -6555,7 +6612,8 @@
             for (let x = dir < 0 ? x0 : x0 + 1; !boardHit(c.b, m, x, y0); x += dir) {
               let y = y0;
               while (!boardHit(c.b, m, x, y + 1)) y++;
-              cands.push({ v: cpuEval(c, m, o.k, x, y, ai), hold: o.hold, r, x });
+              const v = cpuEval(c, m, o.k, x, y, ai);
+              cands.push({ v, n: cpuEval.lastN, pc: cpuEval.lastPC, hold: o.hold, r, x });
             }
           }
         }
@@ -6565,6 +6623,28 @@
       let pick = cands[0];
       if (Math.random() < ai.err) pick = cands[(Math.random() * Math.min(cands.length, 8)) | 0];
       c.plan = { hold: pick.hold, rot: pick.r === 3 ? -1 : pick.r, x: pick.x, wait: ai.think * rand(.7, 1.3) };
+      cpuTell(c, pick);
+    }
+    /* こうげきの予告: 考えた手でこうげきが決まるときは、先に声と実況で知らせる。
+       そのあいだ(ためる時間。むずかしさが上がるほど短い)敵は手を止める */
+    const cpuWhy = (n, combo) => [combo >= 1 ? `${combo}れんさ` : '', n >= 5 ? lineName(n) : n === 4 ? 'クローバー消し' : n >= 2 ? LINE_NAME[n] : ''].filter(Boolean).join('＋');
+    function cpuTell(c, pick) {
+      const f = dFoe;
+      if (!pick.n || !dD.every || f.dying) return;
+      const combo = c.combo + 1;
+      let atk = atkLine(pick.n);
+      if (pick.n >= 4 && c.b2b) atk += ATK_B2B;
+      atk += ATK_COMBO[Math.min(combo, ATK_COMBO.length - 1)];
+      if (pick.pc) atk += ATK_PC;
+      atk -= Math.min(atk, c.inc);
+      atk = Math.max(0, atk + dD.rows);
+      if (atk <= 0) return;
+      const why = cpuWhy(pick.n, combo), sp = dD.sp > 0 && (f.atkN + 1) % dD.sp === 0 && dPlayT - f.spT > 15000;
+      c.plan.pred = true;
+      c.plan.wait += 1300 - 600 * f.ai.sk;
+      cpuText(c, 'じゅんび！', '#e2463c');
+      live(`${foeNm(f)}が${why}をねらってる！ 灰色が${atk}列くるよ${sp ? '、そのあと技！' : ''}`, 'atk');
+      say(`${why.replace('＋', '、')}がくるよ！${sp ? 'そのあと技！' : ''}`, foeVoice(f));
     }
     /* 考えた手を1つずつ動かす(ホールド → 回す → 横へ → 一気に落とす) */
     function cpuStep(dt) {
@@ -6598,6 +6678,7 @@
         c.b[y + r][x + cc] = k + 1;
         if (y + r >= HID) above = false;
       }
+      const told = !!(c.plan && c.plan.pred);
       c.p = null; c.plan = null; c.holdUsed = false;
       if (above) { cpuDie(c); return; }
       const full = [];
@@ -6619,21 +6700,23 @@
         if (c.combo >= 1) cpuText(c, `${c.combo}れんさ！`, '#d9468a');
         /* まず自分にとどく前の灰色の列を打ち消し、残りをゆうゆうへ */
         let cancel = Math.min(atk, c.inc);
+        if (cancel > 0) live(`${foeNm(dFoe)}が灰色の列を${cancel}列打ち消した！`, '');
         atk -= cancel; c.inc -= cancel;
         while (cancel > 0 && c.garb.length) { const d = Math.min(cancel, c.garb[0]); c.garb[0] -= d; cancel -= d; if (!c.garb[0]) c.garb.shift(); }
         atk = Math.max(0, atk + dD.rows);
-        if (atk > 0 && dD.every) cpuAttack(atk);
+        if (atk > 0 && dD.every) cpuAttack(atk, cpuWhy(n, c.combo), told);
       } else {
         c.combo = -1;
         if (c.inc) { cpuGarbage(c); if (c.dead) return; }
       }
       /* 盤面が半分より高くなったら、ピンチの技(HP が半分になったときの技のかわり) */
       const f = dFoe;
-      if (!f.half && dD.sp >= 0 && cpuStackH(c) >= DH * .55) { f.half = true; f.spPend = true; }
+      if (!f.half && dD.sp >= 0 && cpuStackH(c) >= DH * .55) { f.half = true; f.spPend = true; live(`${foeNm(f)}の盤面が高くなった！ 技を出してくるぞ`, 'sp', true); }
       cpuSpawn(c);
     }
-    function cpuAttack(n) {
+    function cpuAttack(n, why, told) {
       const f = dFoe;
+      live(why ? `${foeNm(f)}の${why}！ 灰色が${n}列くる` : `${foeNm(f)}が灰色を${n}列おくってきた`, 'atk', n >= 3 && !told);
       garbAdd(n);
       f.atk = .7; dHk.hurt = .6; f.atkN++;
       dropStatus.textContent = `${f.name}のこうげき！ 灰色の列が${dIncoming}列やってくる。列を消すと打ち消せるよ`;
@@ -6648,6 +6731,7 @@
     }
     function cpuGarbage(c) {
       const sets = c.garb;
+      live(`${foeNm(dFoe)}に灰色が${sets.reduce((a, b) => a + b, 0)}列とどいた！`, 'ok');
       c.garb = []; c.inc = 0;
       for (const n of sets) {
         const hole = (Math.random() * DW) | 0;
@@ -6788,6 +6872,8 @@
       dHk = { hurt: 0, throw: 0, joy: 0 };
       dFoe = foeMake(0);
       cpu = cpuNew();
+      liveClear();
+      live(`${foeNm(dFoe)}があらわれた！`, '', true);
       dRun = true; dPaused = false; dOver = false;
       dropRefill();
       dropSpawn();
@@ -8102,7 +8188,7 @@
       ['ちーたんウインク', 'きんぱつシャイニング', 'ちーたん・スターダストパレード'],
     ];
     const REN_YOMI = { 'てっち流 おおいそがしラッシュ': 'てっちりゅう、おおいそがしラッシュ' };
-    const REN_VOICE = [null, { pitch: 1.3, rate: 1.05 }, { pitch: .8, rate: 1.1 }, { pitch: 1.7, rate: 1.1 }];
+    const REN_VOICE = [null, CHAR_VOICE.mapi, CHAR_VOICE.tecchi, CHAR_VOICE.chi];   // 1 まーぴー、2 てっち、3 ちーたん
     /* 技の強さごとの追加演出と、顔の子ごとのとっておき */
     const REN_TIER_FX = [['stars', 'pillar'], ['stars', 'orbit', 'meteor', 'crack'], ['stars', 'orbit', 'meteor', 'crack', 'pillar', 'wave']];
     const REN_SIG_FX = ['pillar', 'crack', 'meteor', 'wave'];
