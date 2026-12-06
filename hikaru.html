@@ -5819,13 +5819,13 @@
       [[0, 0, 1], [1, 1, 1], [0, 0, 0]],
       null,   // 7 は灰色の列(盤面の 8)の番号なので、ブロックにはない
     ];
-    /* 8: たて8よこ1(どちらの盤面にも出る) 9: たて12よこ1(20×50 だけ)。たて向きで出てくる。
+    /* 8: たて6よこ1(どちらの盤面にも出る) 9: たて10よこ1(20×50 だけ)。たて向きで出てくる。
        L×L のわくの、まん中より1つ左の列がうまっている(回すと横一列になる) */
     const dropLongShape = (L) => Array.from({ length: L }, () => Array.from({ length: L }, (_, c) => (c === L / 2 - 1 ? 1 : 0)));
-    DROP_SHAPES[8] = dropLongShape(8);
-    DROP_SHAPES[9] = dropLongShape(12);
-    const dropLongLen = (k) => (k === 8 ? 8 : k === 9 ? 12 : 0);
-    /* 8番目の色は、雲が送ってくる灰色の列。9・10番目はたて8・たて12 */
+    DROP_SHAPES[8] = dropLongShape(6);
+    DROP_SHAPES[9] = dropLongShape(10);
+    const dropLongLen = (k) => (k === 8 ? 6 : k === 9 ? 10 : 0);
+    /* 8番目の色は、雲が送ってくる灰色の列。9・10番目はたて6・たて10 */
     const DROP_COLORS = ['#4caf2a', '#f07aa8', '#f5b82b', '#3fb3e8', '#f08a3c', '#9b7be0', '#2f9e8f', '#a3ad9a', '#e2463c', '#d4a20a'];
     /* 回すときの壁けり(SRS)。キーは「今の向き>回したあとの向き」(0:出たとき 1:右 2:逆さ 3:左)。y は下向きがプラス */
     const KICK = [[0, 0], [-1, 0], [-1, -1], [0, 2], [-1, 2]], KICK_R = KICK.map(([x, y]) => [-x, -y]);
@@ -5839,7 +5839,7 @@
     };
     /* 長いブロックの壁けり: 横に半分の長さまで、上下に2段まで、近い順に試す */
     const KICK_LONG = {};
-    for (const L of [8, 12]) {
+    for (const L of [6, 10]) {
       const t = [];
       for (let dy = 0; dy <= 2; dy++) for (const sy of dy ? [-1, 1] : [1]) for (let dx = 0; dx <= L / 2; dx++) for (const sx of dx ? [-1, 1] : [1]) t.push([sx * dx, sy * dy]);
       KICK_LONG[L] = t;
@@ -5965,12 +5965,12 @@
     }
     const dropHit = (m, x, y) => boardHit(db, m, x, y);
     /* 7種類を1つずつ袋に入れてまぜ、なくなったら次の袋。同じ形が何回も続かない。
-       長いブロックは2袋に1本だけ入れる(10×20: たて8 が1袋おき。20×50: たて8 とたて12 を1袋ずつ交代で)。
-       n: その盤面で何袋目か(ゆうゆうと CPU で別々に数える) */
+       長いブロックはときどきだけ入れる(たて6 は4袋に1本。20×50 だけのたて10 は8袋に1本で、たて6 と同じ袋には入れない)。
+       n: その盤面で何袋目か(ゆうゆうと CPU で別々に数え、はじめは 0〜7 のどれか) */
     function dropBagNew(n) {
       const b = [0, 1, 2, 3, 4, 5, 6];
-      if (dB.id === 'big') b.push(n % 2 ? 9 : 8);
-      else if (n % 2 === 0) b.push(8);
+      if (dB.id === 'big') { if (n % 4 === 0) b.push(8); else if (n % 8 === 2) b.push(9); }
+      else if (n % 4 === 0) b.push(8);
       for (let i = b.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [b[i], b[j]] = [b[j], b[i]]; }
       return b;
     }
@@ -6070,7 +6070,7 @@
       /* 点数 */
       let pts = (spin === 2 ? PTS_TSPIN[n] : spin === 1 ? PTS_MINI[n] : ptsLine(n)) * lvl;
       const longL = dropLongLen(dp.k);
-      const mFull = longL && n >= longL, mHalf = longL && !mFull && n >= longL / 2;   // みっちり(ぜんぶ消えた) / 半分以上
+      const mFull = longL && n >= longL, mHalf = longL && !mFull && n >= Math.max(4, longL / 2);   // みっちり(ぜんぶ消えた) / 半分以上(たて6 は3列だとふつうのトリプルと同じなので4列から)
       if (b2b) pts = Math.floor(pts * 1.5);
       let ultReq = null;   // 必殺技を出すなら { kind, sub, lv }
       const spinName = spin === 2 ? 'Tスピン' : spin === 1 ? 'Tスピンミニ' : '';
@@ -6115,8 +6115,8 @@
         const chain = dCombo >= 4 && dCombo % 2 === 0;
         const tsp = spin === 2 && n >= 2;
         if (mFull || mHalf) {
-          /* 長いブロックの必殺技。ぜんぶ消えたら「みっちり8/12」(いちばんド派手)、半分以上なら「はんぶんみっちり」 */
-          const yomiL = longL === 8 ? 'はち' : 'じゅうに';
+          /* 長いブロックの必殺技。ぜんぶ消えたら「みっちり6/10」(いちばんド派手)、半分以上なら「はんぶんみっちり」 */
+          const yomiL = longL === 6 ? 'ろく' : 'じゅう';
           const sub = [`${n}列 いっきに消した！`, pc ? 'ぜんけし！' : '', chain ? `${dCombo}れんさ！` : ''].filter(Boolean).join(' + ');
           ultReq = mFull
             ? { kind: 'mitchiri', sub, lv: 4, opt: { name: `みっちり${longL}！`, yomi: `みっちり${yomiL}`, big: String(n),
@@ -6299,7 +6299,7 @@
     const cpuCv = $('dropCpu'), cpuCx = cpuCv.getContext('2d');
     let cpu = null;
     function cpuNew() {
-      const c = { b: Array.from({ length: DT }, () => Array(DW).fill(0)), p: null, q: [], bag: [], bagN: (Math.random() * 2) | 0, hold: -1, holdUsed: false,
+      const c = { b: Array.from({ length: DT }, () => Array(DW).fill(0)), p: null, q: [], bag: [], bagN: (Math.random() * 8) | 0, hold: -1, holdUsed: false,
         combo: -1, b2b: false, garb: [], inc: 0, plan: null, flash: null, fx: [], shake: 0, dead: false };
       $('dropCpuName').textContent = dFoe ? dFoe.name : 'CPU';
       cpuSpawn(c);
@@ -6581,7 +6581,7 @@
       dScore = 0; dLines = 0; dLevel = dD.start; dAcc = 0;
       dCombo = -1; dB2B = false; garbClear(); dFx = []; dShake = 0;
       dDeb = { fog: 0, hide: 0, blind: 0, fast: 0 }; dFinish = false; dPlayT = 0; dEndWhy = '';
-      dQueue = []; dBag = []; dBagN = (Math.random() * 2) | 0; dHold = -1; dHoldUsed = false;
+      dQueue = []; dBag = []; dBagN = (Math.random() * 8) | 0; dHold = -1; dHoldUsed = false;
       dHk = { hurt: 0, throw: 0, joy: 0 };
       dFoe = foeMake(0);
       cpu = cpuNew();
