@@ -2095,7 +2095,8 @@
       soundBtn.setAttribute('aria-pressed', String(soundOn));
       soundBtn.textContent = soundOn ? '音 ON' : '音 OFF';
       setAudioSession(!!mic);
-      if (soundOn) { audio(); pop(4); say('おとをオンにしたよ'); unlock('sound'); }
+      if (soundOn) { audio(); pop(4); say('おとをオンにしたよ'); unlock('sound'); yuyuPreload(); }
+      else if (yuyuClip) { yuyuClip.pause(); yuyuClip = null; }
       if (typeof updateGameSound === 'function') updateGameSound();
       else if ('speechSynthesis' in window) speechSynthesis.cancel();
     });
@@ -2103,11 +2104,137 @@
     /* ================================================================
        Web Speech API: ゆうゆうがしゃべる(音ONのときだけ)
     ================================================================ */
+    /* ゆうゆうの声は、読み上げ(機械っぽい)ではなく、あらかじめ作った音声ファイル voice/yuyu/<id>.mp3 を鳴らす。
+       セリフ → ファイル名の表。ない文(名前や数字がちがうもの)と、ファイルが読めなかったときは、これまでの読み上げにもどる。
+       YUYU_FIGHT は戦いのとき使うもので、音をオンにしたときに先に読みこんでおく */
+    const YUYU_CLIPS = {
+      "やったー！": "f3b780afd9",
+      "もっとクリックして！": "eccdd117ab",
+      "ありがとう〜": "aff8dc211f",
+      "うれしいな！": "be6ba20625",
+      "友遊へようこそ！": "cb2898315e",
+      "えへへ、くすぐったい！": "7537822f67",
+      "いっしょに楽しもう！": "f19ec0f7c1",
+      "元気いっぱい！": "30c380e0c9",
+      "いい天気だね〜": "9429b5e2bc",
+      "お茶でも飲む？": "8b334052ea",
+      "クローバー大好き": "e9a293ab4e",
+      "まだまだ続くよ〜！": "1357fabf17",
+      "ゆうゆう、飛べるよ！": "6fff5a019a",
+      "たのしいね〜": "c888e31fc4",
+      "また来てね〜": "560b7d1645",
+      "びよよよ〜ん！": "f446532a05",
+      "わわっ！": "ab1a59c48d",
+      "スマホを傾けてみて！": "2c2b3b9727",
+      "傾きセンサーが使えなかったよ": "ae7cb66670",
+      "ハイパーゆうゆう、参上！": "635e74474e",
+      "ふつうのゆうゆうに戻ったよ": "138d67432b",
+      "この端末ではマイクが使えないよ": "36fd27840e",
+      "マイクに、ふーっと息をふきかけてみて！": "ad45e655f2",
+      "マイクが許可されていないよ": "ebb6495217",
+      "マイクが使えなかったよ": "322d59625f",
+      "わー！とばされる〜！": "28038b8865",
+      "別のタブにも、ぼくがいるね！": "906b3de87b",
+      "となりのタブからクローバーが届いたよ！": "39af25e501",
+      "こんにちは！ 遊びに来てくれてありがとう！": "3deda082aa",
+      "おとをオンにしたよ": "9e4d3d0666",
+      "やったね、優勝だよ！": "bb0925c5e1",
+      "合計100回！いつもありがとう！": "3c1a641a04",
+      "合計200回！いつもありがとう！": "f89cbf81d7",
+      "合計300回！いつもありがとう！": "bf8c2ddba7",
+      "合計400回！いつもありがとう！": "3e4e79b18e",
+      "合計500回！いつもありがとう！": "84eae68ad6",
+      "合計600回！いつもありがとう！": "d6c2514ef3",
+      "合計700回！いつもありがとう！": "4a30348980",
+      "合計800回！いつもありがとう！": "96aeb2350a",
+      "合計900回！いつもありがとう！": "8601c283ec",
+      "合計1000回！いつもありがとう！": "adddb3b237",
+      "合計1100回！いつもありがとう！": "25b284fc20",
+      "合計1200回！いつもありがとう！": "528e387048",
+      "合計1300回！いつもありがとう！": "9adeefa11a",
+      "合計1400回！いつもありがとう！": "7d2a616ef6",
+      "合計1500回！いつもありがとう！": "bca32cb25a",
+      "合計1600回！いつもありがとう！": "4ce733c75b",
+      "合計1700回！いつもありがとう！": "e7411d8b68",
+      "合計1800回！いつもありがとう！": "a698e76fc3",
+      "合計1900回！いつもありがとう！": "56fcbb9f9a",
+      "合計2000回！いつもありがとう！": "b9c788c271",
+      "2位でゴール！": "7623b1f13b",
+      "3位でゴール！": "44b7316ccd",
+      "4位でゴール！": "ecefaaa275",
+      "5位でゴール！": "5ac9f19cb4",
+      "6位でゴール！": "3a1139579b",
+      "7位でゴール！": "e6f9b9e344",
+      "8位でゴール！": "0999310789",
+      "やったね！ クリア！": "5dcb31697c",
+      "よつばストーム！": "32119ac758",
+      "にじいろストーム！": "ac1e1211d7",
+      "れんさトルネード！": "b45022fb6b",
+      "スピンスラッシュ！": "27cd7198ee",
+      "ぜんけしビッグバン！": "cb727d0047",
+      "とどめのクローバーメテオ！": "f74dedd89f",
+      "みっちりろく！": "88f854900c",
+      "みっちりじゅう！": "b55bca23dc",
+      "はんぶんみっちり！": "f29fcd619f",
+      "なかよしアタック！": "d87543e348",
+      "ぜんけし！": "378837f4c6",
+      "ガレキそうじ！": "cac072e547",
+      "こおらせ！": "19b7e57419",
+      "だいダメージ！": "672a82c6f8",
+      "ついか、にれつけし！": "c914b610be",
+      "いちげき、ひっさつ！": "8d42701643",
+      "クローバーシュート！": "438cba3323",
+      "よつばトルネード！": "02bd594b1c",
+      "ゆうゆう・ミラクルフィーバー！": "e64cddca81",
+      "なかよし大集合！": "afe3f0857a",
+      "なかよしカルテット！": "fbd4bff103",
+      "はねかえしバリア！": "a8275e149a",
+      "もくもくがあらわれた！": "eedc862de4",
+      "もくもくをたおした！ クリア！": "1a1fd6071a",
+      "もくもくをたおした！ 速さがあがるよ": "1e7e2cdbf2",
+      "もくもくの盤面が高くなった！ 技を出してくるぞ": "e6f739c929",
+      "ビリビリがあらわれた！": "5b84496143",
+      "ビリビリをたおした！ クリア！": "2a1e3a098e",
+      "ビリビリをたおした！ 速さがあがるよ": "7c85a29c76",
+      "ビリビリの盤面が高くなった！ 技を出してくるぞ": "7d60a7adee",
+      "くろくもキングがあらわれた！": "70965238f9",
+      "くろくもキングをたおした！ クリア！": "2d1ad6cd6a",
+      "くろくもキングをたおした！ 速さがあがるよ": "ffe998e834",
+      "くろくもキングの盤面が高くなった！ 技を出してくるぞ": "6879bef5bf",
+      "激おこちーたんがあらわれた！": "4d4112cbd9",
+      "激おこちーたんをたおした！ クリア！": "bf200fd1f3",
+      "激おこちーたんをたおした！ 速さがあがるよ": "f7e9f36bbc",
+      "激おこちーたんの盤面が高くなった！ 技を出してくるぞ": "0ee4f6e256",
+      "激おこまりこさんがあらわれた！": "53c81747d8",
+      "激おこまりこさんをたおした！ クリア！": "6c059743c7",
+      "激おこまりこさんをたおした！ 速さがあがるよ": "9794f558d3",
+      "激おこまりこさんの盤面が高くなった！ 技を出してくるぞ": "ead5d1fa50",
+      "激おこおじいさんがあらわれた！": "bfbf4fdc3c",
+      "激おこおじいさんをたおした！ クリア！": "d7d4a8f576",
+      "激おこおじいさんをたおした！ 速さがあがるよ": "f801d16352",
+      "激おこおじいさんの盤面が高くなった！ 技を出してくるぞ": "61fd0b2ef2",
+      "激おこまーぴーがあらわれた！": "eac24ebb14",
+      "激おこまーぴーをたおした！ クリア！": "52d3ef3076",
+      "激おこまーぴーをたおした！ 速さがあがるよ": "1f83af7ace",
+      "激おこまーぴーの盤面が高くなった！ 技を出してくるぞ": "2102636137",
+      "激おこてっちがあらわれた！": "2f8d7ce118",
+      "激おこてっちをたおした！ クリア！": "1170e5ffed",
+      "激おこてっちをたおした！ 速さがあがるよ": "162aa2e203",
+      "激おこてっちの盤面が高くなった！ 技を出してくるぞ": "225585eab5"
+    };
+    const YUYU_FIGHT = ["5dcb31697c", "32119ac758", "ac1e1211d7", "b45022fb6b", "27cd7198ee", "cb727d0047", "f74dedd89f", "88f854900c", "b55bca23dc", "f29fcd619f", "d87543e348", "378837f4c6", "cac072e547", "19b7e57419", "672a82c6f8", "c914b610be", "8d42701643", "438cba3323", "02bd594b1c", "e64cddca81", "afe3f0857a", "fbd4bff103", "a8275e149a", "eedc862de4", "1a1fd6071a", "1e7e2cdbf2", "e6f739c929", "5b84496143", "2a1e3a098e", "7c85a29c76", "7d60a7adee", "70965238f9", "2d1ad6cd6a", "ffe998e834", "6879bef5bf", "4d4112cbd9", "bf200fd1f3", "f7e9f36bbc", "0ee4f6e256", "53c81747d8", "6c059743c7", "9794f558d3", "ead5d1fa50", "bfbf4fdc3c", "d7d4a8f576", "f801d16352", "61fd0b2ef2", "eac24ebb14", "52d3ef3076", "1f83af7ace", "2102636137", "2f8d7ce118", "1170e5ffed", "162aa2e203", "225585eab5"];
+    let yuyuClip = null, yuyuPre = false;
+    function yuyuPreload() {
+      if (yuyuPre) return;
+      yuyuPre = true;
+      YUYU_FIGHT.forEach((id, i) => setTimeout(() => { const a = new Audio(`voice/yuyu/${id}.mp3`); a.preload = 'auto'; }, 400 + i * 120));
+    }
     let jaVoice = null, jaVoices = [];
-    /* 声の選びかた。機械っぽさが少ない順に、Natural / Online(Edge など)、Google、Microsoft Haruka、そのほか。
+    /* 声の選びかた。Natural / Online(Edge など)、Microsoft Haruka、そのほかの順。Google の声は最後
+       (ネットの声で、高さ pitch がきかず、キャラの声の高さがそろわないため)。
        男の声(g: 'm')は名前でさがす。見つからなければ女の声の高さを下げて使う */
     const VOICE_M = /Ichiro|Keita|Daichi|Naoki|Otoya|Hattori|Kenji|Takumi|Male/i;
-    const voiceRank = (v) => (/Natural|Online/i.test(v.name) ? 0 : /Google/i.test(v.name) ? 1 : /Haruka|Kyoko/i.test(v.name) ? 2 : 3);
+    const voiceRank = (v) => (/Natural|Online/i.test(v.name) ? 0 : /Haruka|Kyoko/i.test(v.name) ? 1 : /Google/i.test(v.name) ? 3 : 2);
     function voiceBy(g, n) {
       const pool = jaVoices.filter((v) => (g === 'm') === VOICE_M.test(v.name)).sort((a, b) => voiceRank(a) - voiceRank(b));
       return pool.length ? pool[(n || 0) % pool.length] : (jaVoices[0] || null);
@@ -2116,9 +2243,23 @@
     if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.addEventListener('voiceschanged', pickVoice); }
     /* v: { pitch, rate, g, n } 声の高さと速さ。g は 'm' で男の声、n は同じ種類の声の何番目か。なければゆうゆうの声 */
     function say(text, v) {
-      if (!soundOn || !('speechSynthesis' in window)) return;
+      if (!soundOn) return;
       const t = text.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, '').trim();
       if (!t) return;
+      if (yuyuClip) { yuyuClip.pause(); yuyuClip = null; }
+      const id = !(v && v.g) && YUYU_CLIPS[t];
+      if (id) {
+        if ('speechSynthesis' in window) speechSynthesis.cancel();
+        const a = new Audio(`voice/yuyu/${id}.mp3`);
+        a.volume = .95;
+        yuyuClip = a;
+        a.play().catch(() => { if (yuyuClip === a) { yuyuClip = null; speakTTS(t, v); } });
+        return;
+      }
+      speakTTS(t, v);
+    }
+    function speakTTS(t, v) {
+      if (!('speechSynthesis' in window)) return;
       speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(t);
       const vc = v && v.g ? voiceBy(v.g, v.n) : jaVoice;
@@ -6627,7 +6768,7 @@
     }
     /* こうげきの予告: 考えた手でこうげきが決まるときは、先に声と実況で知らせる。
        そのあいだ(ためる時間。むずかしさが上がるほど短い)敵は手を止める */
-    const cpuWhy = (n, combo) => [combo >= 1 ? `${combo}れんさ` : '', n >= 5 ? lineName(n) : n === 4 ? 'クローバー消し' : n >= 2 ? LINE_NAME[n] : ''].filter(Boolean).join('＋');
+    const cpuWhy = (n, combo, pc) => [combo >= 1 ? `${combo}れんさ` : '', n >= 5 ? lineName(n) : n === 4 ? 'クローバー消し' : n >= 2 ? LINE_NAME[n] : '', pc ? 'ぜんけし' : ''].filter(Boolean).join('＋') || 'こうげき';
     function cpuTell(c, pick) {
       const f = dFoe;
       if (!pick.n || !dD.every || f.dying) return;
@@ -6639,7 +6780,7 @@
       atk -= Math.min(atk, c.inc);
       atk = Math.max(0, atk + dD.rows);
       if (atk <= 0) return;
-      const why = cpuWhy(pick.n, combo), sp = dD.sp > 0 && (f.atkN + 1) % dD.sp === 0 && dPlayT - f.spT > 15000;
+      const why = cpuWhy(pick.n, combo, pick.pc), sp = dD.sp > 0 && (f.atkN + 1) % dD.sp === 0 && dPlayT - f.spT > 15000;
       c.plan.pred = true;
       c.plan.wait += 1300 - 600 * f.ai.sk;
       cpuText(c, 'じゅんび！', '#e2463c');
@@ -6704,7 +6845,7 @@
         atk -= cancel; c.inc -= cancel;
         while (cancel > 0 && c.garb.length) { const d = Math.min(cancel, c.garb[0]); c.garb[0] -= d; cancel -= d; if (!c.garb[0]) c.garb.shift(); }
         atk = Math.max(0, atk + dD.rows);
-        if (atk > 0 && dD.every) cpuAttack(atk, cpuWhy(n, c.combo), told);
+        if (atk > 0 && dD.every) cpuAttack(atk, cpuWhy(n, c.combo, pc), told);
       } else {
         c.combo = -1;
         if (c.inc) { cpuGarbage(c); if (c.dead) return; }
@@ -6716,7 +6857,7 @@
     }
     function cpuAttack(n, why, told) {
       const f = dFoe;
-      live(why ? `${foeNm(f)}の${why}！ 灰色が${n}列くる` : `${foeNm(f)}が灰色を${n}列おくってきた`, 'atk', n >= 3 && !told);
+      live(why ? `${foeNm(f)}の${why}！ 灰色が${n}列くる` : `${foeNm(f)}が灰色を${n}列おくってきた`, 'atk');
       garbAdd(n);
       f.atk = .7; dHk.hurt = .6; f.atkN++;
       dropStatus.textContent = `${f.name}のこうげき！ 灰色の列が${dIncoming}列やってくる。列を消すと打ち消せるよ`;
