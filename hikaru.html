@@ -1212,6 +1212,8 @@
           <p>ブロックを動かしたり回したりして、横一列をうめると消えます。7種類のブロックが1つずつまざって順に出てきて、NEXT で6つ先まで見えます。HOLD には1つしまっておけます。CPU 対戦で、右の盤面では敵(CPU)が同じルールでつみきをしています。列を消すと、ゆうゆうがクローバーを投げて、敵の盤面に灰色の列を送ります。</p>
           <p>こうげきの強さは、1列 0、2列 1、3列 2、4列いっぺんの「クローバー」4。T のブロックを回してすき間にはめこむ「Tスピン」は、1列 2、2列 4、3列 6。クローバーと Tスピンを続けると「れんぞく」で +1、列を続けて消す「れんさ」は2回目から数えて最大 +5、盤面を空にする「ぜんけし」は +4。4列いっぺんに消すか、4れんさ以上(そのあとは2れんさごと)で、ひっさつわざが出ます。敵も列を消すと灰色の列を送ってきますが、とどく前に列を消せば打ち消せます。敵の盤面がいちばん上までうまるとやっつけたことになり、そのたびにレベルが上がって、落ちるのが速くなります。むずかしさは9だんかい。「退屈」は速くならず、敵もこうげきしません。「退屈」「めちゃ簡単」「簡単」は、1列消しでも敵に1列送れます。</p>
           <p>最後の敵(ボス)をやっつけるとクリア。「普通」まではくろくもキングがボスで、「少し難しい」から1体ずつ強い敵がふえ、「極鬼ムズ」ではおじいさんのあとにボスのまーぴー、「神の領域」のボスはてっち。あとの敵ほど、考えるのも手を動かすのも速くなります。敵はときどき画面いっぱいの技を出してきます(きり、NEXTかくし、つみきが見えなくなる、3倍速など)。敵1体ごとに制限時間があり、0になると「じかんぎれ」。ぜんけし、4列消し、Tスピン、れんさ、とどめの一撃では、ゆうゆうのひっさつわざが出ます。クリアしたむずかしさには ★ がつきます。</p>
+          <p>ブロックの1マスが、ときどき(30個に1個くらい)金色の四つ葉になります。四つ葉のある列を消すと「よつばルーレット」が回り、全消し、灰色のところだけ全部消し、敵をこおらせる(10秒)、大ダメージ、追加2列消し、敵を一撃でたおす、のどれかが当たります。四つ葉が出るのはゆうゆうの盤面だけです。</p>
+          <p>4列消し以上、3れんさ以上、Tスピン、みっちりのときは、まーぴー・てっち・ちーたん・まりこさん・おじいさんが追撃する「なかよしアタック」が出ます(1人につき +2)。3れんさで1人、5れんさで3人、7れんさ以上で全員です。敵のこうげきを受けてすぐ(「退屈」は3秒いない、「神の領域」は0.5秒いない)に列を消して打ち消すと「ジャストガード」になって、打ち消した列の2倍を敵に返します。ジャストガードできる間は、左はしの赤い帯が金色に光ります。</p>
           <p>← → 移動、↑ か X 右回り、Z か Ctrl 左回り、C か Shift ホールド、↓ ゆっくり落とす、スペース 一気に落とす、P 一時停止。スマホは下のボタンで動かせます。</p>
           <p>盤面は「10×20」と、横20・縦50の「20×50」から選べます。20×50 は画面いっぱいの大画面で遊び、下の「もどる」で一時停止してカードにもどります。10×20 も、上の「大画面」ボタンで画面いっぱいにできます。20×50 は列が長いぶん、落ちる速さと敵1体ごとの制限時間を盤面に合わせて調整してあり、ベストとクリアの記録も 10×20 とは別です。</p>
           <div class="seg_row drop_size" id="dropSize" role="group" aria-label="盤面の大きさ"><span>ばんめん</span><button type="button" class="seg" data-board="std">10×20</button><button type="button" class="seg" data-board="big">20×50 大画面</button></div>
@@ -5890,10 +5892,11 @@
         move: [{ name: 'てっち流 ちゃぶ台がえし', yomi: 'てっちりゅう、ちゃぶだいがえし', fx: { garb: 3, shake: 1 }, desc: '灰色の列がいきなり3列！' },
           { name: 'おせっかいラッシュ', fx: { drops: 8, hide: 6, fast: 5 }, desc: 'つぶ ＋ NEXT かくし ＋ 速い！' }] },
     ];
-    let db = null, dp = null, dQueue = [], dBag = [], dBagN = 0, dHold = -1, dHoldUsed = false;
+    let db = null, dp = null, dQueue = [], dBag = [], dBagN = 0, dHold = -1, dHoldClov = false, dHoldUsed = false;
     let dScore = 0, dLines = 0, dLevel = 1;
     let dRun = false, dPaused = false, dOver = false, dAcc = 0, dLast = 0, dRaf = 0;
-    let dCombo = -1, dB2B = false, dIncoming = 0, dGarb = [], dFoe = null, dFx = [], dShake = 0;
+    let dCombo = -1, dB2B = false, dIncoming = 0, dGarb = [], dGarbT = [], dJust = 0, dFoe = null, dFx = [], dShake = 0;
+    let dStop = 0, dPend = null;   // ヒットストップの残りミリ秒と、止まりおわったら出す演出
     let dHk = { hurt: 0, throw: 0, joy: 0 };   // ゆうゆうの動き(しびれる、投げる、よろこぶ)の残り時間
     let dDeb = { fog: 0, hide: 0, blind: 0, fast: 0 };   // 敵の技のじゃまの残り秒数
     let dFinish = false, dPlayT = 0, dEndWhy = '';     // とどめの一撃か / 遊んだ時間(ミリ秒) / おしまいの理由
@@ -5916,6 +5919,23 @@
        time: 敵1体ごとの制限時間(秒、0 はなし)。最後の敵は +60秒。0になったら「じかんぎれ」でおしまい
        sp: 何回目のこうげきごとに技を出すか(0 は HP が半分になったときだけ、-1 は出さない) */
     const DROP_NORMAL = 3;
+    /* ジャストガード: 敵のこうげきを受けてから、この時間(ミリ秒)いないに列を消して打ち消すと、打ち消した列の2倍を敵に返す。
+       「退屈」は3秒、「神の領域」は0.5秒 */
+    const JG_MS = { bore: 3000, vezy: 2400, easy: 1900, normal: 1500, hard1: 1200, hard2: 1000, hard3: 800, hard4: 650, god: 500 };
+    const jgWin = () => JG_MS[dD.id] || 1500;
+    /* よつばブロック: 置くブロック約30個に1個、1マスが四つ葉になる。その列を消すとルーレットが回る(ゆうゆうの盤面だけ) */
+    const CLOV_RATE = 1 / 30;
+    const CLOV_OUT = [
+      { id: 'all', name: '全消し！', yomi: 'ぜんけし', desc: '盤面がぜんぶ消えた！' },
+      { id: 'gray', name: 'ガレキそうじ！', yomi: 'ガレキそうじ', desc: '灰色のところがぜんぶ消えた！' },
+      { id: 'ice', name: 'こおらせ！', yomi: 'こおらせ', desc: '敵が10びょう こおった！' },
+      { id: 'big', name: '大ダメージ！', yomi: 'だいダメージ', desc: '敵に灰色の列がどっさり！' },
+      { id: 'two', name: '追加2列消し！', yomi: 'ついか、にれつけし', desc: 'もう2列 消えた！' },
+      { id: 'ko', name: '一撃ひっさつ！', yomi: 'いちげき、ひっさつ', desc: '敵のHPに関係なく たおす！' },
+    ];
+    const CLOV_LONG = CLOV_OUT.reduce((a, o) => (o.name.length > a.length ? o.name : a), '');
+    /* なかよしアタック: 仲間(PALS の1〜5番)が追撃する。1人につき +2 */
+    const ASSIST_DMG = 2;
     let dDiff = DROP_DIFFS.findIndex((d) => d.id === store.get('hikaruDropDiff', 'normal'));
     if (dDiff < 0) dDiff = DROP_NORMAL;
     let dD = DROP_DIFFS[dDiff];   // いま遊んでいるむずかしさ(スタートのときに決まる)
@@ -5940,7 +5960,7 @@
       return { stage, def, last, name: def.name, col: def.col, king: def.look === 'king', t: 0, every: Infinity,
         ai: cpuParams(stage, last), limit, left: limit,
         atkN: 0, half: false, spPend: false, spT: -1e9, mv: 0,
-        hurt: 0, atk: 0, gone: 0, dying: false, enter: 1 };
+        hurt: 0, atk: 0, gone: 0, dying: false, enter: 1, freeze: 0 };
     }
     /* CPU の強さ。sk 0(よわい)〜1(つよい)はむずかしさと何体目かで決まる。
        think: 1つ置くまでに考えるミリ秒 / act: 1回動かすミリ秒 / err: いちばんよくない場所に置く確率 /
@@ -5988,10 +6008,18 @@
       return HID - br;
     }
     /* k を渡すとホールドから出す。渡さなければ NEXT の先頭 */
-    function dropSpawn(k) {
+    function dropSpawn(k, clov) {
       if (k == null) { k = dQueue.shift(); dropRefill(); }
-      const m = DROP_SHAPES[k];
-      dp = { k, m, x: ((DW - m.length) / 2) | 0, y: dropSpawnY(m, k), r: 0, low: 0, lockT: 0, resets: 0, last: '', kick: 0 };
+      let m = DROP_SHAPES[k];
+      if (clov === undefined) clov = Math.random() < CLOV_RATE;
+      if (clov) {   // 四つ葉のマスを1つ。形をコピーして、そのマスだけ 2 にする(回しても 2 のまま)
+        m = m.map((row) => row.slice());
+        const cells = [];
+        m.forEach((row, r) => row.forEach((v, c) => { if (v) cells.push([r, c]); }));
+        const [cr, cc] = cells[(Math.random() * cells.length) | 0];
+        m[cr][cc] = 2;
+      }
+      dp = { k, m, clov: !!clov, x: ((DW - m.length) / 2) | 0, y: dropSpawnY(m, k), r: 0, low: 0, lockT: 0, resets: 0, last: '', kick: 0 };
       if (dropHit(dp.m, dp.x, dp.y)) { dropEnd(); return; }   // 出てくる場所がふさがっていたらおしまい
       if (!dropHit(dp.m, dp.x, dp.y + 1)) dp.y++;              // 出たらすぐ1段下りる
       dp.low = dp.y;
@@ -6034,9 +6062,9 @@
     function dropHoldAct() {
       if (dHoldUsed) return;
       dHoldUsed = true;
-      const k = dp.k, h = dHold;
-      dHold = k;
-      dropSpawn(h >= 0 ? h : undefined);
+      const k = dp.k, h = dHold, hc = dHoldClov;
+      dHold = k; dHoldClov = dp.clov;
+      dropSpawn(h >= 0 ? h : undefined, h >= 0 ? hc : undefined);
       note(12, 0, .06, 'sine', .2); note(16, .05, .08, 'sine', .2);
     }
     /* Tスピン: 最後の操作が回転で、Tの中心のななめ4か所のうち3か所以上がうまっている。
@@ -6058,13 +6086,15 @@
       for (let r = 0; r < dp.m.length; r++) for (let c = 0; c < dp.m.length; c++) {
         if (!dp.m[r][c]) continue;
         if (dp.y + r < 0) continue;
-        db[dp.y + r][dp.x + c] = dp.k + 1;
+        db[dp.y + r][dp.x + c] = dp.k + 1 + (dp.m[r][c] === 2 ? 100 : 0);   // 100 を足したマスが四つ葉
         if (dp.y + r >= HID) above = false;
       }
       if (above) { dropEnd(); return; }   // 見える盤面より上だけで固まったらおしまい
       const full = [];
       for (let y = 0; y < DT; y++) if (db[y].every((v) => v)) full.push(y);
       const n = full.length, lvl = dLevel;
+      let clovHit = 0;   // 消える列にある四つ葉のマスの数
+      for (const y of full) for (const v of db[y]) if (v >= 100) clovHit++;
       const hard = n >= 4 || (spin > 0 && n > 0);   // 「れんぞく」になる消し方
       const b2b = hard && dB2B;
       /* 点数 */
@@ -6079,7 +6109,7 @@
         for (const y of full) {
           db.splice(y, 1);
           db.unshift(Array(DW).fill(0));
-          burstAt(rect.left + rect.width / 2, rect.top + (y - HID + .5) * s, n >= 4 ? 12 : 6, n >= 4 ? 420 : 260);
+          burstAt(rect.left + rect.width / 2, rect.top + (y - HID + .5) * s, Math.min(40, 5 + n * 4 + Math.max(0, dCombo + 1) * 2), 250 + Math.min(n, 6) * 50);
         }
         dFx.push({ k: 'flash', rows: full.map((y) => y - HID), t: 0, life: .25 });
         dCombo++;
@@ -6099,6 +6129,13 @@
         const cancel = garbCancel(atk);
         atk -= cancel;
         if (cancel) dropText(`${cancel}列 ふせいだ！`, '#3f7fc4');
+        const just = dJust;   // ジャストガード: すぐ打ち消せた分は、2倍にして敵に返す(上限なし)
+        if (just) {
+          atk += just * 2;
+          dropText(`ジャストガード！ +${just * 2}`, '#d4a20a');
+          [12, 19, 24, 31].forEach((m, i) => note(m, i * .05, .22, 'triangle', .3));
+          if (!still) { const jr = dropCv.getBoundingClientRect(); burstAt(jr.left + 24, jr.bottom - 60, 26, 520); }
+        }
         const quad = n === 4 && !spin;
         if (spin) dropText(`${b2b ? 'れんぞく ' : ''}${spinName} ${LINE_NAME[n] || ''}`.trim(), '#9b4fd0');
         else if (mFull) dropText(`みっちり${longL}！`, '#e2463c');
@@ -6109,7 +6146,10 @@
         if (pc) dropText('ぜんけし！', '#c99a00');
         if (quad || spin === 2 || n >= 5) dShake = mFull ? 1 : .35 + (n >= 5 ? .25 : 0);
         if (atk > 0) foeHit(atk, quad || atk >= 4);
-        (quad || spin === 2 ? [12, 16, 19, 24, 28] : [12, 16, 19].slice(0, n)).forEach((m, i) => note(m + Math.min(Math.max(dCombo, 0), 6), i * .06, .25, 'triangle', .35));
+        /* れんさが続くほど音が上がり、3れんさからはきらきらの駆けあがりも足す */
+        const up = Math.min(Math.max(dCombo, 0), 12);
+        (quad || spin === 2 ? [12, 16, 19, 24, 28] : [12, 16, 19].slice(0, n)).forEach((m, i) => note(m + up, i * .06, .25, 'triangle', .35));
+        if (dCombo >= 2) for (let j = 0; j < Math.min(dCombo + 1, 8); j++) note(24 + up + j * 2, .32 + j * .045, .14, 'sine', .16);
         /* 必殺技: ぜんけし、4列消し、Tスピン(2列以上)、4れんさ以上(そのあと2れんさごと)。
            いちばん強いものを1つ出し、ほかは下の小さい文字にまとめる */
         const chain = dCombo >= 4 && dCombo % 2 === 0;
@@ -6133,6 +6173,24 @@
             tsp ? `${qb ? 'れんぞく ' : ''}Tスピン${LINE_NAME[n] || ''}` : '', chain ? `${dCombo}れんさ！` : ''].filter(Boolean).join(' + ');
           ultReq = { kind: pc ? 'pc' : qb && quad ? 'b2b' : quad ? 'quad' : tsp ? 'tspin' : 'chain', sub, lv: Math.max(1, lv) };
         }
+        /* なかよしアタック: 4列消し以上・3れんさ以上・Tスピン・みっちりで、仲間が追撃する。
+           必殺技が出るときは同じ演出にいっしょに出て、出ないとき(3れんさ・1列のTスピン)は仲間だけの演出 */
+        const asN = assistCount(n, spin, mFull, mHalf, pc, b2b);
+        if (asN) {
+          const ids = assistPick(asN), names = ids.map((i) => PALS[i].name).join('・');
+          const dmg = ids.length * ASSIST_DMG, faces = ids.map(palFace).filter(Boolean);
+          const fxA = ids.length >= 3 ? ['stars', 'meteor'] : ['stars'];
+          if (ultReq) {
+            const o = ultReq.opt || {};
+            ultReq.sub += ` + なかよしアタック ${ids.length}にん！`;
+            ultReq.opt = { ...o, assist: ids, art: assistArt(ids), tag: 'みんなでひっさつ！', fx: [...new Set([...(o.fx || []), ...fxA])],
+              spr: faces.length ? [...faces, ...faces, ...ULT_KINDS[ultReq.kind].spr] : o.spr, onEnd: () => foeHit(dmg, true) };
+          } else {
+            ultReq = { kind: 'assist', sub: `${spin === 2 ? 'Tスピン！' : `${dCombo}れんさ！`} ${ids.length}にん ついげき！`, lv: Math.min(4, 1 + ((ids.length + 1) >> 1)),
+              opt: { name: 'なかよしアタック！', yomi: 'なかよしアタック', assist: ids, art: assistArt(ids), tag: `${names} 参上！`, fx: fxA,
+                spr: faces.length ? [...faces, ...faces, ...PINK_SPR] : undefined, onEnd: () => foeHit(dmg, true) } };
+          }
+        }
       } else {
         dCombo = -1;
         if (spin) { dropText(spinName, '#9b4fd0'); note(19, 0, .15, 'triangle', .3); }   // 列を消さないTスピンは点数だけ。「れんぞく」は切れない
@@ -6144,26 +6202,127 @@
       dropHud();
       if (dRun) dropSpawn();
       if (!dRun) { dFinish = false; return; }
-      if (ultReq) ultFire(ultReq.kind, ultReq.sub, ultReq.lv, ultReq.opt);
+      /* 演出は、一瞬(ヒットストップ)とめてから出す。四つ葉の列を消したときは、そのあとにルーレットが回る */
+      const fires = [];
+      if (ultReq) fires.push(() => ultFire(ultReq.kind, ultReq.sub, ultReq.lv, ultReq.opt));
+      for (let i = 0; i < clovHit; i++) fires.push(cloverRoulette);
+      dropFx(n, spin, fires);
       dFinish = false;
+    }
+    /* 消した手ごたえ: ヒットストップ(一瞬とまる)・盤面がぐっとふくらむ・光。列が多いほど強い */
+    function dropFx(n, spin, fires) {
+      if (still) { fires.forEach((f) => f()); return; }
+      let stop = 0, zoom = 0;
+      if (n >= 4 || spin === 2) { stop = 110; zoom = 1.06; }
+      else if (n === 3) { stop = 70; zoom = 1.035; }
+      else if (n === 2) { stop = 40; zoom = 1.02; }
+      if (dCombo >= 2) stop += 30;
+      if (zoom && dropCv.animate) {
+        dropCv.animate([{ transform: `scale(${zoom})`, filter: 'brightness(1.5)' }, { transform: 'scale(1)', filter: 'brightness(1)' }],
+          { duration: 200 + (zoom - 1) * 3000, easing: 'ease-out' });
+      }
+      if (fires.length) { dPend = fires; dStop = Math.max(stop, 60); }
+      else if (stop) dStop = stop;
+    }
+    /* なかよしアタックに出る仲間の数。4列消し(Tスピンでない)と Tスピンは1人(れんぞくなら2人)、3れんさで1人・5で3人・7以上で全員、
+       はんぶんみっちりは3人、みっちりは全員。ぜんけしが重なると +1 */
+    function assistCount(n, spin, mFull, mHalf, pc, b2b) {
+      let a = 0;
+      if (mFull) a = 5; else if (mHalf) a = 3;
+      if (n >= 4 && !spin) a = Math.max(a, b2b ? 2 : 1);
+      if (spin === 2) a = Math.max(a, b2b ? 2 : 1);
+      if (dCombo >= 7) a = 5; else if (dCombo >= 5) a = Math.max(a, 3); else if (dCombo >= 3) a = Math.max(a, 1);
+      if (a && pc) a++;
+      return Math.min(5, a);
+    }
+    const assistPick = (n) => [1, 2, 3, 4, 5].sort(() => Math.random() - .5).slice(0, n);
+    /* カットインの絵: 仲間が後ろにならんで跳ね、いちばん前にゆうゆう */
+    const assistArt = (ids) => (x, size, t) => {
+      ids.forEach((id, i) => {
+        const f = palFace(id);
+        if (!f) return;
+        const dir = i % 2 ? -1 : 1, k = (i >> 1) + 1, sz = size * .6;
+        const hop = still ? 0 : Math.abs(Math.sin(t * 7 + i * 1.7)) * size * .09;
+        x.drawImage(f, dir * k * size * .4 - sz / 2, -sz * .98 - hop, sz, sz);
+      });
+      if (mascotSprite) x.drawImage(mascotSprite, -size / 2, -size, size, size);
+    };
+    /* ---------- よつばルーレット ---------- */
+    const cloverArt = (x, size, t) => {
+      x.save(); x.translate(0, -size * .5);
+      x.rotate(still ? 0 : t * (t < 2.4 ? 9 : 1.5));
+      const s = size * (.95 + (still ? 0 : Math.sin(t * 6) * .03));
+      x.drawImage(GREEN_SPR[4], -s / 2, -s / 2, s, s);
+      x.restore();
+    };
+    function cloverRoulette() {
+      if (!dRun) return;
+      const idx = (Math.random() * CLOV_OUT.length) | 0, o = CLOV_OUT[idx];
+      ultFire('cloverR', 'ルーレット まわってる！', 3, { name: o.name, nameMax: CLOV_LONG, yomi: o.yomi, noSay: true, tag: 'ルーレット！',
+        roul: { items: CLOV_OUT, pick: idx, last: -1, landed: false }, art: cloverArt, fx: ['stars', 'pillar'], onEnd: () => cloverEffect(o.id) });
+    }
+    /* 盤面のブロックを、列ごとに下へつめる */
+    function dropGravity() {
+      for (let x = 0; x < DW; x++) {
+        let w = DT - 1;
+        for (let y = DT - 1; y >= 0; y--) if (db[y][x]) { const v = db[y][x]; db[y][x] = 0; db[w][x] = v; w--; }
+      }
+    }
+    function cloverEffect(id) {
+      if (!dRun || dOver) return;
+      const f = dFoe, lvl = dLevel;
+      const flashAll = () => dFx.push({ k: 'flash', rows: Array.from({ length: DH }, (_, i) => i), t: 0, life: .45 });
+      if (id === 'all') {
+        for (const row of db) row.fill(0);
+        dScore += PTS_PC[4] * lvl; flashAll();
+        dropText('ぜんけし！', '#c99a00');
+        foeHit(ATK_PC, true);
+      } else if (id === 'gray') {
+        let cnt = 0;
+        for (const row of db) for (let x = 0; x < DW; x++) if (row[x] === 8) { row[x] = 0; cnt++; }
+        dropGravity(); garbClear();   // 盤面の灰色も、とどく前の灰色もぜんぶ。のこったブロックは下へつめる
+        dScore += cnt * 20 * lvl; flashAll();
+        dropText(cnt ? `灰色 ${cnt}マス きえた！` : 'とどく灰色も きえた！', '#6d8a5e');
+      } else if (id === 'ice') {
+        if (f && !f.dying) { f.freeze = 10; dropText('敵がこおった！ 10びょう', '#3fa0d8'); }
+      } else if (id === 'big') {
+        const amt = Math.round(DH * .6);
+        foeHit(amt, true, true);
+        dropText(`大ダメージ！ ${amt}列`, '#d9392b');
+      } else if (id === 'two') {
+        const rows = db.map((row, y) => [row.filter(Boolean).length, y]).filter((a) => a[0] > 0)
+          .sort((a, b) => b[0] - a[0] || b[1] - a[1]).slice(0, 2).map((a) => a[1]).sort((a, b) => a - b);
+        for (const y of rows) { db.splice(y, 1); db.unshift(Array(DW).fill(0)); }
+        dFx.push({ k: 'flash', rows: rows.map((y) => y - HID), t: 0, life: .4 });
+        dLines += rows.length; dScore += 300 * lvl;
+        foeHit(2, false);
+        dropText('追加2列消し！', '#2f9e8f');
+      } else if (id === 'ko') {
+        if (cpu && !cpu.dead && f && !f.dying) { dropText('一撃！', '#d9392b'); cpuDie(cpu); }
+      }
+      dShake = Math.max(dShake, .5);
+      dropHud();
     }
     /* とどく前の灰色の列。雲の1回のこうげきごとに1つのかたまりで、かたまりの中はあなの位置が同じ */
     function garbAdd(n) {
       n = Math.min(n, INCOMING_MAX - dIncoming);
       if (n <= 0) return;
-      dGarb.push(n); dIncoming += n;
+      dGarb.push(n); dGarbT.push(dPlayT); dIncoming += n;
     }
+    /* dJust: 打ち消した分のうち、とどくと決まってから jgWin() ミリ秒いないだった数(ジャストガード) */
     function garbCancel(n) {
       let done = 0;
+      dJust = 0;
       while (n > 0 && dGarb.length) {
         const c = Math.min(n, dGarb[0]);
+        if (dPlayT - dGarbT[0] <= jgWin()) dJust += c;
         dGarb[0] -= c; n -= c; done += c;
-        if (!dGarb[0]) dGarb.shift();
+        if (!dGarb[0]) { dGarb.shift(); dGarbT.shift(); }
       }
       dIncoming -= done;
       return done;
     }
-    function garbClear() { dGarb = []; dIncoming = 0; }
+    function garbClear() { dGarb = []; dGarbT = []; dIncoming = 0; }
     /* 雲のこうげきがとどく: 下から灰色の列(1マスだけあな)を押し上げる */
     function dropGarbage() {
       const sets = dGarb;
@@ -6239,10 +6398,10 @@
     /* ゆうゆうがクローバーを投げる。CPU の盤面へ灰色の列を送り、当たったときの動きは SHOT_SEC 後に出す。
        dD.hp は CPU のしぶとさ(大きいほど送る列が少なくなる) */
     const SHOT_SEC = .4;
-    function foeHit(dmg, big) {
+    function foeHit(dmg, big, force) {   // force: 一度に送れる上限(INCOMING_MAX)を無視する
       const f = dFoe;
       if (!f || f.dying || !cpu || cpu.dead) return;
-      cpuGarbAdd(cpu, Math.max(1, Math.round(dmg / dD.hp)));
+      cpuGarbAdd(cpu, force ? dmg : Math.max(1, Math.round(dmg / dD.hp)), force);
       dHk.throw = .35;
       dFx.push({ k: 'shot', dmg, big, t: 0, life: SHOT_SEC });
       note(9, 0, .08, 'triangle', .2);
@@ -6286,6 +6445,7 @@
         if (f.left <= 10 && f.left > 0 && Math.ceil(f.left) !== before) note(19, 0, .08, 'square', .14);
         if (f.left <= 0) { f.left = 0; dropEnd('time'); return; }
       }
+      if (f.freeze > 0) { f.freeze = Math.max(0, f.freeze - s); return; }   // こおっているあいだは、敵は何もしない(制限時間は進む)
       if (f.spPend) { f.spPend = false; foeSpecial(f); return; }
       cpuStep(dt);
     }
@@ -6450,8 +6610,8 @@
       /* sp 回こうげきするごとに技。ただし 15 秒はあける */
       if (dD.sp > 0 && f.atkN % dD.sp === 0 && dPlayT - f.spT > 15000) f.spPend = true;
     }
-    function cpuGarbAdd(c, n) {
-      n = Math.min(n, INCOMING_MAX - c.inc);
+    function cpuGarbAdd(c, n, force) {
+      if (!force) n = Math.min(n, INCOMING_MAX - c.inc);
       if (n <= 0) return;
       c.garb.push(n); c.inc += n;
     }
@@ -6504,7 +6664,7 @@
           c.flash.t += 1 / 60;
           if (c.flash.t > .25) c.flash = null;
         }
-        if (c.inc && !c.dead) { x.fillStyle = 'rgba(217,57,43,.8)'; x.fillRect(W - 5 * FS, (DH - c.inc) * DC, 5 * FS, c.inc * DC); }
+        if (c.inc && !c.dead) { x.fillStyle = 'rgba(217,57,43,.8)'; const ih = Math.min(c.inc, DH); x.fillRect(W - 5 * FS, (DH - ih) * DC, 5 * FS, ih * DC); }
         x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round';
         c.fx.forEach((t, i) => {
           const p = t.t / t.life, ty = H * .3 + (i * 34 - p * 24) * FS;
@@ -6514,6 +6674,17 @@
           x.fillStyle = t.col; x.fillText(t.txt, W / 2, ty);
         });
         x.globalAlpha = 1;
+      }
+      if (dFoe && dFoe.freeze > 0 && c && !c.dead) {   // こおり: 青い氷でおおう
+        x.fillStyle = 'rgba(150,220,255,.42)'; x.fillRect(0, 0, W, H);
+        x.strokeStyle = 'rgba(255,255,255,.75)'; x.lineWidth = 2;
+        x.beginPath();
+        for (let i = -4; i < 8; i++) { x.moveTo(i * W / 5, 0); x.lineTo(i * W / 5 + H * .5, H); }
+        x.stroke();
+        x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round';
+        x.font = `900 ${22 * FS}px 'Noto Sans JP', sans-serif`;
+        x.lineWidth = 6 * FS; x.strokeStyle = '#fff'; x.strokeText(`こおり ${Math.ceil(dFoe.freeze)}`, W / 2, H * .45);
+        x.fillStyle = '#2b86c5'; x.fillText(`こおり ${Math.ceil(dFoe.freeze)}`, W / 2, H * .45);
       }
       x.setTransform(1, 0, 0, 1, 0, 0);
       const f = dFoe;
@@ -6541,6 +6712,7 @@
     /* おしまい。reason: top 積み上がった / time じかんぎれ / clear 最後の敵をやっつけた */
     function dropEnd(reason) {
       reason = reason || 'top';
+      dStop = 0; dPend = null;
       ultEnd(true);
       dRun = false; dOver = true; dEndWhy = reason;
       cancelAnimationFrame(dRaf);
@@ -6581,7 +6753,7 @@
       dScore = 0; dLines = 0; dLevel = dD.start; dAcc = 0;
       dCombo = -1; dB2B = false; garbClear(); dFx = []; dShake = 0;
       dDeb = { fog: 0, hide: 0, blind: 0, fast: 0 }; dFinish = false; dPlayT = 0; dEndWhy = '';
-      dQueue = []; dBag = []; dBagN = (Math.random() * 8) | 0; dHold = -1; dHoldUsed = false;
+      dQueue = []; dBag = []; dBagN = (Math.random() * 8) | 0; dHold = -1; dHoldClov = false; dHoldUsed = false; dStop = 0; dPend = null; dJust = 0;
       dHk = { hurt: 0, throw: 0, joy: 0 };
       dFoe = foeMake(0);
       cpu = cpuNew();
@@ -6614,6 +6786,12 @@
       dLast = now;
       if (dPaused) return;
       if (ult) return;   // 必殺技のあいだは盤面も雲も止める
+      if (dStop > 0) {   // ヒットストップ: 消した瞬間だけ止まって、そのあと演出を出す
+        dStop -= dt;
+        if (dStop <= 0) { dStop = 0; const fs = dPend; dPend = null; if (fs) fs.forEach((fn) => fn()); }
+        dropDraw(); foeDraw(now);
+        return;
+      }
       dPlayT += dt;
       for (const k in dDeb) dDeb[k] = Math.max(0, dDeb[k] - dt / 1000);
       /* 重力: 決まった時間ごとに1段落ちる。着地したら dD.lock(普通は500ミリ秒)たつか、15回動かしたところで固まる */
@@ -6657,6 +6835,18 @@
       x.fill();
       x.fillStyle = 'rgba(255,255,255,.4)';
       x.fillRect(px + g + s * .18, py + g + s * .14, w * .45, s * .14);
+    }
+    /* 四つ葉のマス: 金色のタイルに四つ葉。ぴかぴか光る */
+    function clovCell(x, px, py, s, t) {
+      dropBlock(x, px, py, s, '#fff1a8');
+      x.drawImage(GREEN_SPR[0], px + s * .1, py + s * .1, s * .8, s * .8);
+      x.save();
+      x.globalAlpha = .25 + .3 * Math.abs(Math.sin(t * 5 + px * .05));
+      x.fillStyle = '#fff';
+      x.fillRect(px + 1, py + 1, s - 2, s - 2);
+      x.restore();
+      x.strokeStyle = 'rgba(235,170,0,.95)'; x.lineWidth = 2;
+      x.strokeRect(px + 1.5, py + 1.5, s - 3, s - 3);
     }
     /* NEXT・HOLD かくし: 灰色にして「？」 */
     function dropQ(x, w, h) {
@@ -6711,7 +6901,13 @@
         /* オーロラカーテンなど: 置いたつみきが見えない(ときどき、うっすら光る) */
         const blind = dDeb.blind > 0 && !dOver;
         if (blind) x.globalAlpha = .05 + .25 * Math.max(0, Math.sin(performance.now() / 260)) ** 8;
-        for (let y = HID; y < DT; y++) for (let c = 0; c < DW; c++) if (db[y][c]) dropBlock(x, c * DC, (y - HID) * DC, DC, DROP_COLORS[db[y][c] - 1]);
+        const tNow = performance.now() / 1000;
+        for (let y = HID; y < DT; y++) for (let c = 0; c < DW; c++) {
+          const v = db[y][c];
+          if (!v) continue;
+          if (v >= 100) clovCell(x, c * DC, (y - HID) * DC, DC, tNow);
+          else dropBlock(x, c * DC, (y - HID) * DC, DC, DROP_COLORS[v - 1]);
+        }
         x.globalAlpha = 1;
         if (dp && !dOver) {
           /* ゴースト: このまま落としたときに止まる場所 */
@@ -6723,7 +6919,9 @@
           }
           x.globalAlpha = 1;
           for (let r = 0; r < dp.m.length; r++) for (let c = 0; c < dp.m.length; c++) {
-            if (dp.m[r][c] && dp.y + r >= HID) dropBlock(x, (dp.x + c) * DC, (dp.y + r - HID) * DC, DC, DROP_COLORS[dp.k]);
+            if (!dp.m[r][c] || dp.y + r < HID) continue;
+            if (dp.m[r][c] === 2) clovCell(x, (dp.x + c) * DC, (dp.y + r - HID) * DC, DC, tNow);
+            else dropBlock(x, (dp.x + c) * DC, (dp.y + r - HID) * DC, DC, DROP_COLORS[dp.k]);
           }
         }
       }
@@ -6764,6 +6962,14 @@
       if (dIncoming && !dOver) {
         x.fillStyle = 'rgba(217,57,43,.8)';
         x.fillRect(0, (DH - dIncoming) * DC, 4 * FS, dIncoming * DC);
+        /* ジャストガードの受付中は、いちばん古いかたまりが金色に光る */
+        const jl = dGarbT.length ? 1 - (dPlayT - dGarbT[0]) / jgWin() : 0;
+        if (jl > 0 && dGarb[0]) {
+          x.fillStyle = `rgba(255,200,40,${.5 + .4 * Math.abs(Math.sin(performance.now() / 120))})`;
+          x.fillRect(0, (DH - dGarb[0]) * DC, 7 * FS, dGarb[0] * DC);
+          x.fillStyle = 'rgba(255,255,255,.9)';
+          x.fillRect(7 * FS, (DH - dGarb[0] * jl) * DC, 2 * FS, dGarb[0] * jl * DC);
+        }
       }
       /* れんさ、クローバー！などの文字 */
       let i = 0;
@@ -6975,6 +7181,14 @@
       const mood = f.hurt > 0 || g ? 'hurt' : dOver ? 'normal' : angry ? 'angry' : 'normal';
       const big3d = f.def.look === 'mapi' || f.def.look === 'tecchi' || f.def.look === 'jii';
       drawFoeArt(x, f.def, cx, big3d ? cy + 6 : cy, big3d ? sc * .74 : sc, mood, alpha, f.hurt > .3 && !still, now);
+      if (f.freeze > 0 && !g) {   // こおっている敵: 氷のかたまりに入っている
+        x.save();
+        x.globalAlpha = .5; x.fillStyle = '#a9e1ff';
+        x.beginPath(); x.ellipse(cx, cy, 50 * FG.fs / 2.2, 42 * FG.fs / 2.2, 0, 0, Math.PI * 2); x.fill();
+        x.globalAlpha = .9; x.strokeStyle = '#fff'; x.lineWidth = 2;
+        x.beginPath(); x.moveTo(cx - 20, cy - 16); x.lineTo(cx - 6, cy - 4); x.moveTo(cx + 18, cy + 12); x.lineTo(cx + 6, cy + 2); x.stroke();
+        x.restore();
+      }
       /* 雲のこうげき: ゆうゆうにかみなりを落とす */
       if (f.atk > 0 && !dOver) {
         const hk = FG.hs / 84;
@@ -7088,6 +7302,13 @@
       mitchiri: { name: 'みっちり！', glow: 'rgba(255,240,200,.8)', dark: 'rgba(40,0,6,.96)',
         ray: ['rgba(255,80,60,.36)', 'rgba(255,215,80,.3)'], band: ['#a8001a', '#ff3b2f', '#ffd23a'],
         fill: ['#ffffff', '#ffe36a', '#ff3b2f'], edge: '#3d0008', spr: RAINBOW_SPR, bang: true },
+      /* よつばルーレット(金と緑)と、なかよしアタック(ピンク) */
+      cloverR: { name: 'よつばルーレット！', glow: 'rgba(255,235,120,.72)', dark: 'rgba(30,24,0,.96)',
+        ray: ['rgba(255,225,90,.38)', 'rgba(120,230,90,.28)'], band: ['#7a5a00', '#e0a81a', '#7be04a'],
+        fill: ['#fffdf0', '#ffe45a', '#3fb34a'], edge: '#3a2a00', spr: [GREEN_SPR[4], GREEN_SPR[4], GREEN_SPR[0], GREEN_SPR[3]], bang: true },
+      assist: { name: 'なかよしアタック！', glow: 'rgba(255,190,230,.66)', dark: 'rgba(32,6,28,.96)',
+        ray: ['rgba(255,140,200,.34)', 'rgba(255,230,120,.26)'], band: ['#8a1f62', '#ef6aa6', '#ffd23a'],
+        fill: ['#ffffff', '#ffd8ec', '#ef6aa6'], edge: '#3a0a2a', spr: PINK_SPR },
       mhalf: { name: 'はんぶんみっちり！', glow: 'rgba(255,170,110,.66)', dark: 'rgba(36,8,0,.95)',
         ray: ['rgba(255,120,60,.32)', 'rgba(255,210,120,.22)'], band: ['#8a2a00', '#f0663c', '#ffc35a'],
         fill: ['#ffffff', '#ffd7a0', '#f0663c'], edge: '#3a1000', spr: PINK_SPR },
@@ -7117,10 +7338,11 @@
       let tg = opt.tgt ? opt.tgt() : null;
       if (!tg) { const fr = foeCv.getBoundingClientRect(); tg = [fr.left + fr.width * FOE_X / FW, fr.top + fr.height * FOE_Y / FH]; }
       const u = { kind, k, sub, lv, t: 0, out: 0, last: performance.now(), vw, vh, cx, cy, src,
-        name: opt.name || k.name, foe: opt.foe ? opt.foe.def : null, onEnd: opt.onEnd || null,
+        name: opt.roul ? opt.roul.items[0].name : (opt.name || k.name), foe: opt.foe ? opt.foe.def : null, onEnd: opt.onEnd || null,
         status: opt.status || dropStatus, spr: opt.spr || k.spr, art: opt.art || null, tag: opt.tag || '', fx: opt.fx || [], big: opt.big || '',
+        roul: opt.roul || null, nameMax: opt.nameMax || '',
         tx: clamp(tg[0], 40, vw - 40), ty: clamp(tg[1], 40, vh - 40),
-        dur: still ? 1.4 : (kind === 'clear' ? 3.6 : 2.2 + lv * .15 + (opt.fx && opt.fx.length > 3 ? .5 : 0)),
+        dur: still ? 1.4 : (kind === 'clear' ? 3.6 : kind === 'cloverR' ? 4 : 2.2 + lv * .15 + (opt.fx && opt.fx.length > 3 ? .5 : 0)),
         spin: Math.random() * 6.28, ps: [], streaks: [], bolts: [], rainAcc: 0 };
       if (!still) {
         ultExtraInit(u);
@@ -7147,18 +7369,19 @@
         }
       }
       ult = u;
-      if (!k.foe && kind !== 'clear') u.status.textContent = `ひっさつわざ「${u.name}」！ ${sub}`;
+      if (u.roul) u.status.textContent = 'よつばルーレット まわってる！';
+      else if (!k.foe && kind !== 'clear') u.status.textContent = `ひっさつわざ「${u.name}」！ ${sub}`;
       if (k.foe) foeSound(lv); else ultSound(lv);
       /* 技の名前を声で叫ぶ。ゆうゆうの技はぜんぶ、敵はラスボス(voice があるもの)だけ。どーんの音に合わせる */
       const vo = k.foe ? u.foe && u.foe.voice : opt.voice || null;
       const line = k.foe ? (vo ? (opt.yomi || u.name) + '！' : '') : kind === 'clear' ? 'やったね！ クリア！' : (opt.yomi || u.name) + '！';
-      if (line) setTimeout(() => { if (ult === u) say(line, vo); }, 400);
+      if (line && !opt.noSay) setTimeout(() => { if (ult === u) say(line, vo); }, 400);
       buzz(k.foe ? [120, 40, 120, 40, 300] : [40, 30, 60, 30, 220]);
       cancelAnimationFrame(ultRaf);
       ultRaf = requestAnimationFrame(ultTick);
     }
     function ultSkip() {
-      if (ult && !ult.out && ult.t > ULT_SKIP) ult.out = .001;
+      if (ult && !ult.out && ult.t > ULT_SKIP && !(ult.roul && !ult.roul.landed)) ult.out = .001;   // ルーレットは止まるまで飛ばせない
     }
     function ultEnd(quiet) {
       if (quiet) ultQ = [];
@@ -7178,6 +7401,29 @@
       }
       if (!quiet && ultQ.length) ultFire(...ultQ.shift());
     }
+    /* ルーレット: 技の名前が6つの中を回って、だんだんおそくなって止まる。止まるまでの回数は、ゴールが決まった技の番号になるように合わせる */
+    function ultRoul(u) {
+      const R = u.roul, n = R.items.length, T0 = .5, T1 = 2.4;
+      if (u.t < T0) return;
+      if (still || u.t >= T1) {
+        if (R.landed) return;
+        R.landed = true;
+        const o = R.items[R.pick];
+        u.name = o.name; u.sub = o.desc;
+        u.status.textContent = `よつばルーレット「${o.name}」！ ${o.desc}`;
+        [0, 4, 7, 12, 16].forEach((m, i) => note(m + 12, i * .05, .3, 'triangle', .3));
+        buzz([60, 30, 120]);
+        if (!still) burstAt(u.cx, u.cy, 50, 800);
+        setTimeout(() => { if (ult === u) say(o.yomi + '！', { pitch: 1.3, rate: 1.05 }); }, 150);
+        return;
+      }
+      const p = (u.t - T0) / (T1 - T0), steps = Math.floor((n * 4 + R.pick) * (1 - Math.pow(1 - p, 2.6))), idx = steps % n;
+      if (idx !== R.last) {
+        R.last = idx;
+        u.name = R.items[idx].name; u.sub = 'ルーレット まわってる！';
+        note(10 + idx * 2, 0, .05, 'square', .12);
+      }
+    }
     function ultTick(now) {
       const u = ult;
       if (!u) return;
@@ -7186,6 +7432,7 @@
       u.t += dt;
       if (u.out) u.out += dt;
       if (u.t >= u.dur || u.out > .22) { ultEnd(); return; }
+      if (u.roul) ultRoul(u);
       if (!still) {
         for (const p of u.ps) {
           if (p.delay > 0) { p.delay -= dt; continue; }
@@ -7324,7 +7571,7 @@
       const wide = vw > 720;
       const tx = wide ? vw * .42 : vw * .5;
       x.font = "900 100px 'Noto Sans JP', sans-serif";
-      const mw = x.measureText(u.name).width / 100;   // 1px あたりの名前の幅
+      const mw = x.measureText(u.nameMax || u.name).width / 100;   // 1px あたりの名前の幅(ルーレットは、いちばん長い名前で決めて大きさをそろえる)
       const fs = Math.min((vw * (wide ? .6 : .9)) / mw, 140, vh * .15);
       const p = still ? 1 : clamp((t - .22) / .25, 0, 1);
       if (still || t > .22) {
