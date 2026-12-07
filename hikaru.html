@@ -6017,9 +6017,9 @@
        bolt: かみなりが出る場所(敵から) / arc: 投げたクローバーの山なり / dmg: ダメージの数字(敵から) */
     const FOE_GEOM = {
       wide: { W: 320, H: 112, fx: 250, fy: 62, fs: 1, hx: 58, hs: 84, hud: 186, label: [10, 12], atk: 112 - 20,
-        tm: [142, 14], inc: [142, 84], idle: [170, 14], bolt: [-30, 14], arc: [0, -34], shotTo: [-30, 0], dmg: [-44, -18] },
+        tm: [142, 14], inc: [142, 84], idle: [170, 14], bolt: [-30, 14], arc: [0, -34], shotTo: [-30, 0], dmg: [-44, -18], guard: [136, 60, 26, 19] },
       tall: { W: 200, H: 370, fx: 100, fy: 110, fs: 1.4, hx: 100, hs: 120, hud: 8, label: [8, 250], atk: 186,
-        tm: [100, 210], inc: [100, 230], idle: [100, 210], bolt: [0, 34], arc: [44, 0], shotTo: [0, 36], dmg: [56, -36] },
+        tm: [100, 210], inc: [100, 230], idle: [100, 210], bolt: [0, 34], arc: [44, 0], shotTo: [0, 36], dmg: [56, -36], guard: [100, 264, 38, 34] },
     };
     let FG = FOE_GEOM.wide, FW = FG.W, FH = FG.H, FOE_X = FG.fx, FOE_Y = FG.fy;
     function foeGeom(tall) {
@@ -6207,61 +6207,52 @@
       if (!free && dStock <= 0) return false;
       if (!free) { dStock--; stockHud(); }
       live(free ? `みんなが ${what} を守ってくれた！` : `ストックで ${what} をふせいだ！ (のこり${dStock})`, 'ok');
-      dropText(free ? 'みんなでガード！' : 'ストックでガード！', '#7a4fd0');
-      guardShow(sp);
+      guardShow(sp, free ? 'みんなでガード！' : 'ストックでガード！');
       [7, 14, 19, 26].forEach((m, i) => note(m, i * .05, .2, 'triangle', .3));
       return true;
     }
-    /* 守る演出: 仲間が盤面の下のほうに出て盾をかまえ、下から来たこうげきをはね返す。いま敵になっている人は出ない */
+    /* 守る演出: 仲間が上のバトル画面で、ゆうゆうと敵のあいだに出て盾をかまえ、敵のこうげきをはね返す。
+       盤面が見えなくならないように、盤面の上には何も描かない。いま敵になっている人は出ない */
     const GUARD_SEC = 1.4;
-    function guardShow(sp) {
+    function guardShow(sp, txt) {
       const foeWho = dFoe ? FOE_BUST[dFoe.def.look] : undefined;
       const old = dFx.find((f) => f.k === 'guard');
       dFx = dFx.filter((f) => f.k !== 'guard');
-      dFx.push({ k: 'guard', sp, ids: [1, 2, 3, 4, 5].filter((i) => PALS[i].who !== foeWho),
+      dFx.push({ k: 'guard', sp, txt, ids: [1, 2, 3, 4, 5].filter((i) => PALS[i].who !== foeWho),
         t: old ? Math.min(old.t, .18) : 0, life: GUARD_SEC });   // 出ているあいだに次が来たら、引っこまずにもう一度受ける
       if (dFoe) dFoe.atk = .7;
     }
-    function guardDraw(x, f, FS) {
-      const W = DW * DC, H = DH * DC, n = f.ids.length, gap = W / n, sz = gap * 1.2;
+    /* foeDraw から呼ぶ。座標は FOE_GEOM(guard は [まん中x, まん中y, 顔の大きさ, 顔の間かく]) */
+    function guardDraw(x, f) {
+      const [cx, cy, sz, gap] = FG.guard, n = f.ids.length, hit = .45;
       const rise = still ? 1 : 1 - Math.pow(1 - Math.min(1, f.t / .18), 3);
-      const base = H * .74 + (1 - rise) * (H * .26 + sz), bar = base + sz * .86;
       x.save();
-      x.globalAlpha = Math.min(1, (f.life - f.t) / .25);
-      /* 仲間がブロックにまぎれないように、うしろを白くぼかす */
-      const bg = x.createLinearGradient(0, base - sz * 1.3, 0, base - sz * .6);
-      bg.addColorStop(0, 'rgba(255,255,255,0)'); bg.addColorStop(1, 'rgba(255,255,255,.86)');
-      x.fillStyle = bg; x.fillRect(0, base - sz * 1.3, W, H - base + sz * 1.3);
-      /* 下から来るこうげき: 盾に当たってはね返る */
-      const hit = .45;
-      for (let i = 0; i < 5; i++) {
-        const s = gap * .42, cx = W * (i + .5) / 5;
-        let bx = cx, by;
-        if (f.t < hit) by = H - (H - bar - 4 * FS) * Math.max(0, (f.t - .12) / (hit - .12));
-        else { const d = f.t - hit; bx = cx + (i - 2) * d * W * .5; by = bar + d * d * H * .9; }
-        if (by < H) dropBlock(x, bx - s / 2, by, s, f.sp ? '#8a4fd0' : '#8d949c');
-      }
-      /* 盾の光 */
-      const flash = f.t > hit ? Math.max(0, 1 - (f.t - hit) / .35) : 0;
-      x.lineCap = 'round';
-      for (const [w, col] of [[14, `rgba(150,225,90,${.35 + .45 * flash})`], [4, 'rgba(255,255,255,.95)']]) {
-        x.strokeStyle = col; x.lineWidth = w * FS;
-        x.beginPath(); x.moveTo(3 * FS, bar - 10 * FS); x.quadraticCurveTo(W / 2, bar + 12 * FS, W - 3 * FS, bar - 10 * FS); x.stroke();
-      }
+      x.globalAlpha = Math.max(0, Math.min(1, rise, (f.life - f.t) / .25));
       /* 仲間の顔と、手に持つ盾 */
       f.ids.forEach((id, k) => {
-        const face = palFace(id), cx = gap * (k + .5);
-        const dy = still || f.t < hit ? 0 : Math.sin(Math.min(1, (f.t - hit) / .25) * Math.PI) * sz * .12;
-        if (face) x.drawImage(face, cx - sz / 2, base - sz * .9 + dy, sz, sz);
-        const w = gap * .78, h = gap * .82, top = base - sz * .1 + dy;
+        const face = palFace(id), px = cx + (k - (n - 1) / 2) * gap;
+        const dy = (1 - rise) * sz * .6 - (still || f.t < hit ? 0 : Math.sin(Math.min(1, (f.t - hit) / .25) * Math.PI) * sz * .12);
+        if (face) x.drawImage(face, px - sz / 2, cy - sz * .7 + dy, sz, sz);
+        const w = sz * .62, h = sz * .64, top = cy + sz * .08 + dy;
         x.beginPath();
-        x.moveTo(cx - w / 2, top); x.lineTo(cx + w / 2, top);
-        x.quadraticCurveTo(cx + w / 2, top + h * .7, cx, top + h);
-        x.quadraticCurveTo(cx - w / 2, top + h * .7, cx - w / 2, top);
+        x.moveTo(px - w / 2, top); x.lineTo(px + w / 2, top);
+        x.quadraticCurveTo(px + w / 2, top + h * .7, px, top + h);
+        x.quadraticCurveTo(px - w / 2, top + h * .7, px - w / 2, top);
         x.fillStyle = '#fff6c9'; x.fill();
-        x.strokeStyle = '#d99a17'; x.lineWidth = 2 * FS; x.stroke();
-        x.drawImage(GREEN_SPR[4], cx - w * .3, top + h * .08, w * .6, w * .6);
+        x.strokeStyle = '#d99a17'; x.lineWidth = 1.2; x.stroke();
+        x.drawImage(GREEN_SPR[4], px - w * .3, top + h * .08, w * .6, w * .6);
       });
+      /* 敵から飛んできたこうげきが、盾に当たってはね返る */
+      const ex = FOE_X + FG.bolt[0], ey = FOE_Y + FG.bolt[1], s = sz * .4;
+      const tx = cx + (FG === FOE_GEOM.tall ? 0 : (n - 1) / 2 * gap), ty = FG === FOE_GEOM.tall ? cy - sz * .5 : cy;
+      let bx, by;
+      if (f.t < hit) { const q = f.t / hit; bx = ex + (tx - ex) * q; by = ey + (ty - ey) * q; }
+      else { const d = f.t - hit; bx = tx + d * 90; by = ty - d * 170 + d * d * 260; }
+      if (f.t < hit + .5) dropBlock(x, bx - s / 2, by - s / 2, s, f.sp ? '#8a4fd0' : '#8d949c');
+      x.font = `900 ${sz * .4}px 'Noto Sans JP', sans-serif`;
+      x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round';
+      x.lineWidth = 3.5; x.strokeStyle = '#fff'; x.strokeText(f.txt, cx, cy - sz * .88);
+      x.fillStyle = '#7a4fd0'; x.fillText(f.txt, cx, cy - sz * .88);
       x.restore();
     }
     const CLOV_OUT = [
@@ -7402,7 +7393,6 @@
           x.fillRect(7 * FS, (DH - dGarb[0] * jl) * DC, 2 * FS, dGarb[0] * jl * DC);
         }
       }
-      if (!dOver) for (const f of dFx) if (f.k === 'guard') guardDraw(x, f, FS);
       /* れんさ、クローバー！などの文字 */
       let i = 0;
       x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round';
@@ -7626,7 +7616,7 @@
         x.restore();
       }
       /* 雲のこうげき: ゆうゆうにかみなりを落とす */
-      if (f.atk > 0 && !dOver) {
+      if (f.atk > 0 && !dOver && !dFx.some((d) => d.k === 'guard')) {   // ガードしたときは、かみなりは届かない
         const hk = FG.hs / 84;
         const x0 = cx + FG.bolt[0], y0 = cy + FG.bolt[1], x1 = FG.hx + 8 * hk, y1 = FH - 6 - 48 * hk, n = 7;
         /* ぎざぎざは、かみなりの向きと直角にふる */
@@ -7701,6 +7691,7 @@
       /* 何体目か(ボスは BOSS) */
       x.textAlign = 'left'; x.font = "700 10px 'Noto Sans JP', sans-serif"; x.fillStyle = f.last ? '#d9392b' : '#55704a';
       x.fillText(f.last ? 'BOSS' : `${f.stage + 1}/${dD.last + 1}体目`, bx, 33);
+      if (!dOver) for (const d of dFx) if (d.k === 'guard') guardDraw(x, d);
     }
 
     /* ================================================================
