@@ -301,7 +301,7 @@ const ACH = [];
   add('en', 'えんえん15分', 'えんえんモードで、ステージ時間 15 分に届く', (s, r) => r && r.stageT >= 900);
 })();
 
-/* ここはコピー: hikaru.html の 5483 行から 5884 行(BUST_FS、makeBust、bust)を、そのまま貼ってある。 */
+/* ここはコピー: hikaru.html の 5488 行から 5889 行(BUST_FS、makeBust、bust)を、そのまま貼ってある。 */
     const BUST_FS = `
     precision highp float;
     uniform vec2 uRes; uniform float uT, uWho, uMood, uPx, uFlash;
@@ -2791,7 +2791,7 @@ UI.home = function () {
   if (S.allies.indexOf(sel.char) < 0) sel.char = 0;
   const maxW = S.maxWrath;
   sel.wrath = clamp(sel.wrath, 0, maxW);
-  let h = '<div class="home"><h1>なかよしサバイバー</h1><div class="sub">ゆうゆうのへや</div>';
+  let h = '<div class="home"><button id="toRoom">へやへもどる</button><h1>なかよしサバイバー</h1><div class="sub">ゆうゆうのへや</div>';
   h += '<div class="clover">クローバー <b>' + S.clover + '</b></div>';
   h += '<div class="lab">あそぶ子</div><div class="row chars">';
   CHARS.forEach((c) => {
@@ -2816,6 +2816,7 @@ UI.home = function () {
   document.querySelectorAll('[data-st]').forEach((b) => b.onclick = () => { const i = +b.dataset.st, s = STAGES[i]; if (s.unlock === null || S.cleared[s.unlock]) { sel.stage = i; persist(); AU.click(); UI.home(); } });
   $('wm').onclick = () => { sel.wrath = Math.max(0, sel.wrath - 1); persist(); UI.home(); };
   $('wp').onclick = () => { sel.wrath = Math.min(maxW, sel.wrath + 1); persist(); UI.home(); };
+  $('toRoom').onclick = () => { location.href = 'hikaru.html'; };
   $('play').onclick = () => { AU.ensure(); startGame(); };
   $('mShop').onclick = UI.shop; $('mDex').onclick = UI.dex; $('mAch').onclick = UI.ach; $('mSet').onclick = UI.settings;
   $('tgShake').onchange = (e) => { S.settings.shake = e.target.checked; persist(); };

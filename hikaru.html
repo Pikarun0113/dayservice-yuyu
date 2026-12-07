@@ -385,6 +385,7 @@
       color: var(--deep);
       font-family: 'Noto Sans JP', sans-serif;
       text-align: left;
+      text-decoration: none;
       cursor: pointer;
       transition: transform .15s, box-shadow .15s, border-color .15s, background .15s;
     }
@@ -1114,6 +1115,10 @@
             <svg viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="14" fill="#fdf0dc"/><path d="M20 36V14l18-4v22" fill="none" stroke="#3f8f2a" stroke-width="3.5" stroke-linejoin="round"/><ellipse cx="15.5" cy="36.5" rx="6" ry="4.6" fill="#4caf2a"/><ellipse cx="33.5" cy="32.5" rx="6" ry="4.6" fill="#4caf2a"/><path d="M20 19l18-4" stroke="#3f8f2a" stroke-width="3.5"/><g fill="#f5b82b"><circle cx="42" cy="42" r="3"/><circle cx="9" cy="12" r="2.2"/></g></svg>
             <b>ゆうゆう<wbr>リズム</b><span>音に合わせて手をたたく</span>
           </button>
+          <a class="pick" href="survivor.html">
+            <svg viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="14" fill="#e8ecf5"/><g fill="#8e9ab3"><path d="M6 16a5 5 0 0 1 6-6 6 6 0 0 1 10 3 4 4 0 0 1-1 8H10a4 4 0 0 1-4-5z"/><path d="M31 13a5 5 0 0 1 8-3 5 5 0 0 1 7 6 4 4 0 0 1-4 5H32a4 4 0 0 1-1-8z"/><path d="M5 42a5 5 0 0 1 6-6 6 6 0 0 1 9 3 4 4 0 0 1-2 7H9a4 4 0 0 1-4-4z"/></g><g fill="#4caf2a"><circle cx="29" cy="29" r="6"/><circle cx="39" cy="29" r="6"/><circle cx="29" cy="39" r="6"/><circle cx="39" cy="39" r="6"/></g><circle cx="34" cy="34" r="3" fill="#f5c23b"/></svg>
+            <b>なかよし<wbr>サバイバー</b><span>よけながら雲をやっつける</span>
+          </a>
         </div>
         <p class="picker_group" id="pickHead">あたまを使うあそび</p>
         <div class="picker_row" role="group" aria-labelledby="pickHead">
@@ -10024,7 +10029,7 @@
     /* ================================================================
        あそびの一覧: 選んだあそびだけを下に出し、ほかはかくしてページを短くする
     ================================================================ */
-    const picks = [...document.querySelectorAll('.pick')];
+    const picks = [...document.querySelectorAll('.pick[data-game]')];
     const gameCards = [...document.querySelectorAll('#gameStage > .game_card')];
     let pickedGame = null;
     function gameShow(name) {
