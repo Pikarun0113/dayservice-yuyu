@@ -802,6 +802,10 @@
     .drop_pad .seg { min-width: 48px; padding: 10px 0; font-size: 1.1rem; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
     .drop_pad .seg:active { background: #eef8e6; }
     .drop_exit { display: none; }
+    /* 横移動の速さ(DAS と ARR)のつまみ */
+    .drop_das label { margin-left: 0; }
+    .drop_das input { width: 120px; accent-color: var(--green); }
+    .drop_das output { min-width: 4.2em; }
     /* 敵(CPU)の盤面。名前が長いときは … で切る */
     .drop_side canvas.drop_cpu { width: min(24vw, 110px); height: auto; background: #f8f1ee; box-shadow: inset 0 0 0 2px #ecd6cf; }
     .drop_side canvas.rensa_cpu { width: min(30vw, 144px); height: auto; border-radius: 10px; background: linear-gradient(#fbf1f1, #f3f0ea); box-shadow: inset 0 0 0 3px #e6cfcf; }
@@ -933,7 +937,7 @@
       padding: max(8px, env(safe-area-inset-top)) 8px max(8px, env(safe-area-inset-bottom));
       background: linear-gradient(#dff0fa, #eef7e6); overflow: hidden; touch-action: none; overscroll-behavior: contain;
     }
-    #g_drop.is-big > :is(h3, p:not(.memo_status), .card_close, .drop_diff, .drop_size, .game_best) { display: none; }
+    #g_drop.is-big > :is(h3, p:not(.memo_status), .card_close, .drop_diff, .drop_size, .drop_das, .game_best) { display: none; }
     #g_drop.is-big .drop_exit { display: inline-block; }
     #g_drop.is-big .drop_foe { flex: none; width: auto; height: min(12vh, 90px); max-width: 100%; margin: 0 auto; }
     #g_drop.is-big .drop { flex: 1; min-height: 0; margin: 0; gap: 8px; align-items: stretch; }
@@ -1234,10 +1238,11 @@
           <p>最後の敵(ボス)をやっつけるとクリア。「普通」まではくろくもキングがボスで、「少し難しい」からは、なかまが「めちゃ激おこってるめちゃ怖い」すがたで敵になって出てきます。ボスは、少し難しいがちーたん、ちゃんと難しいがまりこさん、超激ムズがおじいさん、極鬼ムズがまーぴー、神の領域がてっち。あとの敵ほど、考えるのも手を動かすのも速くなります。敵はときどき画面いっぱいの技を出してきます(きり、NEXTかくし、つみきが見えなくなる、3倍速など)。敵1体ごとに制限時間があり、0になると「じかんぎれ」。ぜんけし、4列消し、Tスピン、れんさ、とどめの一撃では、ゆうゆうのひっさつわざが出ます。クリアしたむずかしさには ★ がつきます。</p>
           <p>ブロックの1マスが、ときどき(30個に1個くらい)金色の四つ葉になります。四つ葉のある列を消すと「よつばルーレット」が回り、全消し、灰色のところだけ全部消し、敵をこおらせる(10秒)、大ダメージ、追加2列消し、のどれかが当たります。四つ葉を2個以上いっぺんに消すと「れんぞくチャンス」になり、2回目からのルーレットには「敵を一撃でたおす」も入ります。四つ葉が出るのはゆうゆうの盤面だけです。盤面のいちばん高いところが 80% 以上までつみあがったピンチのときは、下で説明する10秒の「ガード」が出ている間だけ、出てくるブロックぜんぶに四つ葉がつきます(ほかのときは30個に1個です)。さらに、赤い「丸に斜線」のマス(ストックブロック。15個に2個くらい)がある列を消すと、ストックが1つふえます(いくつでもためられます)。ストックがあれば、敵がこうげきしてくる(灰色の列を送る、技を出す)たびに1つ使って、仲間がそのこうげきを守ってくれます。ピンチに入ってから10秒のあいだは、ストックがなくても仲間がぜんぶのこうげきを守ってくれて、ストックはへりません。10秒をすぎると、ストックを使って守ります。この10秒のガードは、残りの秒数が盤面の下に「ガード」と出ます。ガードが終わる(10秒たつか、80% 未満にもどる)と、30秒のあいだは次のガードが出ません。</p>
           <p>4列消し以上、3れんさ以上、Tスピン、みっちりのときは、まーぴー・てっち・ちーたん・まりこさん・おじいさんが追撃する「なかよしアタック」が出ます(1人につき +2)。3れんさで1人、5れんさで3人、7れんさ以上で全員です。敵のこうげきを受けてすぐ(「退屈」は3秒いない、「神の領域」は0.5秒いない)に列を消して打ち消すと「ジャストガード」になって、打ち消した列の2倍を敵に返します。ジャストガードできる間は、左はしの赤い帯が金色に光ります。</p>
-          <p>← → 移動、↑ か X 右回り、Z か Ctrl 左回り、C か Shift ホールド、↓ ゆっくり落とす、スペース 一気に落とす、P 一時停止。スマホは下のボタンで動かせます。</p>
+          <p>← → 移動、↑ か X 右回り、Z か Ctrl 左回り、C か Shift ホールド、↓ ゆっくり落とす、スペース 一気に落とす、P 一時停止。スマホは下のボタンで動かせます。キーの ← → を押しつづけたときの速さは、下の「DAS」(つづけて動きはじめるまでの時間)と「ARR」(1マス動く間かく。0 は一気にはしまで)で変えられます。</p>
           <p>盤面は「10×20」と、横20・縦50の「20×50」から選べます。20×50 は画面いっぱいの大画面で遊び、下の「もどる」で一時停止してカードにもどります。10×20 も、上の「大画面」ボタンで画面いっぱいにできます。20×50 は列が長いぶん、落ちる速さと敵1体ごとの制限時間を盤面に合わせて調整してあり、ベストとクリアの記録も 10×20 とは別です。</p>
           <div class="seg_row drop_size" id="dropSize" role="group" aria-label="盤面の大きさ"><span>ばんめん</span><button type="button" class="seg" data-board="std">10×20</button><button type="button" class="seg" data-board="big">20×50 大画面</button></div>
           <div class="seg_row drop_diff" id="dropDiff" role="group" aria-label="むずかしさ"></div>
+          <div class="seg_row drop_das" role="group" aria-label="横移動の速さ"><span>横移動</span><label>DAS<input type="range" id="dropDas" min="50" max="300" step="1"><output id="dropDasV"></output></label><label>ARR<input type="range" id="dropArr" min="0" max="100" step="1"><output id="dropArrV"></output></label></div>
           <canvas class="drop_foe" id="dropFoe" width="320" height="112" aria-hidden="true"></canvas>
           <div class="drop">
             <div class="drop_side">HOLD<canvas class="drop_hold" id="dropHold" aria-hidden="true"></canvas></div>
@@ -7190,6 +7195,7 @@
       dPlayT += dt;
       dangerUpdate();
       for (const k in dDeb) dDeb[k] = Math.max(0, dDeb[k] - dt / 1000);
+      dropShift(performance.now());
       /* 重力: 決まった時間ごとに1段落ちる。着地したら dD.lock(普通は500ミリ秒)たつか、15回動かしたところで固まる */
       dAcc += dt;
       const sp = dropSpeed();
@@ -8316,8 +8322,42 @@
       dropDraw();
     }
     const DROP_KEYS = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'rotate', x: 'rotate', z: 'ccw', Control: 'ccw', c: 'hold', Shift: 'hold', ArrowDown: 'soft', ' ': 'hard' };
+    /* キーの横移動。OS のキーリピートは使わず、押した瞬間に1マス、DAS ミリ秒たったら ARR ミリ秒ごとに1マス(ARR 0 は一気にはしまで)。
+       必殺技やヒットストップの間も DAS はたまる */
+    let dDas = clamp(Number(store.get('hikaruDropDas', 170)), 50, 300), dArr = clamp(Number(store.get('hikaruDropArr', 33)), 0, 100);
+    const dSideHeld = { left: false, right: false };
+    let dSide = 0, dSideNext = 0;   // 動いている向き(-1 左、1 右、0 なし)と、次に動く時刻
+    function dropSidePress(a) {
+      dSideHeld[a] = true;
+      dSide = a === 'left' ? -1 : 1;
+      dSideNext = performance.now() + dDas;
+    }
+    function dropSideRelease(a) {
+      dSideHeld[a] = false;
+      if (dSide !== (a === 'left' ? -1 : 1)) return;
+      const other = a === 'left' ? 'right' : 'left';
+      if (dSideHeld[other]) dropSidePress(other); else dSide = 0;
+    }
+    function dropShift(now) {
+      if (!dSide || now < dSideNext) return;
+      if (!dArr) { while (dropMove(dSide, 0)) dropNudge(); dSideNext = now; return; }
+      if (now - dSideNext > 50) dSideNext = now;   // 止まっていた間のぶんを、まとめて動かさない
+      while (now >= dSideNext) { dSideNext += dArr; if (dropMove(dSide, 0)) dropNudge(); }
+    }
+    addEventListener('keyup', (e) => { const a = DROP_KEYS[e.key]; if (a === 'left' || a === 'right') dropSideRelease(a); });
+    addEventListener('blur', () => { dSideHeld.left = dSideHeld.right = false; dSide = 0; });
+    (function () {
+      const bind = (id, val, key, set) => {
+        const el = $(id), out = $(id + 'V');
+        el.value = val; out.textContent = `${val}ms`;
+        el.addEventListener('input', () => { set(+el.value); out.textContent = `${el.value}ms`; store.set(key, +el.value); });
+      };
+      bind('dropDas', dDas, 'hikaruDropDas', (v) => { dDas = v; });
+      bind('dropArr', dArr, 'hikaruDropArr', (v) => { dArr = v; });
+    })();
     dropCv.addEventListener('keydown', (e) => {
       const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+      if ((DROP_KEYS[k] === 'left' || DROP_KEYS[k] === 'right') && !e.repeat) dropSidePress(DROP_KEYS[k]);
       /* 必殺技のあいだは、キーを押すと早送り(押しっぱなしのくり返しは無視) */
       if (ult) { if (DROP_KEYS[k] || k === 'Enter' || k === 'p' || k === 'Escape') e.preventDefault(); if (!e.repeat) ultSkip(); return; }
       if (k === 'p' || k === 'Escape') { if (dRun) { e.preventDefault(); dropPause(!dPaused); } return; }
@@ -8326,7 +8366,7 @@
       const a = DROP_KEYS[k];
       if (!a) return;
       e.preventDefault();
-      if ((a === 'hard' || a === 'hold' || a === 'rotate' || a === 'ccw') && e.repeat) return;   // 長押しで何回も起きないように
+      if (a !== 'soft' && e.repeat) return;   // 長押しで何回も起きないように(←→ の長押しは dropShift が動かす)
       if (dPaused) dropPause(false);
       dropAct(a);
     });
